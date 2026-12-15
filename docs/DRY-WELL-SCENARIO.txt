@@ -1,0 +1,43 @@
+The Setup: Day Zero ("The Dry Well")
+Every major oil basin on Earth simultaneously hits terminal pressure collapse, leaving nations with just 90 to 180 days of strategic reserves. The 1959 Antarctic Treaty shatters overnight. Beneath the Ross, Weddell, and Amundsen Seas lies the last super-giant oil deposit on Earth—sparking a frantic, global scramble across four arrival waves.
+The Factions & Arrival Waves
+Countries arrive based on distance, polar icebreaker fleets, nuclear naval endurance, and existing Antarctic stations:
+| Wave | Factions | Starting Advantage & Assets |
+|---|---|---|
+| Wave 1: The Southern Ring (Days 1–12) | Chile, Argentina, Australia, New Zealand, South Africa + US McMurdo Garrison | Immediate proximity. Chile and Argentina hold dozens of Peninsula bases; South Africa launches rapid naval convoys via SANAE IV in Queen Maud Land. |
+| Wave 2: The Polar & Nuclear Powers (Days 13–30) | United States (Main Fleet), Russia, United Kingdom, France, Norway | Russia fields nuclear icebreakers immune to fuel shortages. The UK surges from the Falklands; France and Norway reinforce Dumont d'Urville and Troll stations. |
+| Wave 3: The Asian Industrial Giants (Days 31–50) | China, India, Japan, South Korea | Heavy icebreaker fleets (Xuelong, Shirase, Araon), massive engineering brigades, and high-tech Arctic vessels pushed to the limit by long supply lines. |
+| Wave 4: The Desperate & Opportunistic (Days 51–75) | Brazil, Germany, Italy, Turkey, Saudi Arabia, UAE | Gulf states (Saudi Arabia & UAE) bankroll mercenary polar fleets and lease icebreakers to keep their economies alive; Germany & Italy deploy joint EU polar task forces. |
+Expanded Turn-by-Turn War Simulation
+(Combat is resolved via d20 tactical rolls modified by Logistics, Cold-Weather Tech, and Naval/Air Superiority.)
+Turn 1: The Peninsula Bloodbath & The Cape Dash (Days 1–18)
+ * The Move: Chile and Argentina immediately clash over the Antarctic Peninsula, while South Africa rushes task forces south from Cape Town to fortify Queen Maud Land before European fleets arrive.
+ * The Battle of King George Island: Chilean marines clash with Argentine mountain troops for control of the island's crucial airstrip.
+   * Roll: Chile rolls 14 (+2 local airfields) = 16 | Argentina rolls 11 (+2 troop numbers) = 13.
+   * Outcome: Chile seizes King George Island, while the United Kingdom slips in from the Falklands to fortify Rothera.
+ * The Drama: Desperate to secure energy without a massive navy, Saudi Arabia and the UAE strike an emergency mega-deal with South Africa—trading billions in sovereign gold reserves and desalination tech for a 50/50 joint stake in South Africa's Queen Maud Land claim.
+Turn 2: The Ross Sea Clash & The East Antarctic Squeeze (Days 19–38)
+ * The Move: Russia's nuclear icebreakers smash through winter pack ice into Prydz Bay, completely ignoring the fuel crisis. Meanwhile, Japan and South Korea form the East Asian Polar Accord, landing joint forces at Syowa and Jang Bogo stations to secure drilling rights before China arrives in force.
+ * The Battle of the Ross Sea: The US Main Fleet clashes with China's vanguard task force outside McMurdo.
+   * Roll: USA rolls 17 (+4 nuclear carrier air wing, +2 McMurdo logistics) = 23 | China rolls 15 (+3 anti-ship missiles, +1 dug-in defenses) = 19.
+   * Outcome: US Victory. China retreats west toward Australian territory—straight into the path of India's newly arrived naval group near Bharati Station.
+ * The Drama: Rather than fight a two-front war against both India and Australia, China cuts a ruthless deal with India: Beijing concedes the Amery Ice Shelf to New Delhi in exchange for a temporary non-aggression pact while China turns its guns on Australia.
+Turn 3: The Great Betrayals & The Gulf Mercenary Surge (Days 39–58)
+ * The Alliance: China, Argentina, and Brazil form the Southern Hemisphere Energy Pact, pooling Chinese rigs with South American ports and grain. Simultaneously, Germany, Italy, France, and Norway unite into the European Polar Directorate to hold a contiguous block of East Antarctica.
+ * The Backstab: Australia and New Zealand, overwhelmed by Chinese landings, sign the Christchurch Vassalage—giving the United States 70% of all future oil in exchange for military rescue.
+ * The Battle of Queen Maud Land: Flush with Gulf petrodollars and newly leased icebreakers, Turkey joins the South African–Saudi–UAE bloc to repel a joint European Directorate amphibious assault.
+   * Roll: Afro-Gulf-Turkish Bloc rolls 16 (+3 fortified coastal ridges, +2 Turkish drone swarms) = 21 | European Directorate rolls 14 (+3 naval gunfire, +1 cold-weather gear) = 18.
+   * Outcome: Afro-Gulf-Turkish Victory. Europe is pushed back toward Troll Station, cementing a surprise new energy superpower bloc in the south.
+Turn 4: The -60°C Whiteout & The Final Standoff (Days 59–90)
+ * The Crisis: Deep winter drops temperatures to -60°C. Conventional ships freeze in place; only nuclear vessels (US, Russia, France, UK) and specialized polar troops can maneuver.
+ * The Battle for the South Pole (Operation Frostbite): Russian Spetsnaz paratroopers drop onto the Amundsen–Scott South Pole Station during a geomagnetic storm to sever US trans-continental communications.
+   * Roll: Russia rolls 16 (+4 Arctic warfare mastery, +2 surprise) = 22 | USA rolls 12 (+3 satellite intel, +2 fortified base) = 17.
+   * Outcome: Russia captures the South Pole, forcing Washington to the negotiating table alongside the other exhausted coalitions.
+Final Map Standings (Day 90 — The McMurdo Armistice)
+With global reserves at 0% and winter locking the continent in ice, six major power blocs divide the last oil on Earth:
+ * The American-ANZAC Bloc — USA, Australia, New Zealand (29% of Oil): Controls the rich Ross Sea and Marie Byrd Land.
+ * The Eurasian Polar Pact — Russia & India (25% of Oil): Controls East Antarctica, the Amery Ice Shelf, and the South Pole, relying on Russian nuclear icebreakers to ship crude year-round.
+ * The Sino-South American Coalition — China, Brazil, Chile, Argentina (19% of Oil): Controls the Antarctic Peninsula and Wilkes Land, plagued by constant border friction between Chile and Argentina.
+ * The Afro-Gulf-Turkish Syndicate — South Africa, Saudi Arabia, UAE, Turkey (13% of Oil): Controls central Queen Maud Land, pairing South African proximity with Gulf capital and Turkish drone warfare.
+ * The European Polar Directorate — UK, France, Germany, Italy, Norway (9% of Oil): Holds Rothera, the Weddell Sea coast, and Adélie Land, defended by British and French nuclear submarines.
+ * The East Asian Polar Accord — Japan & South Korea (5% of Oil): Clings to fortified coastal enclaves around Syowa and Terra Nova Bay, surviving through hyper-efficient extraction tech.

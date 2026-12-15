@@ -1,0 +1,26 @@
+# World Roll Battles: project backup
+
+Backup of the project as of **11 Dec 2026, v11.3** (World Roll Battles LIVE: "Chat Picks, d20 Decides", Last Flag Standing, plus the countryball video tooling it grew out of). Pushed 15 Dec 2026.
+
+## What is in here
+* `live/` the live game: engine, formats, stage, host page, bridge, audio, stream scripts, Windows scripts, content, tests, tools.
+* `web/`, `src/`, `render-film.mjs`, `scripts/`, `data/`, `refs/`, `vendor/`, `events.json`, `index.html` the countryball world-map video project and the shared drawing code (`web/balls.js`).
+* `docs/` handoff notes, art rules, `CHARACTER-DESIGNS.md` and `docs/character-refs/` (the community-style reference pictures and the owner's design notes).
+* `CHANGELOG.md` the v11 / v11.1 / v11.2 / v11.3 record. `README-LIVE.md` how to run the live game.
+
+## Not in here (on purpose)
+* Rendered videos and audio (`*.mp4`, `*.wav`, `*.m4a`), `out/`, `frames/`, `live/out/` (contact sheets, test logs), `live/state/` (the ledger, champions and queued thank-yous of the real show), `node_modules/`.
+* `vendor/flag-icons/` (the third-party flag library, https://github.com/lipis/flag-icons, a clone with its own git history; only the `build-data` npm script uses it, to rebuild `data/` and `web/flags/`, which are already built and included here). Clone it again into `vendor/` if you want to rebuild them.
+* **Secrets.** The stream key and the YouTube sign-in values live only in `~/.config/wrb-live/*.env` on the stream machine. Nothing like that is in this repo; do not add it (the repo is public).
+
+## Restore and check
+```
+git clone https://github.com/tankardvox-debug/Worldrollbattles
+cd Worldrollbattles
+node live/test/run.mjs          # 537 checks, ALL PASSED on the v11.3 build (Node 22)
+```
+`README-LIVE.md` section 1 says how to run the live page. `live/stream/*` is byte-identical to v10; the stream box keeps its own `supervisor.mjs` / `ffargs.mjs` with the freeze detector and `--preset`, so do not copy these over it.
+
+## State at this backup
+* v11.3 fixes the flicker every 10 seconds (Grok's patch, plus `HostFader` for host balls that change in the middle of a beat). Details in `CHANGELOG.md`.
+* Tests run in the builder's Linux sandbox only: unit suite 537 / 537, `boundary-probe` 0 jumps on 6 seeds, `rt-test --mode flicker` 0 jumps, realtime / full / spec / tap / bridge / pace pass. Blink (item 1) is still partly met. **Nothing has been run on the real Windows machine or on YouTube.**

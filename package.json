@@ -1,0 +1,12 @@
+{
+  "name": "zombie-outbreak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Day-by-day zombie outbreak world-map episode generator (sim + canvas renderer + procedural audio)",
+  "scripts": {
+    "build-data": "node scripts/build-data.mjs vendor/natural-earth/geojson/ne_110m_admin_0_countries.geojson vendor/flag-icons/flags/4x3 data web/flags",
+    "sim": "node src/cli-sim.mjs",
+    "render": "node render.mjs"
+  }
+}

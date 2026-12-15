@@ -1,0 +1,7124 @@
+{
+ "labels": {
+  "ally": "OLD FRIENDS",
+  "lang": "SAME LANGUAGE",
+  "union": "FORMER PARTNERS",
+  "gift": "A GIFT BETWEEN FRIENDS",
+  "sport": "FRIENDLY RIVALS",
+  "food": "FRIENDLY DEBATE",
+  "migrate": "FAMILY TIES",
+  "mixup": "OFTEN MIXED UP",
+  "twin": "TWIN FLAGS",
+  "border": "GOOD NEIGHBOURS",
+  "rivalry": "FRIENDLY RIVALRY"
+ },
+ "ties": [
+  {
+   "a": "USA",
+   "b": "GBR",
+   "type": "ally",
+   "fact": "a special relationship",
+   "exchange": [
+    [
+     "USA",
+     "Britain, no hard feelings about the tea, right?"
+    ],
+    [
+     "GBR",
+     "None. We kept the accent. You kept the fireworks."
+    ],
+    [
+     "USA",
+     "Best split ever."
+    ]
+   ]
+  },
+  {
+   "a": "CAN",
+   "b": "USA",
+   "type": "ally",
+   "fact": "the longest friendly border in the world",
+   "exchanges": [
+    [
+     [
+      "USA",
+      "Pancakes with maple syrup, please."
+     ],
+     [
+      "CAN",
+      "That syrup is mine. Pancakes are yours."
+     ],
+     [
+      "USA",
+      "A very good division of labour."
+     ],
+     [
+      "CAN",
+      "Sorry, you may have used all of it."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "We call it ice hockey. You call it hockey."
+     ],
+     [
+      "USA",
+      "We call it hockey because it is the only kind."
+     ],
+     [
+      "CAN",
+      "That is fair and also not fair."
+     ],
+     [
+      "USA",
+      "Sorry, eh."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Metric or imperial?"
+     ],
+     [
+      "CAN",
+      "Metric, mostly. Except for hockey rinks and sandwiches."
+     ],
+     [
+      "USA",
+      "I use miles and I regret nothing."
+     ],
+     [
+      "CAN",
+      "I use kilometres and say sorry."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "Basketball was invented by one of ours."
+     ],
+     [
+      "USA",
+      "In your country, with a peach basket."
+     ],
+     [
+      "CAN",
+      "A Canadian in an American gym."
+     ],
+     [
+      "USA",
+      "A friendly merger of ideas."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Niagara Falls is shared between us."
+     ],
+     [
+      "CAN",
+      "I get the better view, naturally."
+     ],
+     [
+      "USA",
+      "I get the better angle."
+     ],
+     [
+      "CAN",
+      "The water has no opinion."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "Poutine is the best fast food."
+     ],
+     [
+      "USA",
+      "Fries, cheese, gravy. I respect it."
+     ],
+     [
+      "CAN",
+      "I want to try it at the stadium."
+     ],
+     [
+      "USA",
+      "Bring a spoon, not a fork."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Beaver or eagle?"
+     ],
+     [
+      "CAN",
+      "The beaver builds dams. The eagle builds posters."
+     ],
+     [
+      "USA",
+      "Both build confidence."
+     ],
+     [
+      "CAN",
+      "And the beaver builds actual dams."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "Tim Hortons or Starbucks?"
+     ],
+     [
+      "USA",
+      "Tim Hortons. It is a national rule."
+     ],
+     [
+      "CAN",
+      "I will drink both and tell nobody."
+     ],
+     [
+      "USA",
+      "Your secret is safe with me. Sorry."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Z is said zee in my country."
+     ],
+     [
+      "CAN",
+      "Z is said zed in mine."
+     ],
+     [
+      "USA",
+      "I say it zee because it is faster."
+     ],
+     [
+      "CAN",
+      "I say it zed because it is correct."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "Mounties wear a red coat."
+     ],
+     [
+      "USA",
+      "Rangers wear a wide hat."
+     ],
+     [
+      "CAN",
+      "A fashion duel at the border."
+     ],
+     [
+      "USA",
+      "The border is long enough for both."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Is it true you apologise to furniture?"
+     ],
+     [
+      "CAN",
+      "Only when it bumps into me."
+     ],
+     [
+      "USA",
+      "Then I apologise on its behalf."
+     ],
+     [
+      "CAN",
+      "Sorry about that as well."
+     ]
+    ],
+    [
+     [
+      "CAN",
+      "The longest friendly border in the world."
+     ],
+     [
+      "USA",
+      "And no wall in the middle of the friendship."
+     ],
+     [
+      "CAN",
+      "Just a line of maple leaves and stars."
+     ],
+     [
+      "USA",
+      "A very good line to cross."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "USA",
+     "Canada, my best neighbour and a very tough fight."
+    ],
+    [
+     "CAN",
+     "United States, sorry in advance, eh."
+    ],
+    [
+     "USA",
+     "Ready for a friendly game with maple tea afterwards."
+    ],
+    [
+     "CAN",
+     "Ready, with my lucky toque on."
+    ],
+    [
+     "USA",
+     "Hockey on the screen and the d20 in my hand."
+    ],
+    [
+     "CAN",
+     "Maple leaf out and nerves under control."
+    ],
+    [
+     "USA",
+     "Pancakes are on whoever rolls highest."
+    ],
+    [
+     "CAN",
+     "The syrup goes to the highest roll. Politely."
+    ],
+    [
+     "USA",
+     "Good luck, Canada. And I mean it, mostly."
+    ],
+    [
+     "CAN",
+     "Good luck, United States. Please do not roll a twenty."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Sorry, {foe}. I will pay for the pancakes."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. Enjoy the syrup."
+    ],
+    [
+     "w",
+     "Thanks, {foe}. A great friendly match."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. Sorry I could not win."
+    ],
+    [
+     "w",
+     "Good game. Eh, I mean, good game."
+    ],
+    [
+     "l",
+     "No hard feelings, {foe}. The border is still friendly."
+    ],
+    [
+     "w",
+     "I owe the beaver a thank-you note."
+    ],
+    [
+     "l",
+     "I will apologise to the dice for you, {foe}."
+    ],
+    [
+     "w",
+     "The friendly border is intact. Perhaps a little cheering."
+    ],
+    [
+     "l",
+     "Next time I bring the hockey stick."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "FRA",
+   "b": "DEU",
+   "type": "ally",
+   "fact": "a hard-won friendship",
+   "exchanges": [
+    [
+     [
+      "DEU",
+      "Baguette or pretzel?"
+     ],
+     [
+      "FRA",
+      "Baguette, still warm from the oven."
+     ],
+     [
+      "DEU",
+      "Pretzel, with a lot of salt."
+     ],
+     [
+      "FRA",
+      "We should open a bakery together."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "The Rhine runs between us."
+     ],
+     [
+      "DEU",
+      "Very handy for passing the cheese."
+     ],
+     [
+      "FRA",
+      "And the sausage, in the other direction."
+     ],
+     [
+      "DEU",
+      "A busy river with a lot of snacks."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Our fast trains, the ICE and the TGV."
+     ],
+     [
+      "FRA",
+      "Mine goes faster, if you ask me."
+     ],
+     [
+      "DEU",
+      "Mine goes faster, if you ask me, too."
+     ],
+     [
+      "FRA",
+      "Then they are both late, politely."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Christmas markets in Strasbourg are lovely."
+     ],
+     [
+      "DEU",
+      "And ours in Nuremberg are famous too."
+     ],
+     [
+      "FRA",
+      "Gingerbread on both sides of the river."
+     ],
+     [
+      "DEU",
+      "Let us promise to share a cinnamon star."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Football: two champions at one table."
+     ],
+     [
+      "FRA",
+      "I remember some very exciting matches."
+     ],
+     [
+      "DEU",
+      "So do I, and a few of them were very close."
+     ],
+     [
+      "FRA",
+      "Let the dice be gentler than the penalties."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Cheese or sausage?"
+     ],
+     [
+      "DEU",
+      "Cheese. Seventy kinds before breakfast."
+     ],
+     [
+      "FRA",
+      "Sausage. Seventy kinds with mustard."
+     ],
+     [
+      "DEU",
+      "Then lunch is very busy."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Your words are very long."
+     ],
+     [
+      "FRA",
+      "And yours have a lot of little accents."
+     ],
+     [
+      "DEU",
+      "An accent is a little hat on a letter."
+     ],
+     [
+      "FRA",
+      "A hat for every vowel. Very elegant."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Cars: a German one, quiet and fast."
+     ],
+     [
+      "DEU",
+      "A French one, soft and comfortable."
+     ],
+     [
+      "FRA",
+      "I like the quiet."
+     ],
+     [
+      "DEU",
+      "I like the softness. Let us swap for a day."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "We were friends the moment the border opened."
+     ],
+     [
+      "FRA",
+      "And have been writing postcards ever since."
+     ],
+     [
+      "DEU",
+      "A friendship earned the hard way, but a good one."
+     ],
+     [
+      "FRA",
+      "One that deserves a long, friendly fight."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Coffee and cake."
+     ],
+     [
+      "DEU",
+      "Café and croissant."
+     ],
+     [
+      "FRA",
+      "Both are perfectly timed."
+     ],
+     [
+      "DEU",
+      "Both are made to be dunked."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Do you know the best thing about us?"
+     ],
+     [
+      "FRA",
+      "We borrow each other's words and call them our own."
+     ],
+     [
+      "DEU",
+      "Kindergarten and déjà vu."
+     ],
+     [
+      "FRA",
+      "Two words that travelled well."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Mustard from Dijon or from Bavaria?"
+     ],
+     [
+      "DEU",
+      "Both, on a very big sausage."
+     ],
+     [
+      "FRA",
+      "A diplomatic answer."
+     ],
+     [
+      "DEU",
+      "The sausage is a diplomat."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "DEU",
+     "France, a friendly fight and a fair roll."
+    ],
+    [
+     "FRA",
+     "Germany, friends first, rivals for a moment."
+    ],
+    [
+     "DEU",
+     "I have a very precise plan and a very lucky pretzel."
+    ],
+    [
+     "FRA",
+     "I have a very flexible plan and a very lucky baguette."
+    ],
+    [
+     "DEU",
+     "Good luck, my friend. I mean it."
+    ],
+    [
+     "FRA",
+     "Bonne chance, mon ami. I mean it too."
+    ],
+    [
+     "DEU",
+     "Let us give them a good show."
+    ],
+    [
+     "FRA",
+     "A beautiful show, s'il vous plaît."
+    ],
+    [
+     "DEU",
+     "Rhine on the left, dice in the middle."
+    ],
+    [
+     "FRA",
+     "Rhine on the right, panache all round."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The first coffee is mine."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The first croissant is mine."
+    ],
+    [
+     "w",
+     "Danke, {foe}. A fair and friendly fight."
+    ],
+    [
+     "l",
+     "Merci, {foe}. A fair and friendly fight."
+    ],
+    [
+     "w",
+     "I am very happy. And a little relieved."
+    ],
+    [
+     "l",
+     "I lost, but the friendship is intact."
+    ],
+    [
+     "w",
+     "A handshake across the Rhine, {foe}."
+    ],
+    [
+     "l",
+     "We go again soon, my friend."
+    ],
+    [
+     "w",
+     "The dice were precise today."
+    ],
+    [
+     "l",
+     "The dice were not elegant today, but the day was."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "SWE",
+   "b": "DNK",
+   "type": "ally",
+   "fact": "a bridge between us"
+  },
+  {
+   "a": "ISL",
+   "b": "NOR",
+   "type": "ally",
+   "fact": "a Viking family tree"
+  },
+  {
+   "a": "NLD",
+   "b": "BEL",
+   "type": "ally",
+   "fact": "a Benelux bond"
+  },
+  {
+   "a": "BEL",
+   "b": "LUX",
+   "type": "ally",
+   "fact": "a Benelux bond"
+  },
+  {
+   "a": "NLD",
+   "b": "LUX",
+   "type": "ally",
+   "fact": "a Benelux bond"
+  },
+  {
+   "a": "TUR",
+   "b": "AZE",
+   "type": "ally",
+   "fact": "one nation, two states",
+   "exchange": [
+    [
+     "TUR",
+     "Azerbaijan, one nation, two states."
+    ],
+    [
+     "AZE",
+     "Two states, one set of dice. Let us roll, Turkey."
+    ]
+   ]
+  },
+  {
+   "a": "CHL",
+   "b": "ARG",
+   "type": "ally",
+   "fact": "a mountain range between us"
+  },
+  {
+   "a": "URY",
+   "b": "ARG",
+   "type": "ally",
+   "fact": "a love of mate tea",
+   "exchange": [
+    [
+     "URY",
+     "Argentina, pass the mate."
+    ],
+    [
+     "ARG",
+     "Only if you stop winning at football."
+    ],
+    [
+     "URY",
+     "No promises."
+    ]
+   ]
+  },
+  {
+   "a": "CAN",
+   "b": "DNK",
+   "type": "ally",
+   "fact": "a very polite island dispute",
+   "exchange": [
+    [
+     "CAN",
+     "Hey Denmark, how is our island?"
+    ],
+    [
+     "DNK",
+     "Hans Island? We left schnapps for you."
+    ],
+    [
+     "CAN",
+     "We left whisky. Best war ever."
+    ],
+    [
+     "DNK",
+     "Peaceful, polite and slightly merry."
+    ]
+   ]
+  },
+  {
+   "a": "ESP",
+   "b": "MEX",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "ESP",
+   "b": "ARG",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "ESP",
+   "b": "COL",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "MEX",
+   "b": "ARG",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "PRT",
+   "b": "BRA",
+   "type": "lang",
+   "fact": "Portuguese"
+  },
+  {
+   "a": "PRT",
+   "b": "AGO",
+   "type": "lang",
+   "fact": "Portuguese"
+  },
+  {
+   "a": "BRA",
+   "b": "AGO",
+   "type": "lang",
+   "fact": "Portuguese"
+  },
+  {
+   "a": "GBR",
+   "b": "NZL",
+   "type": "lang",
+   "fact": "English"
+  },
+  {
+   "a": "GBR",
+   "b": "CAN",
+   "type": "lang",
+   "fact": "English"
+  },
+  {
+   "a": "USA",
+   "b": "AUS",
+   "type": "lang",
+   "fact": "English"
+  },
+  {
+   "a": "DEU",
+   "b": "AUT",
+   "type": "lang",
+   "fact": "German"
+  },
+  {
+   "a": "DEU",
+   "b": "CHE",
+   "type": "lang",
+   "fact": "German"
+  },
+  {
+   "a": "AUT",
+   "b": "CHE",
+   "type": "lang",
+   "fact": "German"
+  },
+  {
+   "a": "FRA",
+   "b": "BEL",
+   "type": "lang",
+   "fact": "French"
+  },
+  {
+   "a": "FRA",
+   "b": "CAN",
+   "type": "lang",
+   "fact": "French"
+  },
+  {
+   "a": "FRA",
+   "b": "CHE",
+   "type": "lang",
+   "fact": "French"
+  },
+  {
+   "a": "FRA",
+   "b": "SEN",
+   "type": "lang",
+   "fact": "French"
+  },
+  {
+   "a": "GRC",
+   "b": "CYP",
+   "type": "lang",
+   "fact": "Greek"
+  },
+  {
+   "a": "GBR",
+   "b": "IRL",
+   "type": "lang",
+   "fact": "English",
+   "exchanges": [
+    [
+     [
+      "GBR",
+      "Tea first, then dice."
+     ],
+     [
+      "IRL",
+      "Always. The kettle comes before everything."
+     ],
+     [
+      "GBR",
+      "Milk in first or last?"
+     ],
+     [
+      "IRL",
+      "Last. And I will not hear another word."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "It is raining."
+     ],
+     [
+      "GBR",
+      "It is always raining. We call it a soft day."
+     ],
+     [
+      "IRL",
+      "We call it Tuesday."
+     ],
+     [
+      "GBR",
+      "We call it a reason for a second cup."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "I thought we spoke the same language."
+     ],
+     [
+      "IRL",
+      "We do, but your accent made it sound like a puzzle."
+     ],
+     [
+      "GBR",
+      "Mine is clear as a bell."
+     ],
+     [
+      "IRL",
+      "Mine is musical. Yours is crisp."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "Eurovision: your country has a great record."
+     ],
+     [
+      "GBR",
+      "A fine record, if I do say so myself."
+     ],
+     [
+      "IRL",
+      "I came close once or twice."
+     ],
+     [
+      "GBR",
+      "Next year, then. Friendly nerves."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Rugby is a big deal in both of our countries."
+     ],
+     [
+      "IRL",
+      "And we share a very good rivalry on the pitch."
+     ],
+     [
+      "GBR",
+      "I like the roaring and the handshakes."
+     ],
+     [
+      "IRL",
+      "The handshakes are the best part."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "Soda bread or crumpets?"
+     ],
+     [
+      "GBR",
+      "Soda bread with butter, still warm."
+     ],
+     [
+      "IRL",
+      "Crumpets with butter, also warm."
+     ],
+     [
+      "GBR",
+      "We agree. Butter is the answer."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Have you got a good sheep joke?"
+     ],
+     [
+      "IRL",
+      "No, but I have a very good sheep."
+     ],
+     [
+      "GBR",
+      "Then I will tell the joke to the sheep."
+     ],
+     [
+      "IRL",
+      "The sheep will not laugh. It is a professional."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "Irish dancing, so fast, so precise."
+     ],
+     [
+      "GBR",
+      "Morris dancing, with bells, with handkerchiefs."
+     ],
+     [
+      "IRL",
+      "Both dances need very good ankles."
+     ],
+     [
+      "GBR",
+      "And a very forgiving audience."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Green flag and a lot of luck."
+     ],
+     [
+      "IRL",
+      "Union flag and a lot of tea."
+     ],
+     [
+      "GBR",
+      "Luck and tea are an excellent team."
+     ],
+     [
+      "IRL",
+      "Not tonight, we are on opposite teams."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "We share a common travel area."
+     ],
+     [
+      "GBR",
+      "And a lot of the same weather."
+     ],
+     [
+      "IRL",
+      "And a lot of football players on the same teams."
+     ],
+     [
+      "GBR",
+      "A very mixed-up, very friendly bunch."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Pub quiz tonight?"
+     ],
+     [
+      "IRL",
+      "I am the champion in my county."
+     ],
+     [
+      "GBR",
+      "I am the champion in mine."
+     ],
+     [
+      "IRL",
+      "Then we should book a rematch."
+     ]
+    ],
+    [
+     [
+      "IRL",
+      "Rain on the left, rain on the right."
+     ],
+     [
+      "GBR",
+      "Rain in the middle, and tea in the centre."
+     ],
+     [
+      "IRL",
+      "A very consistent climate."
+     ],
+     [
+      "GBR",
+      "And a very consistent roll, I hope."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "GBR",
+     "Ireland, friendly match, strong tea."
+    ],
+    [
+     "IRL",
+     "United Kingdom, soft day, hard roll."
+    ],
+    [
+     "GBR",
+     "The next pot of tea is on the lower roll."
+    ],
+    [
+     "IRL",
+     "And the biscuits."
+    ],
+    [
+     "GBR",
+     "I shall be gracious. Mostly."
+    ],
+    [
+     "IRL",
+     "I shall be gracious and slightly lucky."
+    ],
+    [
+     "GBR",
+     "A good fight between friends."
+    ],
+    [
+     "IRL",
+     "The best kind of fight."
+    ],
+    [
+     "GBR",
+     "May the dice be kind and the kettle be hot."
+    ],
+    [
+     "IRL",
+     "May the road rise up to meet a twenty."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The kettle is on."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. I will bring the biscuits."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. A fine friendly fight."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. I will send the tea."
+    ],
+    [
+     "w",
+     "I was nervous. Do not tell anyone."
+    ],
+    [
+     "l",
+     "I lost, but the craic was grand."
+    ],
+    [
+     "w",
+     "Next time, you pick the biscuits."
+    ],
+    [
+     "l",
+     "We go again at the next rugby match."
+    ],
+    [
+     "w",
+     "A lucky roll, and I thank the rain."
+    ],
+    [
+     "l",
+     "The dice were rainy. The company was lovely."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "RUS",
+   "b": "BLR",
+   "type": "lang",
+   "fact": "Russian"
+  },
+  {
+   "a": "EGY",
+   "b": "JOR",
+   "type": "lang",
+   "fact": "Arabic"
+  },
+  {
+   "a": "EGY",
+   "b": "SAU",
+   "type": "lang",
+   "fact": "Arabic"
+  },
+  {
+   "a": "ARE",
+   "b": "SAU",
+   "type": "lang",
+   "fact": "Arabic"
+  },
+  {
+   "a": "FIN",
+   "b": "EST",
+   "type": "lang",
+   "fact": "Finnic roots"
+  },
+  {
+   "a": "COL",
+   "b": "CRI",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "PER",
+   "b": "MEX",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "ESP",
+   "b": "PER",
+   "type": "lang",
+   "fact": "Spanish"
+  },
+  {
+   "a": "ESP",
+   "b": "PRT",
+   "type": "union",
+   "fact": "a crown for 60 years",
+   "exchange": [
+    [
+     "ESP",
+     "We shared a crown once, Portugal. Remember?"
+    ],
+    [
+     "PRT",
+     "Sixty years. Then we asked for our crown back."
+    ],
+    [
+     "ESP",
+     "And we gave it. Friendly divorce."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "ESP",
+      "Custard tart or churro?"
+     ],
+     [
+      "PRT",
+      "Custard tart, still warm, with a bit of cinnamon."
+     ],
+     [
+      "ESP",
+      "Churro, dipped in thick chocolate."
+     ],
+     [
+      "PRT",
+      "I will not choose. I will queue twice."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "Siesta or fado?"
+     ],
+     [
+      "ESP",
+      "Siesta, definitely, but only after the match."
+     ],
+     [
+      "PRT",
+      "Fado, definitely, but only after the match, too."
+     ],
+     [
+      "ESP",
+      "A good plan for both of us. Sleep and sing."
+     ]
+    ],
+    [
+     [
+      "ESP",
+      "Paella or bacalhau?"
+     ],
+     [
+      "PRT",
+      "Paella, with the crispy rice at the bottom."
+     ],
+     [
+      "ESP",
+      "Bacalhau, with a recipe for every day of the year."
+     ],
+     [
+      "PRT",
+      "A very long year of delicious dinners."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "Tiles on the walls, patterns on the floor."
+     ],
+     [
+      "ESP",
+      "Ours are blue and white and very proud."
+     ],
+     [
+      "PRT",
+      "Ours are colourful and very loud."
+     ],
+     [
+      "ESP",
+      "Blue and colourful, a perfect mosaic."
+     ]
+    ],
+    [
+     [
+      "ESP",
+      "Surf at Nazaré, a wave the size of a building."
+     ],
+     [
+      "PRT",
+      "Beaches in the south, sun the size of a country."
+     ],
+     [
+      "ESP",
+      "So much water, so little time."
+     ],
+     [
+      "PRT",
+      "We could surf the dice."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "I can almost understand what you say."
+     ],
+     [
+      "ESP",
+      "I understand you when you speak slowly."
+     ],
+     [
+      "PRT",
+      "I understand you when you say it twice."
+     ],
+     [
+      "ESP",
+      "I speak very slowly when I mean it."
+     ]
+    ],
+    [
+     [
+      "ESP",
+      "Football is a great rivalry between us."
+     ],
+     [
+      "PRT",
+      "And a great friendship afterwards."
+     ],
+     [
+      "ESP",
+      "We hug after every match."
+     ],
+     [
+      "PRT",
+      "Especially when we win."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "Sardines on the grill, a very summer smell."
+     ],
+     [
+      "ESP",
+      "Olives on the table, a very warm welcome."
+     ],
+     [
+      "PRT",
+      "A very Iberian lunch."
+     ],
+     [
+      "ESP",
+      "With a very long afternoon."
+     ]
+    ],
+    [
+     [
+      "ESP",
+      "A tram in Lisbon, a metro in Madrid."
+     ],
+     [
+      "PRT",
+      "Both full of tourists with big cameras."
+     ],
+     [
+      "ESP",
+      "And both a very good way to get lost."
+     ],
+     [
+      "PRT",
+      "Getting lost is half the fun."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "Flamenco is a whole conversation with the floor."
+     ],
+     [
+      "ESP",
+      "Fado is a whole conversation with the heart."
+     ],
+     [
+      "PRT",
+      "A very big conversation, then."
+     ],
+     [
+      "ESP",
+      "Let the dice be a gentle listener."
+     ]
+    ],
+    [
+     [
+      "ESP",
+      "We share one very large peninsula."
+     ],
+     [
+      "PRT",
+      "And we share the same sun and the same sea."
+     ],
+     [
+      "ESP",
+      "And the same love for a very late dinner."
+     ],
+     [
+      "PRT",
+      "Dinner at eleven, as a rule."
+     ]
+    ],
+    [
+     [
+      "PRT",
+      "Ham from my country is a work of art."
+     ],
+     [
+      "ESP",
+      "Cheese from mine is a work of patience."
+     ],
+     [
+      "PRT",
+      "Between us, a very good picnic."
+     ],
+     [
+      "ESP",
+      "Bring a blanket and a very sharp knife."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "ESP",
+     "Portugal, my neighbour, my friend, my rival tonight."
+    ],
+    [
+     "PRT",
+     "Spain, a friendly fight and a sunny roll."
+    ],
+    [
+     "ESP",
+     "Let us make this a fiesta."
+    ],
+    [
+     "PRT",
+     "Let us make this a festa."
+    ],
+    [
+     "ESP",
+     "I brought the ham. Do not look at it."
+    ],
+    [
+     "PRT",
+     "I brought the tarts. Do not look at them."
+    ],
+    [
+     "ESP",
+     "A good game and a long dinner."
+    ],
+    [
+     "PRT",
+     "A good game and a very late dinner."
+    ],
+    [
+     "ESP",
+     "I wish you a fair roll, vecino."
+    ],
+    [
+     "PRT",
+     "I wish you the same, vizinho."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Gracias, {foe}. The first tart is on me."
+    ],
+    [
+     "l",
+     "Obrigado, {foe}. The first churro is on me."
+    ],
+    [
+     "w",
+     "A great game between neighbours."
+    ],
+    [
+     "l",
+     "A great game, and a great friend."
+    ],
+    [
+     "w",
+     "I will sleep very well tonight."
+    ],
+    [
+     "l",
+     "I will sleep badly, but the sun will be out."
+    ],
+    [
+     "w",
+     "We shall celebrate together, {foe}."
+    ],
+    [
+     "l",
+     "We shall sing together, {foe}."
+    ],
+    [
+     "w",
+     "The dice favoured me today."
+    ],
+    [
+     "l",
+     "The dice did not, but the day was lovely."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "CZE",
+   "b": "SVK",
+   "type": "union",
+   "fact": "a country called Czechoslovakia"
+  },
+  {
+   "a": "AUT",
+   "b": "HUN",
+   "type": "union",
+   "fact": "an empire and a lot of pastries"
+  },
+  {
+   "a": "SWE",
+   "b": "NOR",
+   "type": "union",
+   "fact": "a king for nearly a century"
+  },
+  {
+   "a": "DNK",
+   "b": "ISL",
+   "type": "union",
+   "fact": "a king for a very long time"
+  },
+  {
+   "a": "DNK",
+   "b": "NOR",
+   "type": "union",
+   "fact": "a kingdom for centuries"
+  },
+  {
+   "a": "SWE",
+   "b": "FIN",
+   "type": "union",
+   "fact": "a kingdom for centuries"
+  },
+  {
+   "a": "SEN",
+   "b": "GMB",
+   "type": "union",
+   "fact": "a short-lived country called Senegambia"
+  },
+  {
+   "a": "POL",
+   "b": "LTU",
+   "type": "union",
+   "fact": "a commonwealth for centuries"
+  },
+  {
+   "a": "FRA",
+   "b": "USA",
+   "type": "gift",
+   "fact": "the Statue of Liberty",
+   "opener": "USA",
+   "exchange": [
+    [
+     "USA",
+     "France, the Statue of Liberty still looks great."
+    ],
+    [
+     "FRA",
+     "Of course. Return policy has expired."
+    ],
+    [
+     "USA",
+     "Merci. Now let us roll."
+    ]
+   ]
+  },
+  {
+   "a": "NOR",
+   "b": "GBR",
+   "type": "gift",
+   "fact": "the Christmas tree every year",
+   "opener": "GBR"
+  },
+  {
+   "a": "JPN",
+   "b": "USA",
+   "type": "gift",
+   "fact": "those cherry trees",
+   "opener": "USA"
+  },
+  {
+   "a": "EGY",
+   "b": "FRA",
+   "type": "gift",
+   "fact": "that big obelisk",
+   "opener": "FRA"
+  },
+  {
+   "a": "BRA",
+   "b": "ARG",
+   "type": "sport",
+   "fact": "football rivalry",
+   "exchange": [
+    [
+     "BRA",
+     "Football rivals, Argentina. Now with dice."
+    ],
+    [
+     "ARG",
+     "Whatever the game, Brazil. Let us go."
+    ],
+    [
+     "BRA",
+     "I will be the one celebrating."
+    ],
+    [
+     "ARG",
+     "Famous last words."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "BRA",
+      "Samba or tango?"
+     ],
+     [
+      "ARG",
+      "Tango, slow and serious, with a rose."
+     ],
+     [
+      "BRA",
+      "Samba, fast and joyful, with a feather."
+     ],
+     [
+      "ARG",
+      "We dance until the dice finish rolling."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Football is the biggest thing in both countries."
+     ],
+     [
+      "BRA",
+      "It is a whole language, I would say."
+     ],
+     [
+      "ARG",
+      "A language we both speak very loudly."
+     ],
+     [
+      "BRA",
+      "And with a lot of hand gestures."
+     ]
+    ],
+    [
+     [
+      "BRA",
+      "Asado or churrasco?"
+     ],
+     [
+      "ARG",
+      "Asado, slow and smoky, with a very big family."
+     ],
+     [
+      "BRA",
+      "Churrasco, on a very long skewer."
+     ],
+     [
+      "ARG",
+      "Both need a very long table."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Dulce de leche or brigadeiro?"
+     ],
+     [
+      "BRA",
+      "Dulce de leche, with a spoon, straight from the jar."
+     ],
+     [
+      "ARG",
+      "Brigadeiro, round and chocolatey, for the party."
+     ],
+     [
+      "BRA",
+      "A spoonful of each and nobody tells the dentist."
+     ]
+    ],
+    [
+     [
+      "BRA",
+      "Iguazu Falls is a stunning view for both of us."
+     ],
+     [
+      "ARG",
+      "The water does not care which side you are on."
+     ],
+     [
+      "BRA",
+      "But it is louder on mine."
+     ],
+     [
+      "ARG",
+      "It is wider on mine."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Mate or guaraná?"
+     ],
+     [
+      "BRA",
+      "Mate, hot, shared, with a silver straw."
+     ],
+     [
+      "ARG",
+      "Guaraná, cold, bubbly, with a lot of sugar."
+     ],
+     [
+      "BRA",
+      "A fine drink for each mood."
+     ]
+    ],
+    [
+     [
+      "BRA",
+      "The Maracanã or the Bombonera?"
+     ],
+     [
+      "ARG",
+      "The Maracanã is the largest."
+     ],
+     [
+      "BRA",
+      "The Bombonera is the loudest."
+     ],
+     [
+      "ARG",
+      "A giant and a thunderstorm."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Carnival is the biggest party in the world."
+     ],
+     [
+      "BRA",
+      "And we have the biggest football parties."
+     ],
+     [
+      "ARG",
+      "Both have drums and glitter."
+     ],
+     [
+      "BRA",
+      "And both end with very tired feet."
+     ]
+    ],
+    [
+     [
+      "BRA",
+      "Beach volleyball, feet only, no hands."
+     ],
+     [
+      "ARG",
+      "That is a very strange sport."
+     ],
+     [
+      "BRA",
+      "And a very good one."
+     ],
+     [
+      "ARG",
+      "Let us not try it in the final."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Portuguese has a lot of soft sounds."
+     ],
+     [
+      "BRA",
+      "Spanish has a lot of rolling Rs."
+     ],
+     [
+      "ARG",
+      "A softly rolling conversation."
+     ],
+     [
+      "BRA",
+      "Like a samba, with a tango on top."
+     ]
+    ],
+    [
+     [
+      "BRA",
+      "Who is the greatest of all time?"
+     ],
+     [
+      "ARG",
+      "I have a list. It is very long."
+     ],
+     [
+      "BRA",
+      "I have a list. It is also very long."
+     ],
+     [
+      "ARG",
+      "We will argue about it until the end of time."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Copa América: always a very big battle."
+     ],
+     [
+      "BRA",
+      "Always a very big party."
+     ],
+     [
+      "ARG",
+      "Always a very big handshake afterwards."
+     ],
+     [
+      "BRA",
+      "And always a very big sigh from the loser."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "BRA",
+     "Argentina, a big match, a bigger party."
+    ],
+    [
+     "ARG",
+     "Brazil, a big match, a bigger asado."
+    ],
+    [
+     "BRA",
+     "Samba shoes on, d20 in hand."
+    ],
+    [
+     "ARG",
+     "Tango shoes on, d20 in hand."
+    ],
+    [
+     "BRA",
+     "A great rivalry, and a great respect."
+    ],
+    [
+     "ARG",
+     "A great respect, and a great rivalry."
+    ],
+    [
+     "BRA",
+     "Let the best dice roll."
+    ],
+    [
+     "ARG",
+     "Let the best flag win."
+    ],
+    [
+     "BRA",
+     "I hope it is a long and happy fight."
+    ],
+    [
+     "ARG",
+     "I hope it is a loud and happy fight."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. Samba for everyone."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. Tango for everyone."
+    ],
+    [
+     "w",
+     "A great fight, my friend."
+    ],
+    [
+     "l",
+     "A great fight, my rival."
+    ],
+    [
+     "w",
+     "I will dance tonight. Maybe a little."
+    ],
+    [
+     "l",
+     "I will sulk tonight. Maybe a little."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. The party is on me."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. The asado is on me."
+    ],
+    [
+     "w",
+     "The dice loved my feet today."
+    ],
+    [
+     "l",
+     "The dice stepped on my toes today."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "AUS",
+   "b": "NZL",
+   "type": "sport",
+   "fact": "trans-Tasman rivalry",
+   "exchange": [
+    [
+     "AUS",
+     "Fancy a trans-Tasman showdown, New Zealand?"
+    ],
+    [
+     "NZL",
+     "Always. We have more sheep, so we have more luck."
+    ],
+    [
+     "AUS",
+     "We have more of everything that bites."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "AUS",
+      "Pavlova is Australian."
+     ],
+     [
+      "NZL",
+      "Pavlova is from New Zealand. Everyone knows that."
+     ],
+     [
+      "AUS",
+      "Let us have it with cream and not talk."
+     ],
+     [
+      "NZL",
+      "Cream and fruit is the diplomatic answer."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "Kangaroo or kiwi?"
+     ],
+     [
+      "AUS",
+      "Kangaroo. It hops and it bounces."
+     ],
+     [
+      "NZL",
+      "Kiwi. It scuttles and it hides."
+     ],
+     [
+      "AUS",
+      "A hopping match against a scuttling one."
+     ]
+    ],
+    [
+     [
+      "AUS",
+      "Flat white is an Aussie invention."
+     ],
+     [
+      "NZL",
+      "Flat white was a Kiwi invention."
+     ],
+     [
+      "AUS",
+      "Then we should drink a lot and keep quiet."
+     ],
+     [
+      "NZL",
+      "That is the best way to settle things."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "Rugby time. The Bledisloe Cup is serious."
+     ],
+     [
+      "AUS",
+      "Black jerseys against gold ones."
+     ],
+     [
+      "NZL",
+      "A haka, a roar, and a very good game."
+     ],
+     [
+      "AUS",
+      "A haka against dice is a bit unfair."
+     ]
+    ],
+    [
+     [
+      "AUS",
+      "Vegemite or Marmite?"
+     ],
+     [
+      "NZL",
+      "Vegemite, thin, on toast."
+     ],
+     [
+      "AUS",
+      "Marmite, thin, on toast."
+     ],
+     [
+      "NZL",
+      "A very thin line between a good and a bad breakfast."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "Hobbits live in my country."
+     ],
+     [
+      "AUS",
+      "A lot of tourists look for them."
+     ],
+     [
+      "NZL",
+      "And a lot of sheep look for them too."
+     ],
+     [
+      "AUS",
+      "I would like to meet one, honestly."
+     ]
+    ],
+    [
+     [
+      "AUS",
+      "Great Barrier Reef: the biggest reef in the world."
+     ],
+     [
+      "NZL",
+      "Fiordland: the most beautiful fjords in the world."
+     ],
+     [
+      "AUS",
+      "Two very good views and one very good beach."
+     ],
+     [
+      "NZL",
+      "Tourism is a friendly fight."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "Our accents are very different."
+     ],
+     [
+      "AUS",
+      "I think they sound exactly the same."
+     ],
+     [
+      "NZL",
+      "I can tell a Kiwi from a mile away."
+     ],
+     [
+      "AUS",
+      "I can tell an Aussie from two miles."
+     ]
+    ],
+    [
+     [
+      "AUS",
+      "Cricket on the beach with a plastic bat."
+     ],
+     [
+      "NZL",
+      "Rugby in the park with a muddy ball."
+     ],
+     [
+      "AUS",
+      "Both end with a barbecue."
+     ],
+     [
+      "NZL",
+      "Both end with a lot of laughing."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "A lamington is a perfect cake."
+     ],
+     [
+      "AUS",
+      "A pavlova is a perfect cloud."
+     ],
+     [
+      "NZL",
+      "A very good tea party, then."
+     ],
+     [
+      "AUS",
+      "A very good fight afterwards."
+     ]
+    ],
+    [
+     [
+      "AUS",
+      "Spiders in my country are enormous."
+     ],
+     [
+      "NZL",
+      "Mine do not have any dangerous snakes."
+     ],
+     [
+      "AUS",
+      "That is a very good reason to move."
+     ],
+     [
+      "NZL",
+      "I would move, but I have a lot of friends here."
+     ]
+    ],
+    [
+     [
+      "NZL",
+      "We call it the ditch."
+     ],
+     [
+      "AUS",
+      "The Tasman Sea is the ditch between us."
+     ],
+     [
+      "NZL",
+      "A very wide ditch, with a lot of waves."
+     ],
+     [
+      "AUS",
+      "A very friendly ditch."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "AUS",
+     "New Zealand, mate, a friendly fight and a cold drink."
+    ],
+    [
+     "NZL",
+     "Australia, mate, a friendly fight and a hot pie."
+    ],
+    [
+     "AUS",
+     "I have my lucky boomerang."
+    ],
+    [
+     "NZL",
+     "I have my lucky kiwi."
+    ],
+    [
+     "AUS",
+     "A great rivalry across the ditch."
+    ],
+    [
+     "NZL",
+     "A great rivalry across the Tasman."
+    ],
+    [
+     "AUS",
+     "May the best dice win."
+    ],
+    [
+     "NZL",
+     "May the best flag shine."
+    ],
+    [
+     "AUS",
+     "Good luck, mate."
+    ],
+    [
+     "NZL",
+     "Good luck, bro."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The barbecue is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The pavlova is on me."
+    ],
+    [
+     "w",
+     "A great match, mate."
+    ],
+    [
+     "l",
+     "A great match, bro."
+    ],
+    [
+     "w",
+     "I will not gloat. I will mention it once."
+    ],
+    [
+     "l",
+     "I lost, but the sun was out."
+    ],
+    [
+     "w",
+     "A handshake across the ditch, {foe}."
+    ],
+    [
+     "l",
+     "A rematch on the rugby pitch, {foe}."
+    ],
+    [
+     "w",
+     "The dice were gold today."
+    ],
+    [
+     "l",
+     "The dice were black today. Not the jersey kind."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "ETH",
+   "b": "KEN",
+   "type": "sport",
+   "fact": "running rivalry"
+  },
+  {
+   "a": "GBR",
+   "b": "IND",
+   "type": "sport",
+   "fact": "cricket rivalry"
+  },
+  {
+   "a": "GBR",
+   "b": "AUS",
+   "type": "sport",
+   "fact": "Ashes rivalry"
+  },
+  {
+   "a": "DEU",
+   "b": "NLD",
+   "type": "sport",
+   "fact": "football rivalry",
+   "exchanges": [
+    [
+     [
+      "NLD",
+      "Orange shirts, a very loud crowd."
+     ],
+     [
+      "DEU",
+      "White shirts, a very precise crowd."
+     ],
+     [
+      "NLD",
+      "A very colourful match, then."
+     ],
+     [
+      "DEU",
+      "I will bring the cheese and a good flag."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Bikes or cars?"
+     ],
+     [
+      "NLD",
+      "Bikes. We have more bikes than people."
+     ],
+     [
+      "DEU",
+      "Cars, but I also like a bike path."
+     ],
+     [
+      "NLD",
+      "Then we can meet at the traffic light."
+     ]
+    ],
+    [
+     [
+      "NLD",
+      "Gouda or Emmental?"
+     ],
+     [
+      "DEU",
+      "Gouda, young or old, with mustard."
+     ],
+     [
+      "NLD",
+      "Emmental, with big holes."
+     ],
+     [
+      "DEU",
+      "A holey and a gooey fight."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Windmills turn all day."
+     ],
+     [
+      "NLD",
+      "Wind turbines do too."
+     ],
+     [
+      "DEU",
+      "Same wind, same job, different hats."
+     ],
+     [
+      "NLD",
+      "A hat for every breeze."
+     ]
+    ],
+    [
+     [
+      "NLD",
+      "Stroopwafel on top of a hot cup of tea."
+     ],
+     [
+      "DEU",
+      "Pretzel with a cup of coffee."
+     ],
+     [
+      "NLD",
+      "Warm snacks on a cold day."
+     ],
+     [
+      "DEU",
+      "The best kind of rivalry."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "We are the tallest country in the world."
+     ],
+     [
+      "NLD",
+      "I noticed. I looked up at you the whole time."
+     ],
+     [
+      "DEU",
+      "It is not easy to find a door."
+     ],
+     [
+      "NLD",
+      "It is not easy to find a hat."
+     ]
+    ],
+    [
+     [
+      "NLD",
+      "Tulips in the spring, a very big show."
+     ],
+     [
+      "DEU",
+      "Christmas markets in the winter, a very big show."
+     ],
+     [
+      "NLD",
+      "Flowers and gingerbread, the best of both."
+     ],
+     [
+      "DEU",
+      "A perfect year, in two courses."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Canals, bridges, and a very big boat."
+     ],
+     [
+      "NLD",
+      "Autobahns, bridges, and a very big truck."
+     ],
+     [
+      "DEU",
+      "We both love a good bridge."
+     ],
+     [
+      "NLD",
+      "We both fear a good toll."
+     ]
+    ],
+    [
+     [
+      "NLD",
+      "Speed skating on frozen canals."
+     ],
+     [
+      "DEU",
+      "Ice hockey on frozen lakes."
+     ],
+     [
+      "NLD",
+      "We both love the ice."
+     ],
+     [
+      "DEU",
+      "And a hot cup of chocolate afterwards."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Our languages are cousins."
+     ],
+     [
+      "NLD",
+      "I understand about half of what you say."
+     ],
+     [
+      "DEU",
+      "I understand the other half when you say it slowly."
+     ],
+     [
+      "NLD",
+      "A perfect conversation, in two halves."
+     ]
+    ],
+    [
+     [
+      "NLD",
+      "Chocolate sprinkles on bread for breakfast."
+     ],
+     [
+      "DEU",
+      "Sausage on bread for breakfast."
+     ],
+     [
+      "NLD",
+      "Both are breakfast, both are bread."
+     ],
+     [
+      "DEU",
+      "Both are a good reason to get up."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "We say it plainly in my country."
+     ],
+     [
+      "NLD",
+      "We say it very precisely in mine."
+     ],
+     [
+      "DEU",
+      "A plain, precise fight."
+     ],
+     [
+      "NLD",
+      "Straight to the point, like a d20."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "NLD",
+     "Germany, orange against white, a friendly fight."
+    ],
+    [
+     "DEU",
+     "Netherlands, white against orange, a precise fight."
+    ],
+    [
+     "NLD",
+     "I brought my bike, just in case."
+    ],
+    [
+     "DEU",
+     "I brought my spreadsheet, just in case."
+    ],
+    [
+     "NLD",
+     "May the best dice win."
+    ],
+    [
+     "DEU",
+     "May the best plan win."
+    ],
+    [
+     "NLD",
+     "A good game and a good cheese."
+    ],
+    [
+     "DEU",
+     "A good game and a good sausage."
+    ],
+    [
+     "NLD",
+     "Ready, Germany."
+    ],
+    [
+     "DEU",
+     "Ready, Netherlands."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The stroopwafel is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The pretzel is on me."
+    ],
+    [
+     "w",
+     "A great match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A great match. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I will cycle home very happy."
+    ],
+    [
+     "l",
+     "I will drive home very quietly."
+    ],
+    [
+     "w",
+     "A handshake and a cheese, {foe}."
+    ],
+    [
+     "l",
+     "A rematch on the football pitch, {foe}."
+    ],
+    [
+     "w",
+     "The dice were orange today."
+    ],
+    [
+     "l",
+     "The dice were not white today. Not even close."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "NGA",
+   "b": "GHA",
+   "type": "food",
+   "fact": "the great jollof debate",
+   "exchange": [
+    [
+     "NGA",
+     "Ghana, we need to talk about jollof."
+    ],
+    [
+     "GHA",
+     "There is nothing to talk about. Ours is better."
+    ],
+    [
+     "NGA",
+     "The dice will decide. Jollof never will."
+    ]
+   ]
+  },
+  {
+   "a": "SGP",
+   "b": "MYS",
+   "type": "food",
+   "fact": "the great food debate",
+   "exchange": [
+    [
+     "SGP",
+     "Malaysia, who really invented laksa?"
+    ],
+    [
+     "MYS",
+     "We did, Singapore. Obviously."
+    ],
+    [
+     "SGP",
+     "The dice will not settle this either."
+    ]
+   ]
+  },
+  {
+   "a": "ITA",
+   "b": "FRA",
+   "type": "food",
+   "fact": "the great wine debate",
+   "exchanges": [
+    [
+     [
+      "FRA",
+      "Pizza or quiche?"
+     ],
+     [
+      "ITA",
+      "Pizza, with a thin base and a lot of love."
+     ],
+     [
+      "FRA",
+      "Quiche, with a lot of cream and a lot of pride."
+     ],
+     [
+      "ITA",
+      "Then we need a pizza quiche. Do not tell anyone."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "Pineapple on pizza is a crime."
+     ],
+     [
+      "FRA",
+      "In my country we have not even decided what the crime is."
+     ],
+     [
+      "ITA",
+      "It is a crime against the base."
+     ],
+     [
+      "FRA",
+      "A crime against the cheese."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Pasta is the best food in the world."
+     ],
+     [
+      "ITA",
+      "Bread and cheese is better."
+     ],
+     [
+      "FRA",
+      "Cheese on pasta is the best of both."
+     ],
+     [
+      "ITA",
+      "I will allow it, just this once."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "The Mona Lisa was painted in my country."
+     ],
+     [
+      "FRA",
+      "And it hangs in mine, behind a lot of glass."
+     ],
+     [
+      "ITA",
+      "She travelled well."
+     ],
+     [
+      "FRA",
+      "She has a very good view of the crowds."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Gelato or glace?"
+     ],
+     [
+      "ITA",
+      "Gelato. It is smoother and sweeter."
+     ],
+     [
+      "FRA",
+      "Glace. It is colder and more elegant."
+     ],
+     [
+      "ITA",
+      "Both melt. That is the real problem."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "Espresso in a tiny cup, standing at the counter."
+     ],
+     [
+      "FRA",
+      "Café au lait in a big bowl, sitting for an hour."
+     ],
+     [
+      "ITA",
+      "Very different speeds."
+     ],
+     [
+      "FRA",
+      "Both are perfectly timed."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Fashion in Milan is so bold."
+     ],
+     [
+      "ITA",
+      "Fashion in Paris is so elegant."
+     ],
+     [
+      "FRA",
+      "Elegant and bold at the same table."
+     ],
+     [
+      "ITA",
+      "A very fashionable fight."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "The Giro d'Italia or the Tour de France?"
+     ],
+     [
+      "FRA",
+      "Pink jersey or yellow jersey."
+     ],
+     [
+      "ITA",
+      "I like both, but I wear yellow better."
+     ],
+     [
+      "FRA",
+      "And I wear pink better. Sorry."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "We share the Alps at the top."
+     ],
+     [
+      "ITA",
+      "And a lot of snow and cheese."
+     ],
+     [
+      "FRA",
+      "Mont Blanc is the best mountain to disagree about."
+     ],
+     [
+      "ITA",
+      "It is both of ours, politely."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "Gestures: I use my hands to speak."
+     ],
+     [
+      "FRA",
+      "I use my shoulders to disagree."
+     ],
+     [
+      "ITA",
+      "A shrug is a whole sentence."
+     ],
+     [
+      "FRA",
+      "A wave of the hand is a paragraph."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Which of us has the better opera?"
+     ],
+     [
+      "ITA",
+      "Mine is louder."
+     ],
+     [
+      "FRA",
+      "Mine is longer."
+     ],
+     [
+      "ITA",
+      "Then the dice should decide how long it lasts."
+     ]
+    ],
+    [
+     [
+      "ITA",
+      "Vespa or Citroën?"
+     ],
+     [
+      "FRA",
+      "Vespa, with a scarf in the wind."
+     ],
+     [
+      "ITA",
+      "Citroën, with a croissant in the seat."
+     ],
+     [
+      "FRA",
+      "Both are very charming and a little slow uphill."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "FRA",
+     "Italy, I brought the cheese. Do not eat it before the roll."
+    ],
+    [
+     "ITA",
+     "France, I brought the pasta. Do not look at it with envy."
+    ],
+    [
+     "FRA",
+     "A friendly fight and a very long lunch."
+    ],
+    [
+     "ITA",
+     "A friendly fight and a very long dinner."
+    ],
+    [
+     "FRA",
+     "Let the best kitchen win."
+    ],
+    [
+     "ITA",
+     "Let the best dice win. And a little espresso."
+    ],
+    [
+     "FRA",
+     "I will roll with elegance."
+    ],
+    [
+     "ITA",
+     "I will roll with passion."
+    ],
+    [
+     "FRA",
+     "Ready, Italy. Bring your best sauce."
+    ],
+    [
+     "ITA",
+     "Ready, France. Bring your best bread."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. I will cook for both of us."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. I will bring dessert."
+    ],
+    [
+     "w",
+     "Grazie, {foe}. A delicious fight."
+    ],
+    [
+     "l",
+     "Merci, {foe}. A delicious fight."
+    ],
+    [
+     "w",
+     "A big win, a bigger lunch."
+    ],
+    [
+     "l",
+     "I lost, but the cheese was perfect."
+    ],
+    [
+     "w",
+     "I will share the trophy, and the pasta."
+    ],
+    [
+     "l",
+     "We go again at the next dinner."
+    ],
+    [
+     "w",
+     "Bellissimo. And a little bit lucky."
+    ],
+    [
+     "l",
+     "Magnifique effort, and a little bit unlucky."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "DEU",
+   "b": "CZE",
+   "type": "food",
+   "fact": "the great beer debate"
+  },
+  {
+   "a": "CHE",
+   "b": "BEL",
+   "type": "food",
+   "fact": "the great chocolate debate"
+  },
+  {
+   "a": "ITA",
+   "b": "ARG",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common",
+   "exchange": [
+    [
+     "ITA",
+     "Argentina, half of you has an Italian grandma."
+    ],
+    [
+     "ARG",
+     "More than half, Italy."
+    ],
+    [
+     "ITA",
+     "Nobody makes better pasta than my grandma."
+    ],
+    [
+     "ARG",
+     "Our grandma. Case closed."
+    ]
+   ]
+  },
+  {
+   "a": "ITA",
+   "b": "BRA",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common"
+  },
+  {
+   "a": "JPN",
+   "b": "BRA",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common",
+   "exchange": [
+    [
+     "JPN",
+     "Brazil, you have the biggest Japanese community outside Japan."
+    ],
+    [
+     "BRA",
+     "We bring the sushi to the samba, Japan."
+    ]
+   ]
+  },
+  {
+   "a": "IRL",
+   "b": "USA",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common"
+  },
+  {
+   "a": "TUR",
+   "b": "DEU",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common"
+  },
+  {
+   "a": "GRC",
+   "b": "AUS",
+   "type": "migrate",
+   "fact": "we have a lot of cousins in common"
+  },
+  {
+   "a": "AUT",
+   "b": "AUS",
+   "type": "mixup",
+   "exchange": [
+    [
+     "AUT",
+     "No kangaroos here, Australia."
+    ],
+    [
+     "AUS",
+     "No yodelling here, Austria. Mostly."
+    ],
+    [
+     "AUT",
+     "Sometimes my luggage ends up in your country."
+    ]
+   ]
+  },
+  {
+   "a": "IRL",
+   "b": "ISL",
+   "type": "mixup",
+   "exchange": [
+    [
+     "IRL",
+     "Iceland, people keep thinking we are you."
+    ],
+    [
+     "ISL",
+     "Same here, Ireland. One of us is greener."
+    ],
+    [
+     "IRL",
+     "That would be me."
+    ]
+   ]
+  },
+  {
+   "a": "SVK",
+   "b": "SVN",
+   "type": "mixup"
+  },
+  {
+   "a": "NER",
+   "b": "NGA",
+   "type": "mixup"
+  },
+  {
+   "a": "DOM",
+   "b": "DMA",
+   "type": "mixup"
+  },
+  {
+   "a": "GIN",
+   "b": "GNB",
+   "type": "mixup"
+  },
+  {
+   "a": "GIN",
+   "b": "GNQ",
+   "type": "mixup"
+  },
+  {
+   "a": "GNB",
+   "b": "GNQ",
+   "type": "mixup"
+  },
+  {
+   "a": "GIN",
+   "b": "PNG",
+   "type": "mixup"
+  },
+  {
+   "a": "COG",
+   "b": "COD",
+   "type": "mixup"
+  },
+  {
+   "a": "SDN",
+   "b": "SSD",
+   "type": "mixup"
+  },
+  {
+   "a": "MLI",
+   "b": "MWI",
+   "type": "mixup"
+  },
+  {
+   "a": "USA",
+   "b": "GEO",
+   "type": "mixup"
+  },
+  {
+   "a": "IDN",
+   "b": "MCO",
+   "type": "twin",
+   "fact": "almost the same flag",
+   "exchange": [
+    [
+     "IDN",
+     "Monaco, look at our flags."
+    ],
+    [
+     "MCO",
+     "We are twins, Indonesia. Mine is just smaller."
+    ],
+    [
+     "IDN",
+     "Mine has more islands."
+    ]
+   ]
+  },
+  {
+   "a": "IRL",
+   "b": "CIV",
+   "type": "twin",
+   "fact": "mirror-image flags",
+   "exchange": [
+    [
+     "IRL",
+     "Ivory Coast, we are mirror images."
+    ],
+    [
+     "CIV",
+     "Orange on the left or on the right, Ireland?"
+    ],
+    [
+     "IRL",
+     "Green on the left. Orange on the right is you."
+    ]
+   ]
+  },
+  {
+   "a": "ROU",
+   "b": "TCD",
+   "type": "twin",
+   "fact": "almost the same flag",
+   "exchange": [
+    [
+     "ROU",
+     "Chad, are you sure you are not me?"
+    ],
+    [
+     "TCD",
+     "Same colours, Romania. Slightly different blue."
+    ],
+    [
+     "ROU",
+     "The dice can tell us apart."
+    ]
+   ]
+  },
+  {
+   "a": "HTI",
+   "b": "LIE",
+   "type": "twin",
+   "fact": "the same flag in 1936",
+   "exchange": [
+    [
+     "HTI",
+     "Liechtenstein, remember 1936, when we had the same flag?"
+    ],
+    [
+     "LIE",
+     "Awkward Olympics. I added a crown."
+    ],
+    [
+     "HTI",
+     "I added arms. Now we are both fancy."
+    ]
+   ]
+  },
+  {
+   "a": "IDN",
+   "b": "POL",
+   "type": "twin",
+   "fact": "the same flag, flipped"
+  },
+  {
+   "a": "MCO",
+   "b": "POL",
+   "type": "twin",
+   "fact": "almost the same flag"
+  },
+  {
+   "a": "ROU",
+   "b": "AND",
+   "type": "twin",
+   "fact": "almost the same flag"
+  },
+  {
+   "a": "TCD",
+   "b": "AND",
+   "type": "twin",
+   "fact": "almost the same flag"
+  },
+  {
+   "a": "RUS",
+   "b": "SVN",
+   "type": "twin",
+   "fact": "the same three stripes"
+  },
+  {
+   "a": "RUS",
+   "b": "SVK",
+   "type": "twin",
+   "fact": "the same three stripes"
+  },
+  {
+   "a": "MLI",
+   "b": "SEN",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "MLI",
+   "b": "GIN",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "SEN",
+   "b": "GIN",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "EGY",
+   "b": "YEM",
+   "type": "twin",
+   "fact": "the same three stripes"
+  },
+  {
+   "a": "EGY",
+   "b": "SYR",
+   "type": "twin",
+   "fact": "the same three stripes"
+  },
+  {
+   "a": "SYR",
+   "b": "YEM",
+   "type": "twin",
+   "fact": "the same three stripes"
+  },
+  {
+   "a": "VEN",
+   "b": "COL",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "COL",
+   "b": "ECU",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "VEN",
+   "b": "ECU",
+   "type": "twin",
+   "fact": "the same three colours"
+  },
+  {
+   "a": "JPN",
+   "b": "BGD",
+   "type": "twin",
+   "fact": "a red circle each"
+  },
+  {
+   "a": "GBR",
+   "b": "FRA",
+   "type": "rivalry",
+   "fact": "rugby and football rivalry",
+   "exchange": [
+    [
+     "GBR",
+     "France, rugby, football and now dice. Tea is ready."
+    ],
+    [
+     "FRA",
+     "Of course, United Kingdom. I brought the baguette."
+    ],
+    [
+     "GBR",
+     "And I brought a queue. Very orderly."
+    ],
+    [
+     "FRA",
+     "Orderly? Then the dice will have a surprise for you."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "GBR",
+      "Croissant or scone?"
+     ],
+     [
+      "FRA",
+      "Croissant, with butter. And more butter."
+     ],
+     [
+      "GBR",
+      "Scone, with jam first and cream second."
+     ],
+     [
+      "FRA",
+      "Cream first. Or we cannot talk."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Tennis at Wimbledon, strawberries and cream."
+     ],
+     [
+      "GBR",
+      "Tennis in Paris, red clay and a very good lunch."
+     ],
+     [
+      "FRA",
+      "Two kinds of court and one very polite crowd."
+     ],
+     [
+      "GBR",
+      "Silence, please. The dice are about to bounce."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "I brought a baguette."
+     ],
+     [
+      "FRA",
+      "I brought beans on toast."
+     ],
+     [
+      "GBR",
+      "That is a brave sandwich."
+     ],
+     [
+      "FRA",
+      "It is the national treasure of breakfast."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "The Eurostar is wonderful. London to Paris in two hours."
+     ],
+     [
+      "GBR",
+      "And a lovely train snack."
+     ],
+     [
+      "FRA",
+      "Cheese, coffee, a seat by the window."
+     ],
+     [
+      "GBR",
+      "A very civilised commute."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Rugby time. Six Nations is always a battle."
+     ],
+     [
+      "FRA",
+      "Always friendly, always loud."
+     ],
+     [
+      "GBR",
+      "May the best flag hold the trophy."
+     ],
+     [
+      "FRA",
+      "And may the referee not need a replay."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Big Ben chimes every hour."
+     ],
+     [
+      "GBR",
+      "The Eiffel Tower sparkles every evening."
+     ],
+     [
+      "FRA",
+      "Two famous towers, one rainy day."
+     ],
+     [
+      "GBR",
+      "At least ours has an umbrella shop."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "The Channel is only a short ferry ride apart."
+     ],
+     [
+      "FRA",
+      "And an even shorter walk for the dice."
+     ],
+     [
+      "GBR",
+      "Do not step in the water."
+     ],
+     [
+      "FRA",
+      "We are good swimmers, but only in the final."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Fashion: Paris or London?"
+     ],
+     [
+      "GBR",
+      "Paris, of course, and a very good scarf."
+     ],
+     [
+      "FRA",
+      "London has a fantastic umbrella and some pretty hats."
+     ],
+     [
+      "GBR",
+      "A scarf and an umbrella: a perfect outfit."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Cycling: the Tour de France is the best event."
+     ],
+     [
+      "FRA",
+      "And my riders have done well lately."
+     ],
+     [
+      "GBR",
+      "That is true and I will say nothing more."
+     ],
+     [
+      "FRA",
+      "Pedal politely, then."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "Cheese, cheese, and more cheese."
+     ],
+     [
+      "GBR",
+      "I have a cheddar the size of a car."
+     ],
+     [
+      "FRA",
+      "I have a camembert that can talk."
+     ],
+     [
+      "GBR",
+      "The talking cheese will tell us the future."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Bonjour, my friend."
+     ],
+     [
+      "FRA",
+      "Good morning, mon ami."
+     ],
+     [
+      "GBR",
+      "A very polite fight, then."
+     ],
+     [
+      "FRA",
+      "With a little tea and a little wine."
+     ]
+    ],
+    [
+     [
+      "FRA",
+      "We both have a long list of kings and queens."
+     ],
+     [
+      "GBR",
+      "And a lot of castles to show for it."
+     ],
+     [
+      "FRA",
+      "Let us admire the castles and leave the history at the door."
+     ],
+     [
+      "GBR",
+      "And fight with dice instead of swords."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "GBR",
+     "France, may the best flag win, preferably the Union one."
+    ],
+    [
+     "FRA",
+     "United Kingdom, a croissant and a twenty, please."
+    ],
+    [
+     "GBR",
+     "Tea poured, biscuit dunked, ready."
+    ],
+    [
+     "FRA",
+     "Baguette under the arm, ready."
+    ],
+    [
+     "GBR",
+     "It is raining. A perfect day for dice."
+    ],
+    [
+     "FRA",
+     "It is also raining, but with style."
+    ],
+    [
+     "GBR",
+     "Bonjour, France. Let us be gentlemanly."
+    ],
+    [
+     "FRA",
+     "Hello, United Kingdom. Let us be gentle, mostly."
+    ],
+    [
+     "GBR",
+     "I will roll politely."
+    ],
+    [
+     "FRA",
+     "I will roll with panache."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. Let me buy you a croissant."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. Tea at my place, then."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. That was a proper fight."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. I will say it in both languages."
+    ],
+    [
+     "w",
+     "A victory with panache. And a cup of tea."
+    ],
+    [
+     "l",
+     "I lost, but the baguette is still warm."
+    ],
+    [
+     "w",
+     "Merci, {foe}. We shall do it again."
+    ],
+    [
+     "l",
+     "Good game. The rematch is on the rugby pitch."
+    ],
+    [
+     "w",
+     "The dice were kind. The cheese was kinder."
+    ],
+    [
+     "l",
+     "The dice were unkind. The cheese remains excellent."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "DEU",
+   "b": "POL",
+   "type": "rivalry",
+   "fact": "football and food rivalry",
+   "exchange": [
+    [
+     "DEU",
+     "Poland, a fight today! Please, no space jokes."
+    ],
+    [
+     "POL",
+     "Poland cannot into space. Poland can into d20."
+    ],
+    [
+     "DEU",
+     "I have the better sausages. Prove me wrong."
+    ],
+    [
+     "POL",
+     "Pierogi beat sausages. Roll, Germany."
+    ]
+   ]
+  },
+  {
+   "a": "ARG",
+   "b": "GBR",
+   "type": "rivalry",
+   "fact": "football rivalry",
+   "exchange": [
+    [
+     "ARG",
+     "United Kingdom, a football story for the ages. Now with dice."
+    ],
+    [
+     "GBR",
+     "Football only. Everything else stays off the pitch."
+    ],
+    [
+     "ARG",
+     "Of course. Tonight we play it with a d20."
+    ],
+    [
+     "GBR",
+     "May the best flag win. And may it be me."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "GBR",
+      "Football came home in the first place."
+     ],
+     [
+      "ARG",
+      "And then it went to my country and learned to dance."
+     ],
+     [
+      "GBR",
+      "It did learn some good moves."
+     ],
+     [
+      "ARG",
+      "Tango in the stands, tea at half time."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Steak or roast dinner?"
+     ],
+     [
+      "GBR",
+      "Asado, slowly, over a fire, with all the friends."
+     ],
+     [
+      "ARG",
+      "Roast dinner, with a Yorkshire pudding the size of a hat."
+     ],
+     [
+      "GBR",
+      "Let us have both and fall asleep before the roll."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Mate or tea?"
+     ],
+     [
+      "ARG",
+      "Mate, shared in a circle, one gourd for everyone."
+     ],
+     [
+      "GBR",
+      "Tea, one cup each, milk in after."
+     ],
+     [
+      "ARG",
+      "Milk after is a crime, but I will allow it today."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Welsh settlers once founded a village in Patagonia."
+     ],
+     [
+      "GBR",
+      "And they still serve tea and cake there."
+     ],
+     [
+      "ARG",
+      "A little piece of the UK at the end of the world."
+     ],
+     [
+      "GBR",
+      "With a very Argentine view of the mountains."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Rugby time. The Pumas are famous for a reason."
+     ],
+     [
+      "ARG",
+      "The Lions have heard of them."
+     ],
+     [
+      "GBR",
+      "Roaring on both sides, then."
+     ],
+     [
+      "ARG",
+      "And a friendly handshake in the middle."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Dulce de leche on toast is my breakfast."
+     ],
+     [
+      "GBR",
+      "Marmalade is mine."
+     ],
+     [
+      "ARG",
+      "Dulce de leche beats marmalade."
+     ],
+     [
+      "GBR",
+      "Marmalade beats everything at the Paddington bear level."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Polo is a very elegant sport."
+     ],
+     [
+      "ARG",
+      "On horseback, with a mallet, and a lot of hats."
+     ],
+     [
+      "GBR",
+      "I will play, if the horse approves."
+     ],
+     [
+      "ARG",
+      "The horse has already voted for me."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "It rains a lot in my country."
+     ],
+     [
+      "GBR",
+      "Mine too, but we call it atmospheric."
+     ],
+     [
+      "ARG",
+      "In Buenos Aires we call it a good excuse for coffee."
+     ],
+     [
+      "GBR",
+      "We call it Tuesday."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Queueing is an art in my country."
+     ],
+     [
+      "ARG",
+      "Mine too, as long as the queue is for an empanada."
+     ],
+     [
+      "GBR",
+      "Then it is a delicious queue."
+     ],
+     [
+      "ARG",
+      "I will join, and pretend I was always at the front."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Do you drive on the left or on the right?"
+     ],
+     [
+      "GBR",
+      "I drive on the left. It is a family tradition."
+     ],
+     [
+      "ARG",
+      "I drive on the right. It is the right thing to do."
+     ],
+     [
+      "GBR",
+      "Then we should never meet on a road."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Pigeons in the square, big bird in the sky."
+     ],
+     [
+      "ARG",
+      "A condor beats a pigeon any day."
+     ],
+     [
+      "GBR",
+      "The pigeon does the cheering."
+     ],
+     [
+      "ARG",
+      "Polite, loud, and always hungry."
+     ]
+    ],
+    [
+     [
+      "ARG",
+      "Nobody does a goal celebration like us."
+     ],
+     [
+      "GBR",
+      "Except for the football fans of the UK, with their songs."
+     ],
+     [
+      "ARG",
+      "We sing the whole match through."
+     ],
+     [
+      "GBR",
+      "A friendly noise contest, then."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "GBR",
+     "Argentina, a good game and a better handshake."
+    ],
+    [
+     "ARG",
+     "United Kingdom, I brought asado and a twenty."
+    ],
+    [
+     "GBR",
+     "Tea is poured, dice are warm, ready to roll."
+    ],
+    [
+     "ARG",
+     "Mate in hand, nerves in check, ready to roll."
+    ],
+    [
+     "GBR",
+     "Football, rugby, polo, now dice. A great rivalry."
+    ],
+    [
+     "ARG",
+     "May the best flag hold the dice."
+    ],
+    [
+     "GBR",
+     "I would like a clean, polite, fair fight."
+    ],
+    [
+     "ARG",
+     "Clean, loud, and with a bit of tango."
+    ],
+    [
+     "GBR",
+     "Keep calm and roll a twenty."
+    ],
+    [
+     "ARG",
+     "Keep calm and cheer a lot."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. Come for tea or mate whenever."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The rematch will be on grass."
+    ],
+    [
+     "w",
+     "A great match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. I will send dulce de leche."
+    ],
+    [
+     "w",
+     "That was a proper fight. Respect, {foe}."
+    ],
+    [
+     "l",
+     "I lost, but the crowd was wonderful."
+    ],
+    [
+     "w",
+     "Shake hands, {foe}. We have a long history of football."
+    ],
+    [
+     "l",
+     "The dice were not with me, but the songs were."
+    ],
+    [
+     "w",
+     "I will put the trophy next to the teapot."
+    ],
+    [
+     "l",
+     "We go again at the next rugby or football. Good luck."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "IND",
+   "b": "PAK",
+   "type": "rivalry",
+   "fact": "cricket rivalry",
+   "exchange": [
+    [
+     "IND",
+     "Pakistan, the whole world stops for our cricket."
+    ],
+    [
+     "PAK",
+     "Tonight it is a d20. I still expect a thriller."
+    ],
+    [
+     "IND",
+     "Same nerves as a last-over finish."
+    ],
+    [
+     "PAK",
+     "Cricket fans everywhere are reaching for the snacks."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "IND",
+      "Cricket first, everything else second."
+     ],
+     [
+      "PAK",
+      "Cricket first, tea second, dinner third."
+     ],
+     [
+      "IND",
+      "A very sensible order of things."
+     ],
+     [
+      "PAK",
+      "And the dice are a bit like a very short over."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Biryani: whose is the best?"
+     ],
+     [
+      "IND",
+      "Mine, with a lot of spice and a lot of love."
+     ],
+     [
+      "PAK",
+      "Mine, with a lot of spice and a lot of love too."
+     ],
+     [
+      "IND",
+      "Let us make a big pot and share."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Chai with ginger or with cardamom?"
+     ],
+     [
+      "PAK",
+      "Both, and a biscuit to dunk."
+     ],
+     [
+      "IND",
+      "Both, and a samosa to follow."
+     ],
+     [
+      "PAK",
+      "Let us start a tea stall at the stadium."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Mangoes are the king of fruit."
+     ],
+     [
+      "IND",
+      "A king with a very sticky crown."
+     ],
+     [
+      "PAK",
+      "Sweet, juicy, and always messy."
+     ],
+     [
+      "IND",
+      "A delicious reason to hold the dice with both hands."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Bollywood has a song for every moment."
+     ],
+     [
+      "PAK",
+      "Our music has a song for every wedding."
+     ],
+     [
+      "IND",
+      "A song for every wedding and every roll."
+     ],
+     [
+      "PAK",
+      "Please do not dance on the dice table."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Truck art is the most colourful in the world."
+     ],
+     [
+      "IND",
+      "Rickshaw art is very colourful too."
+     ],
+     [
+      "PAK",
+      "A rainbow on wheels, honking happily."
+     ],
+     [
+      "IND",
+      "Very loud and very pretty."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Field hockey used to be our thing."
+     ],
+     [
+      "PAK",
+      "It still is, a little, with a lot of pride."
+     ],
+     [
+      "IND",
+      "We both have a long list of old trophies."
+     ],
+     [
+      "PAK",
+      "And a very long list of fans."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Jalebi, gulab jamun, every sweet in the shop."
+     ],
+     [
+      "IND",
+      "The sweeter, the better."
+     ],
+     [
+      "PAK",
+      "The stickier, the better."
+     ],
+     [
+      "IND",
+      "A dessert fight is a good fight."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "How spicy do you like your curry?"
+     ],
+     [
+      "PAK",
+      "Spicy enough to make the dice sweat."
+     ],
+     [
+      "IND",
+      "Spicy enough to make the cricket ball cry."
+     ],
+     [
+      "PAK",
+      "Then let us have a mild dinner after."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Weddings: three days, a thousand guests."
+     ],
+     [
+      "IND",
+      "Mine: five days, two thousand guests."
+     ],
+     [
+      "PAK",
+      "Then dessert has to be enormous."
+     ],
+     [
+      "IND",
+      "Of course. And the dancing has to match."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Cricket on the street with a tennis ball."
+     ],
+     [
+      "PAK",
+      "A bat made of a plank and a lot of dreams."
+     ],
+     [
+      "IND",
+      "That is how champions start."
+     ],
+     [
+      "PAK",
+      "And how windows get broken."
+     ]
+    ],
+    [
+     [
+      "PAK",
+      "Kabaddi is a sport of breath and courage."
+     ],
+     [
+      "IND",
+      "Hold your breath and say the word."
+     ],
+     [
+      "PAK",
+      "Kabaddi, kabaddi, kabaddi."
+     ],
+     [
+      "IND",
+      "The dice roll is much less tiring."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "IND",
+     "Pakistan, a friendly fight and a cup of chai."
+    ],
+    [
+     "PAK",
+     "India, a friendly fight and a plate of biryani."
+    ],
+    [
+     "IND",
+     "My bat is ready. So is my d20."
+    ],
+    [
+     "PAK",
+     "My bat is ready too. Which is silly in a dice game."
+    ],
+    [
+     "IND",
+     "Great rivals make great matches."
+    ],
+    [
+     "PAK",
+     "Great matches make great friends."
+    ],
+    [
+     "IND",
+     "May the dice be as sweet as a mango."
+    ],
+    [
+     "PAK",
+     "May the dice be as sweet as a jalebi."
+    ],
+    [
+     "IND",
+     "Let us play a fair and joyful game."
+    ],
+    [
+     "PAK",
+     "Let us play a loud and joyful game."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. I will share the sweets."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. I will bring the tea."
+    ],
+    [
+     "w",
+     "A great match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A great match. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I was nervous. My bat shook a little."
+    ],
+    [
+     "l",
+     "I lost, but the biryani was wonderful."
+    ],
+    [
+     "w",
+     "A handshake and a dessert, {foe}."
+    ],
+    [
+     "l",
+     "A rematch soon, with a bigger pot of chai."
+    ],
+    [
+     "w",
+     "The dice were sweet today."
+    ],
+    [
+     "l",
+     "The dice were spicy today. Too spicy."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "JPN",
+   "b": "KOR",
+   "type": "rivalry",
+   "fact": "football rivalry",
+   "exchange": [
+    [
+     "JPN",
+     "South Korea, football fans will love this one."
+    ],
+    [
+     "KOR",
+     "A d20 instead of a ball. I like my odds."
+    ],
+    [
+     "JPN",
+     "The loser buys the winner dinner."
+    ],
+    [
+     "KOR",
+     "Deal. I hope you like kimchi."
+    ]
+   ],
+   "exchanges": [
+    [
+     [
+      "JPN",
+      "Ramen or ramyeon?"
+     ],
+     [
+      "KOR",
+      "Ramyeon, with extra spice and a raw egg."
+     ],
+     [
+      "JPN",
+      "Ramen, with a rich pork broth."
+     ],
+     [
+      "KOR",
+      "Both are the best on a rainy day."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "J-pop or K-pop?"
+     ],
+     [
+      "JPN",
+      "K-pop, with a very sharp dance."
+     ],
+     [
+      "KOR",
+      "J-pop, with a very sweet tune."
+     ],
+     [
+      "JPN",
+      "A choreography off, then, after the roll."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Sushi or gimbap?"
+     ],
+     [
+      "KOR",
+      "Gimbap, perfect for a picnic."
+     ],
+     [
+      "JPN",
+      "Sushi, perfect for a counter."
+     ],
+     [
+      "KOR",
+      "Let us have a picnic at the sushi counter."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "Anime or K-drama?"
+     ],
+     [
+      "JPN",
+      "K-drama, with a very big cry."
+     ],
+     [
+      "KOR",
+      "Anime, with a very big transformation."
+     ],
+     [
+      "JPN",
+      "Both end on a cliffhanger."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Karaoke or noraebang?"
+     ],
+     [
+      "KOR",
+      "Noraebang, in a private room with a tambourine."
+     ],
+     [
+      "JPN",
+      "Karaoke, in a private room with a microphone."
+     ],
+     [
+      "KOR",
+      "The same room, a different snack."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "Bowing is a very important greeting."
+     ],
+     [
+      "JPN",
+      "We bow a lot, too, politely."
+     ],
+     [
+      "KOR",
+      "A very respectful tradition."
+     ],
+     [
+      "JPN",
+      "And very good for the back."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Taekwondo or judo?"
+     ],
+     [
+      "KOR",
+      "Taekwondo, with a lot of kicks."
+     ],
+     [
+      "JPN",
+      "Judo, with a lot of throws."
+     ],
+     [
+      "KOR",
+      "Please do not throw or kick the dice."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "Heated floors in winter are a joy."
+     ],
+     [
+      "JPN",
+      "A kotatsu with a blanket is also a joy."
+     ],
+     [
+      "KOR",
+      "Warm toes are the best kind of luck."
+     ],
+     [
+      "JPN",
+      "A very fair fight with very warm toes."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Baseball is a very serious matter."
+     ],
+     [
+      "KOR",
+      "And very noisy in the stands."
+     ],
+     [
+      "JPN",
+      "Chants, drums and a lot of snacks."
+     ],
+     [
+      "KOR",
+      "A very good place to roll."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "Vending machines on every corner."
+     ],
+     [
+      "JPN",
+      "Convenience stores on every corner."
+     ],
+     [
+      "KOR",
+      "A very convenient fight, then."
+     ],
+     [
+      "JPN",
+      "Never too far from a hot drink."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Cherry blossoms and spring picnics."
+     ],
+     [
+      "KOR",
+      "Cherry blossoms and spring photos."
+     ],
+     [
+      "JPN",
+      "We have the same flower and the same joy."
+     ],
+     [
+      "KOR",
+      "And the same sneezing."
+     ]
+    ],
+    [
+     [
+      "KOR",
+      "Kimchi is a very long story."
+     ],
+     [
+      "JPN",
+      "Pickled plums are a very long story too."
+     ],
+     [
+      "KOR",
+      "A story that tastes better with rice."
+     ],
+     [
+      "JPN",
+      "A very good point."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "JPN",
+     "South Korea, a friendly fight and a polite bow."
+    ],
+    [
+     "KOR",
+     "Japan, a friendly fight and a lively cheer."
+    ],
+    [
+     "JPN",
+     "I practised my roll in the mirror."
+    ],
+    [
+     "KOR",
+     "I practised my roll with my favourite song."
+    ],
+    [
+     "JPN",
+     "May the best dice win."
+    ],
+    [
+     "KOR",
+     "May the best flag shine."
+    ],
+    [
+     "JPN",
+     "A great rivalry makes a great game."
+    ],
+    [
+     "KOR",
+     "A great game makes a great friendship."
+    ],
+    [
+     "JPN",
+     "I am ready, South Korea."
+    ],
+    [
+     "KOR",
+     "I am ready, Japan."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The ramen is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The ramyeon is on me."
+    ],
+    [
+     "w",
+     "A great fight. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A great fight. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I will sing a little tonight."
+    ],
+    [
+     "l",
+     "I will sing a sad song tonight, softly."
+    ],
+    [
+     "w",
+     "A big bow to a fine opponent."
+    ],
+    [
+     "l",
+     "A big bow to a fine champion."
+    ],
+    [
+     "w",
+     "The dice were gentle today."
+    ],
+    [
+     "l",
+     "The dice were sharp today, but the day was lovely."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "ESP",
+   "b": "ITA",
+   "type": "rivalry",
+   "fact": "football and food rivalry",
+   "exchange": [
+    [
+     "ESP",
+     "Italy, football, food, style. We have a lot to settle."
+    ],
+    [
+     "ITA",
+     "Spain, I brought pasta. Did you bring paella?"
+    ],
+    [
+     "ESP",
+     "Always. Let the dice decide the lunch menu."
+    ],
+    [
+     "ITA",
+     "Whoever loses cooks the other a meal."
+    ]
+   ]
+  },
+  {
+   "a": "USA",
+   "b": "CHN",
+   "type": "rivalry",
+   "fact": "ping-pong diplomacy",
+   "exchanges": [
+    [
+     [
+      "USA",
+      "Fortune cookie says I will win today."
+     ],
+     [
+      "CHN",
+      "Fortune cookies were invented in California."
+     ],
+     [
+      "USA",
+      "Then it is a very reliable fortune."
+     ],
+     [
+      "CHN",
+      "It also says to check the dice."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Remember ping-pong diplomacy?"
+     ],
+     [
+      "USA",
+      "Best friendly match in history."
+     ],
+     [
+      "CHN",
+      "Tonight we use a bigger ball. Twenty sides."
+     ],
+     [
+      "USA",
+      "Same spirit, higher stakes."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Can I use a fork on the noodles?"
+     ],
+     [
+      "CHN",
+      "You may. The noodles will judge you quietly."
+     ],
+     [
+      "USA",
+      "I accept being judged by noodles."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Basketball was invented in your country."
+     ],
+     [
+      "USA",
+      "And your tallest player made it huge in mine."
+     ],
+     [
+      "CHN",
+      "Tall flag, big impact."
+     ],
+     [
+      "USA",
+      "He could dunk on both of us."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "We invented fireworks."
+     ],
+     [
+      "USA",
+      "We invented the Fourth of July to use them all."
+     ],
+     [
+      "CHN",
+      "Fair. Nobody has used more."
+     ],
+     [
+      "USA",
+      "Let us save a few for the winner."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Coffee. Large. Iced. At any hour."
+     ],
+     [
+      "CHN",
+      "Tea. Hot. Patient. Thousands of years."
+     ],
+     [
+      "USA",
+      "My coffee is already finished."
+     ],
+     [
+      "CHN",
+      "My tea is only getting started."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Medal table at the next Olympics again."
+     ],
+     [
+      "USA",
+      "We are neck and neck most years."
+     ],
+     [
+      "CHN",
+      "Then let a die settle it for once."
+     ],
+     [
+      "USA",
+      "Finally, a judge that needs no replay."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Bald eagle on my shoulder, ready."
+     ],
+     [
+      "CHN",
+      "Giant panda on mine. Asleep, but ready."
+     ],
+     [
+      "USA",
+      "A sleeping panda is the scariest kind."
+     ],
+     [
+      "CHN",
+      "He only wakes up for bamboo and the final."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "My trains cross the country in hours."
+     ],
+     [
+      "USA",
+      "My road trips take days but have a playlist."
+     ],
+     [
+      "CHN",
+      "Trains have playlists too."
+     ],
+     [
+      "USA",
+      "Not with a snack stop every hour."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Chinese takeaway in a paper box is my favourite."
+     ],
+     [
+      "CHN",
+      "That box was your idea. The noodles are mine."
+     ],
+     [
+      "USA",
+      "Perfect partnership."
+     ],
+     [
+      "CHN",
+      "Let us stay friends until the dice speak."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Eight is the luckiest number in my country."
+     ],
+     [
+      "USA",
+      "Seven is ours. Lucky sevens."
+     ],
+     [
+      "CHN",
+      "So we need a fifteen between us."
+     ],
+     [
+      "USA",
+      "A natural twenty would be nicer."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Hollywood. Blockbusters. Popcorn."
+     ],
+     [
+      "CHN",
+      "Kung fu films. Flying swordsmen. No wires visible."
+     ],
+     [
+      "USA",
+      "There were definitely wires."
+     ],
+     [
+      "CHN",
+      "A good magician never shows the wires."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "USA",
+     "Big stadium, big dice, big snacks. Ready."
+    ],
+    [
+     "CHN",
+     "I brought my lucky eight. It has been practising."
+    ],
+    [
+     "USA",
+     "China, may the best flag win. Preferably mine."
+    ],
+    [
+     "CHN",
+     "United States, I have tea. You have coffee. Let us begin."
+    ],
+    [
+     "USA",
+     "I stretched. I hydrated. I have a very loud anthem."
+    ],
+    [
+     "CHN",
+     "Patience is a strength. So is a twenty."
+    ],
+    [
+     "USA",
+     "Friendly match, firm handshake, serious dice."
+    ],
+    [
+     "CHN",
+     "My panda is watching. No pressure."
+    ],
+    [
+     "USA",
+     "Stars and stripes on, eagle warmed up."
+    ],
+    [
+     "CHN",
+     "Five stars on a red flag, and one star roll to come."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. I will bring the snacks next time."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. My tea is cold but my spirit is not."
+    ],
+    [
+     "w",
+     "That was close. {foe}, you are a great opponent."
+    ],
+    [
+     "l",
+     "A rematch, {foe}? Same table, same friendly spirit."
+    ],
+    [
+     "w",
+     "I will not gloat. Much. Okay, a little."
+    ],
+    [
+     "l",
+     "The dice have spoken. The noodles are still on me."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. Please send the fortune cookie."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. Enjoy the fireworks."
+    ],
+    [
+     "w",
+     "Ping-pong diplomacy works. Pass the paddle."
+    ],
+    [
+     "l",
+     "I rolled badly. Tomorrow is a new bracket."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "USA",
+   "b": "RUS",
+   "type": "sport",
+   "fact": "a chess and hockey rivalry",
+   "exchanges": [
+    [
+     [
+      "USA",
+      "Eagle versus bear. Who is the scarier mascot?"
+     ],
+     [
+      "RUS",
+      "The bear is bigger. The eagle is faster."
+     ],
+     [
+      "USA",
+      "We are both better at posters than at fighting."
+     ],
+     [
+      "RUS",
+      "Agreed. Posters first."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Chess champions, my country has plenty."
+     ],
+     [
+      "USA",
+      "I have a few trophies too, and one very patient hamster."
+     ],
+     [
+      "RUS",
+      "A hamster is not a chess piece."
+     ],
+     [
+      "USA",
+      "He is the strongest pawn I have."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Burgers or borscht?"
+     ],
+     [
+      "RUS",
+      "Borscht, with cream."
+     ],
+     [
+      "USA",
+      "Burgers, with everything."
+     ],
+     [
+      "RUS",
+      "Let us order both and argue afterwards."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Ice hockey is a serious matter in my country."
+     ],
+     [
+      "USA",
+      "My famous win on ice still gets a documentary every year."
+     ],
+     [
+      "RUS",
+      "And my teams still train in snow for fun."
+     ],
+     [
+      "USA",
+      "Then it is a fair fight on ice."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "We put a flag on the Moon."
+     ],
+     [
+      "RUS",
+      "We sent the first satellite around the Earth."
+     ],
+     [
+      "USA",
+      "So you went first and we went further."
+     ],
+     [
+      "RUS",
+      "Good. We both get a plaque."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Matryoshka dolls always have another one inside."
+     ],
+     [
+      "RUS",
+      "That is how my dice rolls feel sometimes."
+     ],
+     [
+      "USA",
+      "A twenty inside a nineteen inside a one."
+     ],
+     [
+      "RUS",
+      "Open them slowly."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Do you have any snow at all?"
+     ],
+     [
+      "USA",
+      "Enough to build a stadium out of it."
+     ],
+     [
+      "RUS",
+      "I have snow in two states only."
+     ],
+     [
+      "USA",
+      "It is a snowball fight, then, with a bigger map."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Ballet is my national treasure."
+     ],
+     [
+      "RUS",
+      "Baseball is mine. Both are very graceful if you squint."
+     ],
+     [
+      "USA",
+      "A leap versus a slide into home."
+     ],
+     [
+      "RUS",
+      "Let the dice choose the winner of the leap."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "My trains cover a record distance across the country."
+     ],
+     [
+      "USA",
+      "My highways go forever, too."
+     ],
+     [
+      "RUS",
+      "Then neither of us is ever late."
+     ],
+     [
+      "USA",
+      "Both of us are always on a road trip."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "I make the biggest hat in the world."
+     ],
+     [
+      "RUS",
+      "A fur hat or a cowboy hat?"
+     ],
+     [
+      "USA",
+      "The one with the most dice on it."
+     ],
+     [
+      "RUS",
+      "Then we are matched in fashion at least."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Nesting dolls hold smaller dolls inside."
+     ],
+     [
+      "USA",
+      "Then my team is a doll with a hockey stick inside."
+     ],
+     [
+      "RUS",
+      "And mine is a doll with a baseball cap inside."
+     ],
+     [
+      "USA",
+      "Opening them one by one is the best part."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Space station, orbit, zero gravity."
+     ],
+     [
+      "RUS",
+      "Floating dice would be hard to read."
+     ],
+     [
+      "USA",
+      "A natural twenty in zero gravity, imagine."
+     ],
+     [
+      "RUS",
+      "It would never land."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "USA",
+     "Russia, let us make this a fair and friendly game."
+    ],
+    [
+     "RUS",
+     "United States, I brought the big hat for luck."
+    ],
+    [
+     "USA",
+     "I rehearsed my victory speech. It is very short."
+    ],
+    [
+     "RUS",
+     "I rehearsed my victory speech. It has three parts."
+    ],
+    [
+     "USA",
+     "Hockey sticks on the wall, dice in my hand."
+    ],
+    [
+     "RUS",
+     "Chess mind, hockey heart, steady dice hand."
+    ],
+    [
+     "USA",
+     "The eagle is warmed up and nervous."
+    ],
+    [
+     "RUS",
+     "The bear is awake and a little curious."
+    ],
+    [
+     "USA",
+     "May the best country roll the best number."
+    ],
+    [
+     "RUS",
+     "Whatever happens, the borscht is on me."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Great match, {foe}. The bear fought hard."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. A rematch on ice sometime?"
+    ],
+    [
+     "w",
+     "That was a proper game. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "I take the loss and the borscht back home."
+    ],
+    [
+     "w",
+     "Lucky dice, or a good chess plan. Perhaps both."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. Save a hat for me."
+    ],
+    [
+     "w",
+     "Fair game, {foe}. We do this again soon."
+    ],
+    [
+     "l",
+     "The eagle bows. The bear nods. Good day."
+    ],
+    [
+     "w",
+     "I will keep the gold dice on a high shelf."
+    ],
+    [
+     "l",
+     "Next round of chess, then. My hamster is ready."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "USA",
+   "b": "MEX",
+   "type": "border",
+   "fact": "co-hosts of a World Cup",
+   "exchanges": [
+    [
+     [
+      "USA",
+      "Tacos are the greatest food ever made."
+     ],
+     [
+      "MEX",
+      "I know. I invented them. You are welcome."
+     ],
+     [
+      "USA",
+      "Yours are better. Mine have too much cheese."
+     ],
+     [
+      "MEX",
+      "Never too much cheese."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "We co-hosted a World Cup together."
+     ],
+     [
+      "USA",
+      "And we shared the cheering and the traffic."
+     ],
+     [
+      "MEX",
+      "Best neighbours for a party."
+     ],
+     [
+      "USA",
+      "Bring the guacamole."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Nachos were invented in your country."
+     ],
+     [
+      "MEX",
+      "By a waiter named Nacho. True story."
+     ],
+     [
+      "USA",
+      "I thank him every Super Bowl."
+     ],
+     [
+      "MEX",
+      "Send him a thank-you card with sprinkles."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "Chocolate came from my land first."
+     ],
+     [
+      "USA",
+      "And we made it into a candy bar with peanuts."
+     ],
+     [
+      "MEX",
+      "That is a strange but delightful upgrade."
+     ],
+     [
+      "USA",
+      "A cultural exchange of snacks."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Lucha libre has the best masks."
+     ],
+     [
+      "MEX",
+      "Wrestling here has the best entrances."
+     ],
+     [
+      "USA",
+      "We should share a cape."
+     ],
+     [
+      "MEX",
+      "The cape would be too long for the ring."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "Mariachi trumpets at sunrise."
+     ],
+     [
+      "USA",
+      "Country guitars at sunset."
+     ],
+     [
+      "MEX",
+      "Then the day is musical from end to end."
+     ],
+     [
+      "USA",
+      "With tacos in between."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Can I borrow some chilli?"
+     ],
+     [
+      "MEX",
+      "Be careful. It is stronger than your flag."
+     ],
+     [
+      "USA",
+      "I will start with a tiny drop."
+     ],
+     [
+      "MEX",
+      "That is how everyone starts."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "Burritos are the king of lunch."
+     ],
+     [
+      "USA",
+      "A Mexican idea with a very American size."
+     ],
+     [
+      "MEX",
+      "I like a lunch that needs a nap afterwards."
+     ],
+     [
+      "USA",
+      "A nap is part of the recipe."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Baseball or football?"
+     ],
+     [
+      "MEX",
+      "Fútbol, the round one."
+     ],
+     [
+      "USA",
+      "Mine has helmets and a pause every minute."
+     ],
+     [
+      "MEX",
+      "Then we are both right and slightly confused."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "Avocado is my gift to the world."
+     ],
+     [
+      "USA",
+      "And mine is putting it on everything."
+     ],
+     [
+      "MEX",
+      "Even toast. Especially toast."
+     ],
+     [
+      "USA",
+      "A generous nation indeed."
+     ]
+    ],
+    [
+     [
+      "USA",
+      "Our border is long and friendly."
+     ],
+     [
+      "MEX",
+      "And so are our weekend road trips."
+     ],
+     [
+      "USA",
+      "Long drives are great with a map and a taco."
+     ],
+     [
+      "MEX",
+      "A map is optional with a taco."
+     ]
+    ],
+    [
+     [
+      "MEX",
+      "Piñatas are the best party game."
+     ],
+     [
+      "USA",
+      "You hit it with a stick and sweets fall out."
+     ],
+     [
+      "MEX",
+      "That is basically my whole economy."
+     ],
+     [
+      "USA",
+      "Leave some candy for the dice."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "USA",
+     "Mexico, good neighbours, bad rolls for one of us."
+    ],
+    [
+     "MEX",
+     "United States, I brought tacos for after the fight."
+    ],
+    [
+     "USA",
+     "Hands across the border, then dice across the table."
+    ],
+    [
+     "MEX",
+     "My sombrero is on and my luck is on."
+    ],
+    [
+     "USA",
+     "I hope the guacamole is on your side of the table."
+    ],
+    [
+     "MEX",
+     "I hope the nachos are on yours."
+    ],
+    [
+     "USA",
+     "Friendly match, firm handshake, big sparkle in the eyes."
+    ],
+    [
+     "MEX",
+     "May the dice be as warm as the sun."
+    ],
+    [
+     "USA",
+     "Starry and striped and ready to roll."
+    ],
+    [
+     "MEX",
+     "Eagle, snake, cactus and a twenty."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. Tacos are on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The nachos are on me, then."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. The border stays friendly."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. Please save me a seat."
+    ],
+    [
+     "w",
+     "That was close. I need a lie down and a burrito."
+    ],
+    [
+     "l",
+     "I lost, but the guacamole was excellent."
+    ],
+    [
+     "w",
+     "Muchas gracias, {foe}. You are a good neighbour."
+    ],
+    [
+     "l",
+     "Next time I bring a bigger sombrero."
+    ],
+    [
+     "w",
+     "I will share the win. Pass the chips."
+    ],
+    [
+     "l",
+     "The dice have spoken. The salsa has not."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "GBR",
+   "b": "DEU",
+   "type": "sport",
+   "fact": "football, trains and Christmas trees",
+   "exchanges": [
+    [
+     [
+      "DEU",
+      "Penalty shootouts are very stressful."
+     ],
+     [
+      "GBR",
+      "We both know that very well."
+     ],
+     [
+      "DEU",
+      "Perhaps a dice roll is gentler."
+     ],
+     [
+      "GBR",
+      "The dice do not have a goalkeeper."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Your trains are always on time."
+     ],
+     [
+      "DEU",
+      "Not always. We have a reputation, and also a delay."
+     ],
+     [
+      "GBR",
+      "My trains are always late and full of tea."
+     ],
+     [
+      "DEU",
+      "Then we both have a good excuse for the weather."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "The Christmas tree came to the UK from your country."
+     ],
+     [
+      "GBR",
+      "A gift by a prince, a very long time ago."
+     ],
+     [
+      "DEU",
+      "It still sparkles every December."
+     ],
+     [
+      "GBR",
+      "And it still loses needles on the carpet."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Sausage or sausage roll?"
+     ],
+     [
+      "DEU",
+      "Sausage, with mustard and bread."
+     ],
+     [
+      "GBR",
+      "Sausage roll, with pastry and ketchup."
+     ],
+     [
+      "DEU",
+      "I will have both and apologise to nobody."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "My motorways have no speed limit in places."
+     ],
+     [
+      "GBR",
+      "My roads have a roundabout every ten metres."
+     ],
+     [
+      "DEU",
+      "I would rather be fast than dizzy."
+     ],
+     [
+      "GBR",
+      "I would rather be dizzy than ticketed."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Coffee and cake at four o'clock is a rule."
+     ],
+     [
+      "DEU",
+      "Tea and cake at four o'clock is a rule too."
+     ],
+     [
+      "GBR",
+      "Then we share the best rule there is."
+     ],
+     [
+      "DEU",
+      "A rule with a very short queue and a long fork."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Wembley or Berlin?"
+     ],
+     [
+      "GBR",
+      "Wembley has the arch."
+     ],
+     [
+      "DEU",
+      "Berlin has the gate."
+     ],
+     [
+      "GBR",
+      "Both have huge crowds and plenty of snacks."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "I brought a very precise spreadsheet."
+     ],
+     [
+      "DEU",
+      "I brought a very polite apology."
+     ],
+     [
+      "GBR",
+      "A spreadsheet beats an apology."
+     ],
+     [
+      "DEU",
+      "An apology beats a missing spreadsheet."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Our royal families share a few cousins."
+     ],
+     [
+      "GBR",
+      "We have been family at the tea table before."
+     ],
+     [
+      "DEU",
+      "Very civilised, if a little confusing."
+     ],
+     [
+      "GBR",
+      "A family tree with a lot of branches."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Pretzel or crumpet?"
+     ],
+     [
+      "DEU",
+      "Pretzel, with a lot of salt."
+     ],
+     [
+      "GBR",
+      "Crumpet, with a lot of butter."
+     ],
+     [
+      "DEU",
+      "Let us trade a bite and compare."
+     ]
+    ],
+    [
+     [
+      "DEU",
+      "Your words can be very, very long."
+     ],
+     [
+      "GBR",
+      "One word, a whole sentence. It saves time."
+     ],
+     [
+      "DEU",
+      "I use many short words and say sorry in between."
+     ],
+     [
+      "GBR",
+      "Then we both get there, politely."
+     ]
+    ],
+    [
+     [
+      "GBR",
+      "Football came home."
+     ],
+     [
+      "DEU",
+      "And it went to Berlin for a drink."
+     ],
+     [
+      "GBR",
+      "A lot of football travels home eventually."
+     ],
+     [
+      "DEU",
+      "Like trains, with delays."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "GBR",
+     "Germany, firm handshake, polite roll."
+    ],
+    [
+     "DEU",
+     "United Kingdom, precise roll, friendly heart."
+    ],
+    [
+     "GBR",
+     "I brought tea. And a sausage roll."
+    ],
+    [
+     "DEU",
+     "I brought coffee. And a pretzel."
+    ],
+    [
+     "GBR",
+     "Football taught me how to lose with grace. Hopefully."
+    ],
+    [
+     "DEU",
+     "Football taught me how to prepare. A lot."
+    ],
+    [
+     "GBR",
+     "A fair fight and a cup of tea after."
+    ],
+    [
+     "DEU",
+     "A fair fight and a slice of cake after."
+    ],
+    [
+     "GBR",
+     "I have a lucky tea bag in my pocket."
+    ],
+    [
+     "DEU",
+     "I have a lucky spreadsheet in mine."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. Cake is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. Tea is on me."
+    ],
+    [
+     "w",
+     "Danke, {foe}. A very fair match."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. A fine roll."
+    ],
+    [
+     "w",
+     "I will not mention penalties. Much."
+    ],
+    [
+     "l",
+     "I lost, but the pretzel was lovely."
+    ],
+    [
+     "w",
+     "A great game. See you in the next round."
+    ],
+    [
+     "l",
+     "We shall return, with an even better spreadsheet."
+    ],
+    [
+     "w",
+     "The tea was lucky. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "The dice were unkind. The cake was not."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "CHN",
+   "b": "IND",
+   "type": "rivalry",
+   "fact": "two big countries with a long history of friendly trade in ideas",
+   "exchanges": [
+    [
+     [
+      "CHN",
+      "Cha or chai?"
+     ],
+     [
+      "IND",
+      "Chai, with milk and ginger."
+     ],
+     [
+      "CHN",
+      "Cha, plain and green and patient."
+     ],
+     [
+      "IND",
+      "Both words come from the same old tea. Cheers."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Zero was invented in my country."
+     ],
+     [
+      "CHN",
+      "Paper was invented in mine."
+     ],
+     [
+      "IND",
+      "A zero on a piece of paper, then."
+     ],
+     [
+      "CHN",
+      "That is exactly the score I hope not to get."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Chess started in my country."
+     ],
+     [
+      "IND",
+      "And we have our own version with a river on the board."
+     ],
+     [
+      "CHN",
+      "A river on a chess board is an elegant idea."
+     ],
+     [
+      "IND",
+      "It makes the dice easier to read."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Noodles or curry?"
+     ],
+     [
+      "CHN",
+      "Noodles, long and lucky."
+     ],
+     [
+      "IND",
+      "Curry, rich and warm."
+     ],
+     [
+      "CHN",
+      "Noodles in curry, the best of both."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Yoga or tai chi?"
+     ],
+     [
+      "IND",
+      "Both are slow and calm."
+     ],
+     [
+      "CHN",
+      "Both are good for the back."
+     ],
+     [
+      "IND",
+      "And neither will help with a natural one."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Dragon or tiger?"
+     ],
+     [
+      "CHN",
+      "A friendly dragon."
+     ],
+     [
+      "IND",
+      "A friendly tiger."
+     ],
+     [
+      "CHN",
+      "A friendly pair, with a friendly roll."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Table tennis is my best sport."
+     ],
+     [
+      "IND",
+      "Cricket is mine, and also badminton."
+     ],
+     [
+      "CHN",
+      "We could play both in the final."
+     ],
+     [
+      "IND",
+      "Different balls, same rules of fair play."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "We both have a billion people at least."
+     ],
+     [
+      "CHN",
+      "That is a very big cheering section."
+     ],
+     [
+      "IND",
+      "And a very big queue for the snacks."
+     ],
+     [
+      "CHN",
+      "A very big stadium indeed."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Silk and spices, a very old trade."
+     ],
+     [
+      "IND",
+      "Tea and cotton, another one."
+     ],
+     [
+      "CHN",
+      "Old friends who like to bargain."
+     ],
+     [
+      "IND",
+      "We always had very good bargains."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Lanterns, fireworks and bright colours."
+     ],
+     [
+      "CHN",
+      "Rangoli, marigolds and bright colours."
+     ],
+     [
+      "IND",
+      "We both love decorating a lot."
+     ],
+     [
+      "CHN",
+      "Our streets must be very pretty in the evening."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Pandas or elephants?"
+     ],
+     [
+      "IND",
+      "Both are gentle giants."
+     ],
+     [
+      "CHN",
+      "Both are very good at doing nothing for hours."
+     ],
+     [
+      "IND",
+      "A very good skill, honestly."
+     ]
+    ],
+    [
+     [
+      "IND",
+      "Mathematics is very strong in both our countries."
+     ],
+     [
+      "CHN",
+      "So I will count my dice carefully."
+     ],
+     [
+      "IND",
+      "So will I. Twice."
+     ],
+     [
+      "CHN",
+      "That is how to do it."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "CHN",
+     "India, a friendly game and a good cup of tea."
+    ],
+    [
+     "IND",
+     "China, a friendly game and a good cup of chai."
+    ],
+    [
+     "CHN",
+     "I will count my luck carefully."
+    ],
+    [
+     "IND",
+     "I will count my luck even more carefully."
+    ],
+    [
+     "CHN",
+     "Dragon on one side, tiger on the other."
+    ],
+    [
+     "IND",
+     "And a friendly roll in the middle."
+    ],
+    [
+     "CHN",
+     "May the best flag win."
+    ],
+    [
+     "IND",
+     "May the best dice win."
+    ],
+    [
+     "CHN",
+     "I wish you a fair game, India."
+    ],
+    [
+     "IND",
+     "I wish you the same, China."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The tea is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The chai is on me."
+    ],
+    [
+     "w",
+     "A great fight, with great respect."
+    ],
+    [
+     "l",
+     "A great fight, with great manners."
+    ],
+    [
+     "w",
+     "I will take a nap like a panda."
+    ],
+    [
+     "l",
+     "I will take a nap like an elephant."
+    ],
+    [
+     "w",
+     "Thank you, {foe}. We go again soon."
+    ],
+    [
+     "l",
+     "Congratulations, {foe}. A fair result."
+    ],
+    [
+     "w",
+     "The dice were lucky and so was the tea."
+    ],
+    [
+     "l",
+     "The dice were unlucky but the noodles were great."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "CHN",
+   "b": "JPN",
+   "type": "food",
+   "fact": "noodles, dumplings and very good tea",
+   "exchanges": [
+    [
+     [
+      "CHN",
+      "Ramen or hand-pulled noodles?"
+     ],
+     [
+      "JPN",
+      "Ramen, with a soft egg and a lot of broth."
+     ],
+     [
+      "CHN",
+      "Hand-pulled, with a lot of stretching and a lot of flair."
+     ],
+     [
+      "JPN",
+      "Both are made to be slurped. Loudly."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Dumplings or gyoza?"
+     ],
+     [
+      "CHN",
+      "Dumplings, steamed or boiled."
+     ],
+     [
+      "JPN",
+      "Gyoza, pan-fried and crispy at the bottom."
+     ],
+     [
+      "CHN",
+      "Let us put them on one very big plate."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "We share a lot of kanji and hanzi."
+     ],
+     [
+      "JPN",
+      "A few characters mean different things in each country."
+     ],
+     [
+      "CHN",
+      "Which makes shopping lists a bit adventurous."
+     ],
+     [
+      "JPN",
+      "A fun mix-up and a lot of laughing."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Bonsai started with penjing in my country."
+     ],
+     [
+      "CHN",
+      "And it became a very quiet art in mine."
+     ],
+     [
+      "JPN",
+      "A tiny tree with a very big story."
+     ],
+     [
+      "CHN",
+      "A tiny tree that needs a very patient friend."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Paper was invented in my country."
+     ],
+     [
+      "JPN",
+      "Origami is how mine folds it."
+     ],
+     [
+      "CHN",
+      "A very good use of paper."
+     ],
+     [
+      "JPN",
+      "A very good use of an afternoon."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Bullet trains: sleek and silent."
+     ],
+     [
+      "CHN",
+      "Fast trains: long and quick."
+     ],
+     [
+      "JPN",
+      "Both are wonderful, both are punctual."
+     ],
+     [
+      "CHN",
+      "A very good way to get to a fight on time."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Anime or kung fu films?"
+     ],
+     [
+      "JPN",
+      "Anime, with giant robots and big eyes."
+     ],
+     [
+      "CHN",
+      "Kung fu films, with flying swordsmen and big hats."
+     ],
+     [
+      "JPN",
+      "Balls already have big eyes. We are ready."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Tea ceremony: a quiet art."
+     ],
+     [
+      "CHN",
+      "Tea house: a quiet joy."
+     ],
+     [
+      "JPN",
+      "Both need a lot of patience."
+     ],
+     [
+      "CHN",
+      "Dice do not wait for tea."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Table tennis: a serious sport."
+     ],
+     [
+      "JPN",
+      "Also very serious in mine. Ping, pong."
+     ],
+     [
+      "CHN",
+      "A very small ball with a very big attitude."
+     ],
+     [
+      "JPN",
+      "Like a d20."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "Panda or cherry blossom?"
+     ],
+     [
+      "CHN",
+      "Panda. It is soft and sleepy."
+     ],
+     [
+      "JPN",
+      "Cherry blossom. It is soft and fleeting."
+     ],
+     [
+      "CHN",
+      "Both are lovely, both are photographed."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Karaoke began with a very good idea."
+     ],
+     [
+      "JPN",
+      "And continued with a very loud neighbour."
+     ],
+     [
+      "CHN",
+      "We will try a quiet round of singing."
+     ],
+     [
+      "JPN",
+      "We will fail, and it will be wonderful."
+     ]
+    ],
+    [
+     [
+      "JPN",
+      "The Great Wall or Mount Fuji?"
+     ],
+     [
+      "CHN",
+      "The wall is longer."
+     ],
+     [
+      "JPN",
+      "The mountain is taller."
+     ],
+     [
+      "CHN",
+      "Long and tall. We could build a very good ladder."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "CHN",
+     "Japan, a friendly fight and a very good tea."
+    ],
+    [
+     "JPN",
+     "China, a friendly fight and a very good dumpling."
+    ],
+    [
+     "CHN",
+     "I brought lucky red envelopes."
+    ],
+    [
+     "JPN",
+     "I brought a lucky cat. It waves."
+    ],
+    [
+     "CHN",
+     "Please bow to my panda."
+    ],
+    [
+     "JPN",
+     "Please bow to my cherry blossom."
+    ],
+    [
+     "CHN",
+     "A friendly match, with chopsticks."
+    ],
+    [
+     "JPN",
+     "A friendly match, with a very polite bow."
+    ],
+    [
+     "CHN",
+     "May the best flag roll."
+    ],
+    [
+     "JPN",
+     "May the best dice fall."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The noodles are on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The dumplings are on me."
+    ],
+    [
+     "w",
+     "A fine match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A fine match. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I bow to a great opponent."
+    ],
+    [
+     "l",
+     "I bow to a great champion today."
+    ],
+    [
+     "w",
+     "The dice were a little lucky."
+    ],
+    [
+     "l",
+     "The dice were a little shy."
+    ],
+    [
+     "w",
+     "Let us have tea together, {foe}."
+    ],
+    [
+     "l",
+     "Let us have tea again soon, {foe}."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "TUR",
+   "b": "GRC",
+   "type": "food",
+   "fact": "baklava, coffee and a very big argument about who invented what",
+   "exchanges": [
+    [
+     [
+      "TUR",
+      "Baklava is mine."
+     ],
+     [
+      "GRC",
+      "Baklava is mine. It has been mine for ages."
+     ],
+     [
+      "TUR",
+      "Let us settle it with a very big tray."
+     ],
+     [
+      "GRC",
+      "And a very long lunch."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Turkish coffee or Greek coffee?"
+     ],
+     [
+      "TUR",
+      "It is the same coffee with a different flag."
+     ],
+     [
+      "GRC",
+      "Then it is a very good coffee with two flags."
+     ],
+     [
+      "TUR",
+      "A strong one, and a very small cup."
+     ]
+    ],
+    [
+     [
+      "TUR",
+      "Kebab or gyros?"
+     ],
+     [
+      "GRC",
+      "Kebab, off the skewer, with warm bread."
+     ],
+     [
+      "TUR",
+      "Gyros, in a pita, with a lot of sauce."
+     ],
+     [
+      "GRC",
+      "Both are a great way to avoid washing up."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Backgammon: tavla or tavli?"
+     ],
+     [
+      "TUR",
+      "Same board, same dice, same cheerful shouting."
+     ],
+     [
+      "GRC",
+      "The dice are very much the same, too."
+     ],
+     [
+      "TUR",
+      "Today they are a d20, not a d6."
+     ]
+    ],
+    [
+     [
+      "TUR",
+      "Yogurt with honey for breakfast."
+     ],
+     [
+      "GRC",
+      "Yogurt with honey for dessert."
+     ],
+     [
+      "TUR",
+      "Yogurt with honey for any time at all."
+     ],
+     [
+      "GRC",
+      "A very good rule for two neighbours."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Istanbul has a lot of friendly cats."
+     ],
+     [
+      "TUR",
+      "Athens has a lot of friendly cats."
+     ],
+     [
+      "GRC",
+      "Cats on rooftops, in cafés, on the best chair."
+     ],
+     [
+      "TUR",
+      "They would vote for both of us."
+     ]
+    ],
+    [
+     [
+      "TUR",
+      "The first Olympics were in my country."
+     ],
+     [
+      "GRC",
+      "And the best basketball finals are often in ours."
+     ],
+     [
+      "TUR",
+      "A very good mix of old and new sport."
+     ],
+     [
+      "GRC",
+      "Let us warm up with some stretching."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Olives and olive oil: liquid gold."
+     ],
+     [
+      "TUR",
+      "Olives and olive oil: also liquid gold."
+     ],
+     [
+      "GRC",
+      "We could bottle it and call the fight a tie."
+     ],
+     [
+      "TUR",
+      "The dice would not allow it."
+     ]
+    ],
+    [
+     [
+      "TUR",
+      "Dolma or dolmades?"
+     ],
+     [
+      "GRC",
+      "Dolma, with a lot of rice and a lot of love."
+     ],
+     [
+      "TUR",
+      "Dolmades, with a lot of lemon and a lot of leaves."
+     ],
+     [
+      "GRC",
+      "We should compare notes after the roll."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Seaside, sun, and an island with a view."
+     ],
+     [
+      "TUR",
+      "Seaside, sun, and a taverna with a view."
+     ],
+     [
+      "GRC",
+      "We both have a lot of coast."
+     ],
+     [
+      "TUR",
+      "And a lot of towels on a lot of sand."
+     ]
+    ],
+    [
+     [
+      "TUR",
+      "We share more words than we admit."
+     ],
+     [
+      "GRC",
+      "Yogurt, dolma, and a few more."
+     ],
+     [
+      "TUR",
+      "A shared word is a friendly sign."
+     ],
+     [
+      "GRC",
+      "A shared word is a very good appetiser."
+     ]
+    ],
+    [
+     [
+      "GRC",
+      "Turkish delight or loukoumi?"
+     ],
+     [
+      "TUR",
+      "The same sweet, powdered with sugar."
+     ],
+     [
+      "GRC",
+      "A very sticky friendship."
+     ],
+     [
+      "TUR",
+      "The stickiest in the Mediterranean."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "TUR",
+     "Greece, a friendly fight and a very strong coffee."
+    ],
+    [
+     "GRC",
+     "Turkey, a friendly fight and a very sweet pastry."
+    ],
+    [
+     "TUR",
+     "I brought a tray of baklava. Do not touch it yet."
+    ],
+    [
+     "GRC",
+     "I brought a tray of baklava, too. Do not touch it either."
+    ],
+    [
+     "TUR",
+     "May the dice be as warm as the sun."
+    ],
+    [
+     "GRC",
+     "May the dice be as warm as the sea."
+    ],
+    [
+     "TUR",
+     "A good game between good neighbours."
+    ],
+    [
+     "GRC",
+     "A good game between good friends."
+    ],
+    [
+     "TUR",
+     "Ready, Greece."
+    ],
+    [
+     "GRC",
+     "Ready, Turkey."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The coffee is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The baklava is on me."
+    ],
+    [
+     "w",
+     "A great match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A great match. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I will share the pastry. All of it."
+    ],
+    [
+     "l",
+     "I lost, but the yogurt was lovely."
+    ],
+    [
+     "w",
+     "A handshake and a sweet, {foe}."
+    ],
+    [
+     "l",
+     "A rematch soon, over a game of backgammon."
+    ],
+    [
+     "w",
+     "The dice were honey today."
+    ],
+    [
+     "l",
+     "The dice were bitter coffee today. Very strong."
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": "RUS",
+   "b": "CHN",
+   "type": "sport",
+   "fact": "dumplings, tea and a very big map",
+   "exchanges": [
+    [
+     [
+      "RUS",
+      "Pelmeni or dumplings?"
+     ],
+     [
+      "CHN",
+      "Dumplings, steamed, with a lot of dipping sauce."
+     ],
+     [
+      "RUS",
+      "Pelmeni, boiled, with a lot of sour cream."
+     ],
+     [
+      "CHN",
+      "A dumpling is a dumpling. Let us eat."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Tea is a big deal in my country."
+     ],
+     [
+      "RUS",
+      "A samovar, a lump of sugar, and a long chat."
+     ],
+     [
+      "CHN",
+      "Mine has a small cup and a long ceremony."
+     ],
+     [
+      "RUS",
+      "Two ways to be patient. Both good."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Siberian tigers live in both of our countries."
+     ],
+     [
+      "CHN",
+      "A very big cat with a very big beard."
+     ],
+     [
+      "RUS",
+      "A very big, fluffy, friendly cat."
+     ],
+     [
+      "CHN",
+      "A very big, fluffy, friendly vote for both of us."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Gymnastics: ribbons and hoops."
+     ],
+     [
+      "RUS",
+      "Gymnastics: flips and rings."
+     ],
+     [
+      "CHN",
+      "We could have a joint gymnastics show."
+     ],
+     [
+      "RUS",
+      "With a very good score for the dice."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Table tennis is a very serious sport."
+     ],
+     [
+      "CHN",
+      "Ice hockey is a very serious sport."
+     ],
+     [
+      "RUS",
+      "A little ball and a flat puck."
+     ],
+     [
+      "CHN",
+      "A little d20 and a big dream."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "We are both very big countries."
+     ],
+     [
+      "RUS",
+      "I am bigger. You have more people."
+     ],
+     [
+      "CHN",
+      "A big map and a big crowd."
+     ],
+     [
+      "RUS",
+      "Plenty of room for the dice."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Chess or xiangqi?"
+     ],
+     [
+      "CHN",
+      "Chess, with a queen and a lot of patience."
+     ],
+     [
+      "RUS",
+      "Xiangqi, with a river and a lot of cannon."
+     ],
+     [
+      "CHN",
+      "A river and a queen on the same board."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Nesting dolls hold smaller dolls."
+     ],
+     [
+      "RUS",
+      "Lanterns light the street at night."
+     ],
+     [
+      "CHN",
+      "A very pretty set of souvenirs."
+     ],
+     [
+      "RUS",
+      "A very pretty set of rolls."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Fur hats for the winter."
+     ],
+     [
+      "CHN",
+      "Quilted coats for the winter."
+     ],
+     [
+      "RUS",
+      "Warm and fashionable, the best combination."
+     ],
+     [
+      "CHN",
+      "Warm and lucky, the best combination."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Trans-Siberian railway is the longest."
+     ],
+     [
+      "RUS",
+      "High-speed rail is the fastest."
+     ],
+     [
+      "CHN",
+      "Long and fast. A very good combination."
+     ],
+     [
+      "RUS",
+      "I would take both and a big book."
+     ]
+    ],
+    [
+     [
+      "RUS",
+      "Winter festivals with giant ice sculptures."
+     ],
+     [
+      "CHN",
+      "Winter festivals with giant ice castles."
+     ],
+     [
+      "RUS",
+      "A very chilly competition."
+     ],
+     [
+      "CHN",
+      "A very warm round of applause."
+     ]
+    ],
+    [
+     [
+      "CHN",
+      "Bear or panda?"
+     ],
+     [
+      "RUS",
+      "Bear, with a very big hug."
+     ],
+     [
+      "CHN",
+      "Panda, with a very small snack."
+     ],
+     [
+      "RUS",
+      "Two mascots, two very good nappers."
+     ]
+    ]
+   ],
+   "pre": [
+    [
+     "RUS",
+     "China, a friendly fight and a hot cup of tea."
+    ],
+    [
+     "CHN",
+     "Russia, a friendly fight and a hot plate of dumplings."
+    ],
+    [
+     "RUS",
+     "My big hat is on. So is my lucky dice."
+    ],
+    [
+     "CHN",
+     "My lucky eight is on. So is my red envelope."
+    ],
+    [
+     "RUS",
+     "May the best dice win."
+    ],
+    [
+     "CHN",
+     "May the best flag shine."
+    ],
+    [
+     "RUS",
+     "A fair fight in the snow."
+    ],
+    [
+     "CHN",
+     "A fair fight on the board."
+    ],
+    [
+     "RUS",
+     "Ready, China."
+    ],
+    [
+     "CHN",
+     "Ready, Russia."
+    ]
+   ],
+   "post": [
+    [
+     "w",
+     "Good game, {foe}. The tea is on me."
+    ],
+    [
+     "l",
+     "Well rolled, {foe}. The dumplings are on me."
+    ],
+    [
+     "w",
+     "A great match. Thank you, {foe}."
+    ],
+    [
+     "l",
+     "A great match. Congratulations, {foe}."
+    ],
+    [
+     "w",
+     "I will sleep like a bear tonight."
+    ],
+    [
+     "l",
+     "I will sleep like a panda tonight."
+    ],
+    [
+     "w",
+     "A handshake and a hat, {foe}."
+    ],
+    [
+     "l",
+     "A rematch on the table tennis court, {foe}."
+    ],
+    [
+     "w",
+     "The dice were warm today."
+    ],
+    [
+     "l",
+     "The dice were frosty today."
+    ]
+   ],
+   "big": true
+  }
+ ]
+}

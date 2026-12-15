@@ -1,0 +1,16 @@
+# systemd unit so the stream starts at boot and comes back if the supervisor itself dies. Copy to ~/.config/systemd/user/ (edit the two paths), then:
+#   systemctl --user daemon-reload && systemctl --user enable --now wrb-live && loginctl enable-linger $USER
+# Not tested on a real machine. Starting a stream at boot sends nothing to YouTube unless the broadcast is set to go live (auto-start is OFF on the rehearsal broadcast).
+[Unit]
+Description=World Roll Battles LIVE stream
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/YOURUSER/outbreak
+ExecStart=/usr/bin/node live/stream/supervisor.mjs --sink youtube --bridge-args "--source youtube --video-id BROADCAST_LINK_OR_ID"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

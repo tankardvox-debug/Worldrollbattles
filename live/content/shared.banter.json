@@ -1,0 +1,628 @@
+{
+ "tags": {
+  "thanks.donation": [
+   "Thank you for the Super Chat, {name}!",
+   "{name} just fed the dice. Thank you!",
+   "A big thank you to {name} for the support!",
+   "{name}, you are officially a legend. Thanks!",
+   "Cheers {name}! The whole map says thanks.",
+   "{name} came through. Thank you so much!",
+   "Much love to {name} for the donation!",
+   "Thank you {name}. The dice owe you one.",
+   "{name}, you keep this stream rolling. Thanks!",
+   "Look at that. {name} is spoiling us. Thank you!",
+   "Every flag is waving for you, {name}.",
+   "{name}, that was kind. Truly. Thank you.",
+   "Shout out to {name} for supporting the show!",
+   "A donation from {name}! We are touched.",
+   "Thanks {name}. Not even a natural 1 can ruin today.",
+   "{name} just made this stream better. Thank you!",
+   "Thank you {name}! Borders are for countries, kindness is for everyone.",
+   "{name}, I would roll a 20 for you. Thank you!",
+   "We do not deserve {name}, but we are keeping them. Thanks!",
+   "{name} gets the best seat in the house. Thank you!",
+   "A round of applause from every flag for {name}.",
+   "{name}, you are the real MVP. Thank you.",
+   "Thanks {name}! That landed like a natural 20.",
+   "{name}, you are why we roll. Thank you!",
+   "Somebody call the map. {name} is a hero.",
+   "Our flags are blushing, {name}. Thank you!",
+   "Thank you {name}! You just made a ball very happy.",
+   "{name} has our gratitude and a very good seat.",
+   "Thanks to {name}, the dice stay shiny.",
+   "{name}, you are officially a friend of every flag.",
+   "I would hug you, {name}, but I have no arms. Thank you!",
+   "No arms to clap, {name}, so here is a happy wobble. Thanks!",
+   "{name}, we promise to keep the dice fair. Thank you.",
+   "From all 195 of us: thank you, {name}!",
+   "{name}! Even the smallest country is cheering.",
+   "{name}, you are rarer than a natural 20. Thank you!"
+  ],
+  "thanks.donation.big": [
+   "WOW. {name}, thank you so much!",
+   "{name}! That is incredibly generous. Thank you!",
+   "A standing ovation for {name}, everyone!",
+   "{name} just made the whole map gasp. Thank you!",
+   "We are speechless, {name}. Thank you so much!",
+   "{name}, you are a champion in our books!",
+   "Somebody get {name} a medal. Thank you!",
+   "{name}, that is a natural 20 of a donation!",
+   "Wow {name}! Every flag is on its feet.",
+   "{name}, thank you! We will not forget this one.",
+   "Absolute legend: {name}. Thank you!",
+   "{name}! You have made this a very good day."
+  ],
+  "thanks.member": [
+   "Welcome to the crew, {name}! Thank you for joining!",
+   "{name} just became a member! Welcome aboard!",
+   "A new member! Welcome to the family, {name}!",
+   "{name} joined the crew. Thank you so much!",
+   "Welcome, {name}! You are officially one of us.",
+   "{name}, thank you for becoming a member!",
+   "The crew just got bigger. Welcome, {name}!",
+   "Say hello to our newest member, {name}!",
+   "Thank you {name} for backing the channel!",
+   "{name} is now part of the flag family. Welcome!"
+  ],
+  "thanks.gift": [
+   "{name} just gifted {gifts}! So generous. Thank you!",
+   "Thank you {name} for gifting {gifts}!",
+   "{name} is spreading the love with {gifts}. Thanks!",
+   "Gifted {gifts}! {name}, you are wonderful.",
+   "{name} gave {gifts} away. A true hero. Thank you!",
+   "A gift from {name}: {gifts}. We are touched!",
+   "{name}, thank you for gifting {gifts}!",
+   "{name} gifted {gifts}. The whole map says thanks."
+  ],
+  "thanks.sub.one": [
+   "Welcome to the channel, {names}! Thank you for subscribing!",
+   "{names} just subscribed! Welcome!",
+   "A new subscriber! Welcome, {names}!",
+   "Thanks for the subscribe, {names}!",
+   "{names} joined the family. Welcome aboard!",
+   "Welcome {names}! You picked a good channel.",
+   "Say hello to our newest subscriber, {names}!",
+   "{names}, thank you for subscribing. The dice love you.",
+   "Subscriber alert! Welcome, {names}!",
+   "Every flag says welcome to {names}!"
+  ],
+  "thanks.sub.few": [
+   "Welcome to our new subscribers: {names}!",
+   "{names} just subscribed! Welcome, all of you!",
+   "New subscribers! {names}, welcome aboard!",
+   "Thanks for subscribing, {names}!",
+   "Say hello to {names}, our newest subscribers!",
+   "{names}, welcome to the family!"
+  ],
+  "thanks.sub.many": [
+   "Welcome {names} and {more} more new subscribers!",
+   "{names} and {more} others just subscribed! Welcome!",
+   "A wave of new subscribers! {names} and {more} more!",
+   "Thanks for subscribing, {names} and {more} more!",
+   "{more} more joined with {names}. Welcome, everyone!",
+   "The family is growing! {names} and {more} more. Welcome!"
+  ],
+  "friends.open": [
+   "{foe}! Friendly faces at last.",
+   "Of all the opponents, {foe}. At least we are friends.",
+   "{foe}, no hard feelings whatever happens.",
+   "Good to see you, {foe}. Roll fair.",
+   "A friendly one, {foe}. I like it.",
+   "{foe}! Let us make this a good one."
+  ],
+  "friends.reply": [
+   "Right back at you, {foe}.",
+   "Friends first, {foe}. Rivals second.",
+   "May the best flag win, {foe}.",
+   "Same here, {foe}. Good luck.",
+   "Ha! Bring it, {foe}.",
+   "No mercy, {foe}. Lots of love."
+  ],
+  "friends.close": [
+   "Good luck, {foe}. I mean it. Mostly.",
+   "Roll fair, {foe}.",
+   "Friends again after the roll.",
+   "May the dice be kind to us both.",
+   "See you on the other side of the roll."
+  ],
+  "friends.ally.open": [
+   "{foe}, we have {fact}. Go easy on me.",
+   "Of all the opponents, {foe}. We have {fact}.",
+   "{foe}! Friends first, but we have {fact}.",
+   "We have {fact}, {foe}. Do not make this awkward.",
+   "{foe}, we have {fact}. The dice do not care.",
+   "Good to see you, {foe}. We have {fact}.",
+   "{foe}! Remember, we have {fact}.",
+   "Ah, {foe}. We have {fact}, but I still want to win.",
+   "{foe}, a friendly roll between two old friends.",
+   "I am {me}, you are {foe}, and nobody wants to lose to a friend.",
+   "{foe}! I would trust you with my last flag, but not with the dice.",
+   "Old friends, {foe}. Let us make it a good show.",
+   "{me} and {foe}, friends since the start of the bracket."
+  ],
+  "friends.ally.reply": [
+   "Friends first, {foe}. Rivals second.",
+   "Good to see you too, {foe}. Do not expect mercy.",
+   "The dice do not know we are friends, {foe}.",
+   "Always, {foe}. May the best flag win.",
+   "I will cheer for you, {foe}. Right after I win.",
+   "We can hug afterwards, {foe}. I have no arms, but I will wobble.",
+   "No hard feelings, whatever happens.",
+   "Ha! Same to you, {foe}.",
+   "Old friends, new dice, {foe}.",
+   "I will root for you, {foe}, until it costs me the win.",
+   "Do not go soft on me, {foe}. I will not go soft on you.",
+   "A friend like {foe} is worth a good fight.",
+   "{me} would never forget a friend like {foe}.",
+   "Even {me} gets nervous against {foe}."
+  ],
+  "friends.ally.close": [
+   "Whoever wins buys the next round.",
+   "May the dice be kind to us both.",
+   "Good luck, {foe}. I mean it. Mostly.",
+   "Friends again after the roll.",
+   "Roll fair, {foe}.",
+   "See you on the other side of the roll.",
+   "No matter what happens, {foe}, I am still on your side.",
+   "Win or lose, {me} and {foe} are still friends.",
+   "Let the luckier friend win.",
+   "Hugs after the roll, {foe}. Wobbly ones.",
+   "Friends at the start, friends at the end.",
+   "May the best friend win."
+  ],
+  "friends.lang.open": [
+   "{foe}, we share {fact}. I plan to win in it.",
+   "We share {fact}, {foe}. So you will understand my trash talk.",
+   "Same language, {foe}. No excuses for misunderstanding me.",
+   "{foe}! At least we share {fact}.",
+   "{foe}, we share {fact}. Everything I say, you understand."
+  ],
+  "friends.lang.reply": [
+   "I understood that. Sadly.",
+   "We can lose in the same language, {foe}.",
+   "I speak it better, of course, {foe}.",
+   "Sharing a language and still fighting. Classic.",
+   "Say it again in my accent, {foe}.",
+   "You said it nicely, {foe}. I will reply with a roll."
+  ],
+  "friends.lang.close": [
+   "Win or lose, we will talk about it for hours.",
+   "Same language, different result.",
+   "Whoever loses gets the last word anyway.",
+   "Good luck, {foe}. In every language."
+  ],
+  "friends.union.open": [
+   "{foe}, we once shared {fact}. Good times.",
+   "Remember when we shared {fact}, {foe}?",
+   "{foe}, we once shared {fact}. Now we share dice.",
+   "We used to be one team, {foe}. We once shared {fact}.",
+   "{foe}! We once shared {fact}. I miss it.",
+   "Old partners, {foe}. We once shared {fact}."
+  ],
+  "friends.union.reply": [
+   "It was a friendly split, {foe}. This is less friendly.",
+   "Good times. Terrible dice.",
+   "I still keep a photo of us, {foe}.",
+   "We broke up nicely. Let us roll nicely.",
+   "Best split in history, {foe}. Let us keep it that way.",
+   "Ha! Do not make me emotional, {foe}."
+  ],
+  "friends.union.close": [
+   "Exes can still be friends.",
+   "Whoever wins, we are still family.",
+   "May we both come out ahead.",
+   "Good luck, old friend."
+  ],
+  "friends.gift.open": [
+   "Thank you again for {fact}, {foe}!",
+   "{foe}, I still love {fact}. Not enough to let you win.",
+   "Still enjoying {fact}, {foe}. Thank you!",
+   "{foe}! Remember {fact}? Gift or no gift, I am rolling to win.",
+   "Thanks for {fact}, {foe}. Best present ever."
+  ],
+  "friends.gift.reply": [
+   "You are welcome, {foe}. Return policy has expired.",
+   "Best present ever, if I do say so.",
+   "I will let you keep it. I will not let you win.",
+   "Gifts are for friends, {foe}. Dice are for winners.",
+   "Anytime, {foe}. Still no mercy."
+  ],
+  "friends.gift.close": [
+   "Winner keeps the gift.",
+   "Friends who give gifts roll fair.",
+   "Good luck, {foe}. The gift stays either way."
+  ],
+  "friends.sport.open": [
+   "{foe}, our {fact} gets a new chapter today.",
+   "Time for another round of our {fact}, {foe}.",
+   "{foe}! The {fact} has dice now.",
+   "Our {fact}, {foe}. Everyone is watching.",
+   "{foe}, our {fact} ends today. Probably.",
+   "Here we go again, {foe}. Our {fact}."
+  ],
+  "friends.sport.reply": [
+   "Bring it. I do not lose rivalries, I win them.",
+   "We have done this a hundred times, {foe}. Let us do it again.",
+   "Friendly rivals, {foe}. Emphasis on rivals.",
+   "I would say may the best flag win, but it will be me.",
+   "Do not worry, {foe}. I will be gracious in victory.",
+   "Rivalry accepted, {foe}."
+  ],
+  "friends.sport.close": [
+   "Rivalries are just friendships with better stories.",
+   "Loser demands a rematch.",
+   "The fans are loving this.",
+   "See you at the rematch, {foe}."
+  ],
+  "friends.food.open": [
+   "{foe}, today we settle {fact}.",
+   "{foe}! About {fact}. I will not back down.",
+   "The world is waiting for {fact} to be settled, {foe}.",
+   "{foe}, {fact} is not over. Dice might not settle it.",
+   "Let the record show, {foe}: {fact} continues."
+  ],
+  "friends.food.reply": [
+   "Nothing will settle it, {foe}. But try me.",
+   "I say mine is better. Dice cannot change my mind.",
+   "Win or lose, I will say mine is better.",
+   "This is bigger than dice, {foe}.",
+   "My recipe, my rules, {foe}."
+  ],
+  "friends.food.close": [
+   "The dice cannot settle it, but the debate lives on.",
+   "Winner gets bragging rights. Loser gets seconds.",
+   "We will argue about this forever, {foe}. I love it."
+  ],
+  "friends.migrate.open": [
+   "{foe}, {fact}. This is a family fight.",
+   "{foe}! {fact}. Go easy on your cousins.",
+   "Remember, {foe}, {fact}. We are family.",
+   "{foe}, {fact}. Dinner is going to be awkward."
+  ],
+  "friends.migrate.reply": [
+   "Family is family, {foe}. Dice are dice.",
+   "I will still wave at the family dinner.",
+   "Cousins first, rivals second, {foe}.",
+   "Say hi to the cousins for me.",
+   "Family dinner is on me if I lose."
+  ],
+  "friends.migrate.close": [
+   "Family dinner is on the winner.",
+   "Whoever loses, the family still eats together.",
+   "Good luck, cousin."
+  ],
+  "friends.mixup.open": [
+   "{foe}, people keep mixing us up.",
+   "Hello {foe}. Our names are far too similar.",
+   "{foe}! Please tell everyone we are different countries.",
+   "Not again. {foe}, we get mixed up all the time.",
+   "{foe}, for the record: I am the other one.",
+   "At airports, {foe}, we are a disaster."
+  ],
+  "friends.mixup.reply": [
+   "Ha! I am the better-looking one, {foe}.",
+   "I am the one with the better flag, {foe}.",
+   "Let the dice sort out who is who.",
+   "At least we have each other, {foe}.",
+   "I am the original. Obviously.",
+   "Do not tell the postal service, {foe}."
+  ],
+  "friends.mixup.close": [
+   "Winner gets the name. Loser gets the mail.",
+   "Let us settle this and stay different.",
+   "May the right country win. Whichever that is."
+  ],
+  "friends.twin.open": [
+   "{foe}, we have {fact}. Awkward.",
+   "Look at us, {foe}. We have {fact}.",
+   "Same look, {foe}. We have {fact}.",
+   "{foe}, people think we are twins. We have {fact}.",
+   "{foe}! We have {fact}. Who copied who?"
+  ],
+  "friends.twin.reply": [
+   "Twins, {foe}. But I am the one who wins.",
+   "Same flag, different dice.",
+   "I would say you copied me, but who knows.",
+   "Let the dice choose between the twins.",
+   "Do not copy my roll, {foe}."
+  ],
+  "friends.twin.close": [
+   "May the better twin win.",
+   "Winner keeps the colours.",
+   "Nobody will be able to tell us apart afterwards."
+  ],
+  "friends.border.open": [
+   "Good neighbours, {foe}. May the best flag win.",
+   "We share a border and a lot of history, {foe}.",
+   "{foe}! Over the fence again.",
+   "No fence jokes, {foe}. Well, a few.",
+   "Neighbour! Fancy a friendly roll?",
+   "{foe}, you are the best opponent next door.",
+   "Friendly neighbours, {foe}. Until the dice roll.",
+   "Of all the neighbours, {foe}, you are my favourite.",
+   "{foe}, you are the neighbour I know best.",
+   "Over the fence and into the ring, {foe}!",
+   "Same border, different dice, {foe}.",
+   "{me} and {foe}, side by side and face to face.",
+   "{me} and {foe}: the best fence in the bracket.",
+   "Same street, {foe}. Different flag. {me} is ready."
+  ],
+  "friends.border.reply": [
+   "Right back at you, {foe}. Next door is still next door.",
+   "Good neighbours can still win, {foe}.",
+   "I will wave over the fence after this.",
+   "Friendly, {foe}. For about eight seconds.",
+   "Neighbours do this best. Dice at ten paces.",
+   "Fence stays up, {foe}. Dice stay fair.",
+   "I borrowed your sugar last week, {foe}. I am not borrowing your dice.",
+   "Neighbours roll the loudest, {foe}.",
+   "Friendly fight, {foe}. My side of the fence is still mine.",
+   "May the best side of the fence win.",
+   "You know where I live, {foe}. Right next door.",
+   "A fair roll and a wave afterwards, {foe}.",
+   "{me} will wave first, {foe}, and roll second."
+  ],
+  "friends.border.close": [
+   "Loser brings the snacks over the fence.",
+   "No matter what, we are still next door.",
+   "May the fence stay up and the dice stay fair.",
+   "See you at the border.",
+   "Loser waves first.",
+   "Next door either way.",
+   "May the dice be kind to the whole street.",
+   "Keep the gate open, win or lose.",
+   "Back to being neighbours in a minute.",
+   "No fence will keep us apart.",
+   "See you over the hedge.",
+   "Whoever wins puts the kettle on."
+  ],
+  "friends.rivalry.open": [
+   "{foe}, our {fact} gets a new chapter today.",
+   "{foe}! The {fact} is back, and so is the d20.",
+   "Another round of our {fact}, {foe}? Always.",
+   "The fans have been waiting for this, {foe}. Our {fact}.",
+   "It is on, {foe}. The {fact} never takes a day off.",
+   "{foe}, this is for the {fact}.",
+   "{foe}, the big rivalry gets another chapter.",
+   "I have been waiting for this one, {foe}.",
+   "{foe}! The crowd came for us.",
+   "{me} against {foe}. You can feel it in the air.",
+   "No pressure, {foe}. Only a famous rivalry.",
+   "Here we go again, {foe}.",
+   "{me} is ready, {foe}. Are you?",
+   "This is {me} against {foe}, and the whole bracket is watching."
+  ],
+  "friends.rivalry.reply": [
+   "The {fact} is the best part of my week, {foe}.",
+   "I expect a fair fight, {foe}. And a good one.",
+   "May the best flag win. The best flag is me.",
+   "Rivals on the pitch, friends afterwards, {foe}.",
+   "You bring the rivalry, I will bring the d20.",
+   "Everyone loves a good rivalry, {foe}.",
+   "Bring your best roll, {foe}.",
+   "I like a rivalry with good manners, {foe}.",
+   "The crowd is loud tonight, {foe}.",
+   "I have trained for this, {foe}. With dice.",
+   "You and me, {foe}. As always.",
+   "Let the fans have their show, {foe}.",
+   "{me} never ducks a good rivalry, {foe}."
+  ],
+  "friends.rivalry.close": [
+   "Let the fans decide who won. The d20 will decide first.",
+   "Good luck, rival. You will need it.",
+   "Win or lose, we will do it again.",
+   "The rivalry will go on, whatever happens.",
+   "Shake hands afterwards, as always.",
+   "Good luck, {foe}. I mean it, a little.",
+   "A rivalry needs a good loser and a good winner.",
+   "Shake hands in the end, whatever the dice say.",
+   "The rematch is already booked.",
+   "Roll well, {foe}.",
+   "No matter who wins, the fans win.",
+   "See you at the next chapter."
+  ]
+ },
+ "combos": {
+  "thanks.donation": {
+   "pre": [
+    "Thank you {name}!",
+    "Huge thanks to {name}!",
+    "{name}, thank you!",
+    "Big love to {name}!",
+    "A donation from {name}!",
+    "Shout out to {name}!",
+    "{name} just donated!",
+    "Cheers to {name}!",
+    "{name} came through!",
+    "Thanks a million, {name}!",
+    "Super Chat from {name}!",
+    "Look who donated: {name}!"
+   ],
+   "post": [
+    "The whole map is cheering.",
+    "Every flag says thanks.",
+    "The dice are very impressed.",
+    "You are why we roll.",
+    "That is a natural 20 of a gesture.",
+    "We will keep the dice fair for you.",
+    "You just made the day.",
+    "We are smiling. Flags can smile.",
+    "You have our full support.",
+    "This stream runs on kindness like yours.",
+    "We are honoured.",
+    "Not all heroes wear flags."
+   ]
+  },
+  "thanks.donation.big": {
+   "pre": [
+    "WOW, {name}!",
+    "{name}, thank you so much!",
+    "Huge thanks to {name}!",
+    "{name}, you absolute legend!",
+    "Incredible, {name}!",
+    "A massive thank you to {name}!"
+   ],
+   "post": [
+    "The whole map is on its feet.",
+    "We are completely speechless.",
+    "That is a natural 20 of a gift.",
+    "Every single flag says thank you.",
+    "You just made our whole day.",
+    "The dice are bowing to you.",
+    "We are so grateful.",
+    "Legends like you keep this going."
+   ]
+  },
+  "thanks.member": {
+   "pre": [
+    "Welcome, {name}!",
+    "{name} just joined!",
+    "New member: {name}!",
+    "Thank you for joining, {name}!"
+   ],
+   "post": [
+    "The crew is happier already.",
+    "You have a seat at the table.",
+    "Every flag says welcome.",
+    "We are very glad you are here.",
+    "Proud to have you.",
+    "Make yourself at home."
+   ]
+  },
+  "thanks.gift": {
+   "pre": [
+    "{name} gifted {gifts}!",
+    "Thank you {name} for the gift!",
+    "Gifts from {name}!"
+   ],
+   "post": [
+    "That is the spirit.",
+    "Pure generosity.",
+    "The crew just grew.",
+    "Absolute legend behaviour."
+   ]
+  },
+  "thanks.sub.one": {
+   "pre": [
+    "Welcome, {names}!",
+    "{names} just subscribed!",
+    "New subscriber: {names}!",
+    "Thanks for subscribing, {names}!"
+   ],
+   "post": [
+    "Pull up a flag and stay a while.",
+    "You picked a good one.",
+    "The dice approve.",
+    "Glad you are here.",
+    "Make yourself at home.",
+    "Stick around for the final."
+   ]
+  },
+  "thanks.sub.few": {
+   "pre": [
+    "Welcome, {names}!",
+    "New subscribers: {names}!",
+    "Thanks for subscribing, {names}!"
+   ],
+   "post": [
+    "Pull up a flag and stay a while.",
+    "You picked a good channel.",
+    "The dice approve of all of you.",
+    "Glad you are all here.",
+    "Stick around for the final."
+   ]
+  },
+  "thanks.sub.many": {
+   "pre": [
+    "Welcome, {names} and {more} more!",
+    "{names} and {more} more subscribed!"
+   ],
+   "post": [
+    "What a crowd.",
+    "Every flag says hello.",
+    "The dice are very impressed.",
+    "Glad you are all here."
+   ]
+  }
+ },
+ "when": {},
+ "rates": {},
+ "identity": {
+  "friends.open": "text",
+  "friends.reply": "text",
+  "friends.close": "text",
+  "friends.ally.open": "text",
+  "friends.ally.reply": "text",
+  "friends.ally.close": "text",
+  "friends.lang.open": "text",
+  "friends.lang.reply": "text",
+  "friends.lang.close": "text",
+  "friends.union.open": "text",
+  "friends.union.reply": "text",
+  "friends.union.close": "text",
+  "friends.gift.open": "text",
+  "friends.gift.reply": "text",
+  "friends.gift.close": "text",
+  "friends.sport.open": "text",
+  "friends.sport.reply": "text",
+  "friends.sport.close": "text",
+  "friends.food.open": "text",
+  "friends.food.reply": "text",
+  "friends.food.close": "text",
+  "friends.migrate.open": "text",
+  "friends.migrate.reply": "text",
+  "friends.migrate.close": "text",
+  "friends.mixup.open": "text",
+  "friends.mixup.reply": "text",
+  "friends.mixup.close": "text",
+  "friends.twin.open": "text",
+  "friends.twin.reply": "text",
+  "friends.twin.close": "text",
+  "friends.border.open": "text",
+  "friends.border.reply": "text",
+  "friends.border.close": "text",
+  "friends.rivalry.open": "text",
+  "friends.rivalry.reply": "text",
+  "friends.rivalry.close": "text"
+ },
+ "shapes": {
+  "pre.friends": [
+   {
+    "who": "first",
+    "tags": [
+     "friends.{type}.open",
+     "friends.open"
+    ],
+    "p": 1,
+    "max": 80
+   },
+   {
+    "who": "second",
+    "tags": [
+     "friends.{type}.reply",
+     "friends.reply"
+    ],
+    "p": 1,
+    "max": 80
+   },
+   {
+    "who": "first",
+    "tags": [
+     "friends.{type}.close",
+     "friends.close"
+    ],
+    "p": 0.7,
+    "max": 70
+   },
+   {
+    "who": "second",
+    "tags": [
+     "friends.{type}.close",
+     "friends.close"
+    ],
+    "p": 0.5,
+    "max": 70
+   }
+  ]
+ }
+}

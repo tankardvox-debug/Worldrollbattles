@@ -1,0 +1,10 @@
+node_modules/
+out/
+frames/
+live/out/
+live/state/
+*.mp4
+*.wav
+*.m4a
+.env*
+vendor/flag-icons/

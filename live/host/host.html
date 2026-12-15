@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Last Flag Standing (live host)</title>
+<style>
+/* Inter is bundled (SIL Open Font License, web/fonts/LICENSE-Inter.txt): the stage looks the same on any machine and nothing is fetched from the internet */
+@font-face{font-family:Inter;font-weight:700;src:url(/web/fonts/Inter-Bold.otf)}
+@font-face{font-family:Inter;font-weight:800;src:url(/web/fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:Inter;font-weight:900;src:url(/web/fonts/Inter-Black.otf)}
+html,body{margin:0;background:#000;overflow:hidden;cursor:none}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- the film's own drawing code, then the live stage, then the host that plays the show -->
+<script src="/web/core.js"></script>
+<script src="/web/balls.js"></script>
+<script src="/web/map.js"></script>
+<script src="/web/ui-bomb.js"></script>
+<script src="/live/stage/live-stage.js"></script>
+<script type="module" src="/live/host/host.js"></script>
+</body></html>

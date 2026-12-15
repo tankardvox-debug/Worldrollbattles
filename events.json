@@ -1,0 +1,10 @@
+{
+  "cursor": 5,
+  "events": [
+    { "id": "t1", "delay": 3, "ts": 1733420000000, "user": "Ada",    "userId": "UCada",    "text": "!vote Spain" },
+    { "id": "t2", "delay": 4, "ts": 1733420001000, "user": "Marek",  "userId": "UCmarek",  "text": "Japan" },
+    { "id": "t3", "delay": 5, "ts": 1733420002000, "user": "Priya",  "userId": "UCpriya",  "text": "!vote Spain" },
+    { "id": "t4", "delay": 6, "type": "thanks", "kind": "sub",      "user": "Lena",   "userId": "UClena" },
+    { "id": "t5", "delay": 7, "type": "thanks", "kind": "donation", "user": "Tomasz", "big": false }
+  ]
+}
