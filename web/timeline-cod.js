@@ -5,6 +5,7 @@
   let F, beats = [], BYID = {};
   const px = (nm) => 10 * Math.sqrt(Math.max(0, nm));                 // the line's width on the Iceland card
   const KIND = () => CB.SHIP_KIND;
+  const SC_coastal = (c) => window.SC.coastal(c);
   const SLOTS = { 1: [[1551, 520]], 2: [[1551, 390], [1551, 740]], 3: [[1370, 390], [1735, 390], [1551, 745]], 4: [[1370, 390], [1735, 390], [1370, 745], [1735, 745]] };
 
   const find = (t) => { let lo = 0, hi = beats.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (beats[m].t0 <= t) lo = m; else hi = m - 1; } return lo; };
@@ -82,31 +83,37 @@
       return { kind: 'sea', sea: Z, white: u < 0.3 ? 0.4 * (1 - u / 0.3) : 0 };
     },
     iceland(b, u, t) {
-      const I = b.ice, nm = lerp(I.ringFrom, I.ringTo, sm((u - I.t0) / I.d)), alarm = I.alarm ? sm((u - I.alarm) / 0.3) : 0;
-      const S = { kind: 'iceland', iceland: { w: 740, cx: 1157, cy: 548, ring: I.ringFrom === 0 ? sm((u - I.t0) / 0.5) : 1, ringPx: px(nm), alarm, title: { text: b.title, a: C((u - 0.15) / 0.5), y: 175 } }, ships: [] };
+      const I = b.ice, alarm = I.alarm ? sm((u - I.alarm) / 0.3) : 0, drawing = I.ringFrom < I.ringTo, ee = C((u - I.t0) / I.d), p = drawing ? 0.5 * ee + 0.5 * sm(ee) : 1;
+      const rings = []; if (drawing && I.ringFrom > 0) rings.push({ nm: I.ringFrom, p: 1, a: 0.5, w: 3.5 });
+      const exit = C((u - I.t0 - I.d - 0.15) / 0.4), ball = drawing && u >= I.t0 && exit < 1 ? { a: C((u - I.t0) / 0.2) * (1 - exit), out: 70 * exit } : null;
+      rings.push({ nm: I.ringTo, p, a: 1, w: 6, ball });
+      const titleAt = b.cold ? 0.15 : (drawing ? I.t0 + I.d + 0.25 : 0.15);
+      const S = { kind: 'iceland', iceland: { w: 740, cx: 1157, cy: 548, rings, alarm, title: { text: b.title, a: C((u - titleAt) / 0.5), y: 175 } }, ships: [] };
       if (I.ship) { const e = outC((u - I.ship.enter) / I.ship.d); S.ships.push({ kind: 'trawler', x: lerp(I.ship.x0, I.ship.x1, e), y: 660, s: 0.5, dir: -1, stripesOf: 'GBR', stripes: CB.hullStripes(BYID.GBR.col), accent: [40, 54, 120], bob: Math.sin(t * 1.3) * 3, tilt: Math.sin(t * 0.9) * 0.012, t }); }
       return S;
     },
     panel(b, u, t) {
       const nm = lerp(b.ring.from, b.ring.to, sm((u - b.ring.t0) / b.ring.d)), cam = { cx: b.cam.cx, cy: b.cam.cy, z: b.cam.z * (1 + 0.05 * C(u / b.dur)) }, slots = SLOTS[b.nballs], states = {}, balls = [], bubbles = [];
-      if (nm > 0) states.ISL = { ring: 1 };
+      const R = b.ring, drawing = R.from < R.to && R.to > 0, ee = C((u - R.t0) / R.d), pen = [];
+      if (R.to > 0) { if (drawing && R.from > 0) pen.push({ nm: R.from, p: 1, a: 0.5, w: 2.5 }); const exit = C((u - R.t0 - R.d - 0.15) / 0.4); pen.push({ nm: R.to, p: drawing ? 0.5 * ee + 0.5 * sm(ee) : 1, a: 1, w: 4, ball: drawing && u >= R.t0 && exit < 1 ? { a: C((u - R.t0) / 0.2) * (1 - exit), out: 40 * exit } : null }); }
       b.balls.forEach((bl, i) => {
         const [x, y] = slots[i], c = BYID[bl.id], pop = outC((u - 0.25 - 0.18 * i) / 0.4), spk = speaking(b.speech, u, bl.id), pl = pulse(spk, u), other = b.balls[(i + 1) % b.balls.length];
         if (spk) states[bl.id] = { ...(states[bl.id] || {}), glow: 1, outline: [255, 214, 90] };
         balls.push({ id: bl.id, name: bl.name, x, y, R: 66, alpha: C(pop * 1.4), s: 0.6 + 0.4 * pop, face: spk && spk.face ? spk.face : (bl.id === 'ISL' ? 'neutral' : 'neutral'), gx: x > 1500 ? -0.4 : 0.4, sqx: 1 + 0.06 * pl, sqy: 1 - 0.09 * pl });
       });
       for (const s of b.speech) { const bb = bubbleOf(s, u); if (!bb) continue; const i = b.balls.findIndex((x) => x.id === s.id), [x, y] = slots[i]; bubbles.push({ text: s.text, x, bottom: y - 66 - 12, tailX: x, k: bb.k, alpha: bb.alpha, scale: bb.scale }); }
-      return { kind: 'panel', panelScene: { cam, ring: 0, ringPx: 5 + 1.55 * Math.sqrt(Math.max(nm, 0)), states, balls, bubbles, badge: b.badge ? { text: b.badge, a: sm((u - 0.7) / 0.5) } : null } };
+      return { kind: 'panel', panelScene: { cam, ring: 0, ringPx: 5 + 1.55 * Math.sqrt(Math.max(nm, 0)), states, pencil: pen, balls, bubbles, badge: b.badge ? { text: b.badge, a: sm((u - 0.7) / 0.5) } : null } };
     },
     world(b, u, t) {
       const cam = { cx: 560, cy: 416.5, z: 0.96 }, st = {}, balls = [], bubbles = [];
-      st.ISL = { ring: 1 };
-      const ringIn = (id, t0) => { const k = sm((u - t0) / 0.7); if (k > 0) st[id] = { ...(st[id] || {}), ring: k }; };
-      if (b.id === 'a5_1977') { ringIn('GBR', 0.8); for (const s of b.speech) ringIn(s.id, s.t); }
-      else { for (const id of ['GBR', 'CAN', 'AUS', 'NOR', 'JPN']) st[id] = { ring: 1 }; const o = BYID.ISL.anchor; for (const c of M.countries) { if (!c.un || c.id === 'ISL') continue; const d = Math.hypot(c.anchor[0] - o[0], c.anchor[1] - o[1]), k = sm((u - 0.4 - d / 300) / 0.7); if (k > 0) st[c.id] = { ...(st[c.id] || {}), ring: Math.max(k, (st[c.id] || {}).ring || 0) }; } }
+      const pen = [{ id: 'ISL', p: 1, a: 1 }], firstT = {}; for (const s of b.speech) if (firstT[s.id] == null) firstT[s.id] = s.t;
+      // every ring is drawn by a little ball with a pencil; a ball that is about to talk has finished its ring first, so the two never overlap
+      const ringIn = (id, t0, dur = 1.4) => { const ee = C((u - t0) / dur); if (ee <= 0) return; const exit = C((u - t0 - dur) / 0.35); let ba = ee < 1 ? C(ee * 8) : 1 - exit; if (firstT[id] != null && u > firstT[id] - 0.6) ba = 0; const i = pen.findIndex((x) => x.id === id), o = { id, p: 0.5 * ee + 0.5 * sm(ee), a: 1, ball: { a: ba } }; if (i >= 0) pen[i] = o; else pen.push(o); };
+      if (b.id === 'a5_1977') { ringIn('GBR', Math.max(0.15, (firstT.GBR ?? 2.2) - 2.3), 1.5); for (const id of Object.keys(firstT)) if (id !== 'GBR') ringIn(id, Math.max(0.15, firstT[id] - 2.3), 1.5); }
+      else { for (const id of ['GBR', 'CAN', 'AUS', 'NOR', 'JPN']) pen.push({ id, p: 1, a: 1 }); const o = BYID.ISL.anchor; for (const c of M.countries) { if (!SC_coastal(c) || c.id === 'ISL' || ['GBR', 'CAN', 'AUS', 'NOR', 'JPN'].includes(c.id)) continue; const d = Math.hypot(c.anchor[0] - o[0], c.anchor[1] - o[1]); ringIn(c.id, 0.4 + d / 300, 1.4); } }
       b.balls.forEach((bl, i) => { const spk = speaking(b.speech, u, bl.id), pl = pulse(spk, u), first = (b.speech.find((s) => s.id === bl.id) || { t: 99 }).t, pop = outC((u - first + 0.5) / 0.4); if (spk) st[bl.id] = { ...(st[bl.id] || {}), glow: 1, outline: [255, 214, 90] }; balls.push({ id: bl.id, alpha: C(pop * 1.4), s: 0.6 + 0.4 * pop, R: 34, face: spk && spk.face ? spk.face : 'neutral', sqx: 1 + 0.06 * pl, sqy: 1 - 0.09 * pl }); });
       for (const s of b.speech) { const bb = bubbleOf(s, u); if (bb) bubbles.push({ who: s.id, text: s.text, k: bb.k, alpha: bb.alpha, scale: bb.scale }); }
-      return { kind: 'world', worldScene: { cam, ring: 0, ringPx: 17, states: st, balls, bubbles } };
+      return { kind: 'world', worldScene: { cam, ring: 0, ringPx: 17, states: st, pencil: pen, balls, bubbles } };
     },
     supper(b, u, t) {
       const balls = b.balls.map((bl, i) => { const spk = speaking(b.speech, u, bl.id), pl = pulse(spk, u); return { id: bl.id, name: bl.name, x: i ? 1380 : 540, y: 520, R: 120, alpha: C((u - 0.3) / 0.5), face: spk && spk.face ? spk.face : 'mildhappy', gx: i ? -0.3 : 0.3, sqx: 1 + 0.05 * pl, sqy: 1 - 0.08 * pl }; });

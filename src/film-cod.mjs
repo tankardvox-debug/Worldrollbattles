@@ -83,8 +83,8 @@ export function buildCodFilm(world, { seed = COD_SEED } = {}) {
 
   // ---- the cold open: the line, the trawler crosses it, two real clashes, the title
   function coldOpen() {
-    const ice = add({ type: 'iceland', cold: true, hud: hudNow({ year: 1958, nm: 12, act: 'ACT 1', name: 'THE LINE' }), ice: { ringFrom: 0, ringTo: 12, t0: 0.15, d: 1.4, ship: { enter: 0.3, d: 1.3, x0: 2150, x1: 1770 }, alarm: 1.75 }, title: 'THE LINE', caps: [{ t: 0.3, dur: 4.2, text: 'ONE LINE. ONE SEA.', hero: true }] }, 4.6);
-    ev(ice, 0.15, { type: 'ring', nm: 12 }); ev(ice, 1.75, { type: 'alarm' }); tens(ice.t0, 0.3); tens(ice.t0 + 1.8, 0.6);
+    const ice = add({ type: 'iceland', cold: true, hud: hudNow({ year: 1958, nm: 12, act: 'ACT 1', name: 'THE LINE' }), ice: { ringFrom: 0, ringTo: 12, t0: 0.15, d: 1.3, ship: { enter: 1.55, d: 1.1, x0: 2150, x1: 1585 }, alarm: 2.75 }, title: 'THE LINE', caps: [{ t: 0.3, dur: 4.2, text: 'ONE LINE. ONE SEA.', hero: true }] }, 4.6);
+    ev(ice, 0.15, { type: 'ring', nm: 12, dur: 1.3 }); ev(ice, 2.75, { type: 'alarm' }); tens(ice.t0, 0.3); tens(ice.t0 + 2.7, 0.6);
     const d1 = duelBeat(COLD[0], true), d2 = duelBeat(COLD[1], true);
     hud = { ...hud, year: 1958, nm: 12 };
     const title = add({ type: 'title', base: beats.indexOf(d2), hud: d2.hud, caps: [] }, 4.4);
@@ -95,10 +95,10 @@ export function buildCodFilm(world, { seed = COD_SEED } = {}) {
   // ---- act card: Iceland with the line at this act's width, the act name on top, the years in the caption bar
   function actCard(n, prevNm) {
     const a = ACTS[n - 1];
-    const nm = { 1: 4, 2: 12, 3: 50, 4: 200, 5: 200 }[n], from = { 1: 0, 2: 12, 3: 12, 4: 50, 5: 200 }[n];
+    const nm = { 1: 4, 2: 12, 3: 50, 4: 200, 5: 200 }[n], from = { 1: 0, 2: 4, 3: 12, 4: 50, 5: 200 }[n];
     hud = { ...hud, act: `ACT ${n}`, name: a.name, year: { 1: 1952, 2: 1958, 3: 1972, 4: 1975, 5: 1976 }[n], nm, white: n === 5 };
-    const b = add({ type: 'iceland', hud: hudNow(), ice: { ringFrom: from, ringTo: nm, t0: 0.4, d: 1.5, ship: null, alarm: 0 }, title: a.name, caps: [{ t: 0.4, dur: 3.5, text: `ACT ${n}  ·  ${a.years}`, hero: false }] }, 4.4);
-    ev(b, 0.1, { type: 'actcard', n }); ev(b, 0.4, { type: 'ring', nm }); acts.push({ n, t0: b.t0, name: a.name });
+    const b = add({ type: 'iceland', hud: hudNow(), ice: { ringFrom: from, ringTo: nm, t0: 0.3, d: 1.3, ship: null, alarm: 0 }, title: a.name, caps: [{ t: 0.4, dur: 3.5, text: `ACT ${n}  ·  ${a.years}`, hero: false }] }, 4.4);
+    ev(b, 0.1, { type: 'actcard', n }); ev(b, 0.3, { type: 'ring', nm, dur: from < nm ? 1.3 : 0 }); acts.push({ n, t0: b.t0, name: a.name });
     tens(b.t0, 0.3 + 0.05 * n);
     return b;
   }
@@ -125,9 +125,9 @@ export function buildCodFilm(world, { seed = COD_SEED } = {}) {
     const caps = capsSeq(sc.caps, 0.35); const capEnd = caps.length ? caps[caps.length - 1].t + caps[caps.length - 1].dur : 0;
     // two captions: the second appears once the first has been read, while the balls talk
     b.caps = caps; const dur = Math.max(end + 0.9, capEnd + 0.7, 8);
-    if (sc.ringFrom && sc.ringFrom !== sc.nm) { b.hud.nm = sc.ringFrom; b.hudAt = { t: 1.7, nm: sc.nm }; }
+    if (sc.ringFrom && sc.ringFrom !== sc.nm) { b.hud.nm = sc.ringFrom; b.hudAt = { t: 2.3, nm: sc.nm }; }
     const beat = add(b, dur); tens(beat.t0, 0.28); tens(beat.t0 + dur * 0.6, 0.34);
-    if (sc.ringFrom || sc.ringTo) ev(beat, 0.9, { type: 'ring', nm: sc.ringTo || sc.nm });
+    if (sc.ringFrom || sc.ringTo) ev(beat, 0.9, { type: 'ring', nm: sc.ringTo || sc.nm, dur: 1.5 });
     ev(beat, 0.05, { type: 'slide' });
     return beat;
   }

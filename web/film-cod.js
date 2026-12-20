@@ -61,6 +61,70 @@
     for (let yy = y + 20; yy < y + h; yy += 40) for (let xx = x + 20; xx < x + w; xx += 40) g.fillRect(xx - 1, yy - 1, 2, 2);
   };
 
+
+  // ---------------------------------------------------------------- pencil lines: every line on the map is drawn by a ball holding a coloured pencil
+  const LANDLOCKED = new Set('AFG AND ARM AUT AZE BLR BTN BOL BWA BFA BDI CAF TCD CZE SWZ ETH HUN KAZ XKX KGZ LAO LSO LIE LUX MWI MLI MDA MNG NPL MKD NER PRY RWA SMR SRB SVK SSD CHE TJK TKM UGA UZB VAT ZMB ZWE'.split(' '));
+  SC.coastal = (c) => c.un && !LANDLOCKED.has(c.id);
+  SC.penD = (nm, Iw) => Math.max(6, (22 + 30 * Math.sqrt(Math.max(nm, 0) / 12)) * Iw / 740);   // distance of the line from the coast in screen px, scaled to how big Iceland is on screen
+  const OUTL = {};
+  const outlineOf = (id) => {
+    if (OUTL[id]) return OUTL[id];
+    const c = M.byId[id], N = 200; let P = c.c.polys[c.c.main].rings[0].map(([lo, la]) => M.proj(lo, la));
+    if (P.length > 1 && Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) < 1e-9) P.pop();
+    const m = P.length, cum = [0]; for (let i = 0; i < m; i++) { const a = P[i], b = P[(i + 1) % m]; cum.push(cum[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const tot = cum[m] || 1; let Q = [], j = 0;
+    for (let k = 0; k < N; k++) { const sd = tot * k / N; while (j < m - 1 && cum[j + 1] < sd) j++; const a = P[j], b = P[(j + 1) % m], f = (sd - cum[j]) / ((cum[j + 1] - cum[j]) || 1); Q.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); }
+    const w = Math.max(2, Math.round(N * 0.045));
+    for (let pass = 0; pass < 3; pass++) { const R = []; for (let i = 0; i < N; i++) { let x = 0, y = 0; for (let k = -w; k <= w; k++) { const q = Q[(i + k + N) % N]; x += q[0]; y += q[1]; } R.push([x / (2 * w + 1), y / (2 * w + 1)]); } Q = R; }
+    let A = 0; for (let i = 0; i < N; i++) { const a = Q[i], b = Q[(i + 1) % N]; A += a[0] * b[1] - b[0] * a[1]; }
+    if (A < 0) Q = Q.slice().reverse();                                   // clockwise on screen
+    let top = 0; for (let i = 1; i < N; i++) if (Q[i][1] < Q[top][1]) top = i; Q = Q.slice(top).concat(Q.slice(0, top));   // start at the top
+    const T = [], Nn = []; for (let i = 0; i < N; i++) { const a = Q[(i - 1 + N) % N], b = Q[(i + 1) % N], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; T.push([dx / l, dy / l]); Nn.push([dy / l, -dx / l]); }
+    return (OUTL[id] = { P: Q, T, N: Nn, n: N });
+  };
+  const penGeom = (id, ox, oy, z, d, seed) => {
+    const O = outlineOf(id), n = O.n, X = new Float32Array(n), Y = new Float32Array(n), amp = Math.min(1, d / 14);
+    for (let i = 0; i < n; i++) { const dd = d + (1.5 * Math.sin(i * 0.43 + seed) + 0.9 * Math.sin(i * 1.07 + seed * 2.1)) * amp; X[i] = ox + O.P[i][0] * z + O.N[i][0] * dd; Y[i] = oy + O.P[i][1] * z + O.N[i][1] * dd; }
+    return { X, Y, n, O };
+  };
+  // draw the line drawn so far (o.p 0..1) in screen space; returns where the pencil tip is
+  SC.pencilLine = (o) => {
+    const p = Math.max(0, Math.min(1, o.p)), a = o.a ?? 1; if (p <= 0 || a <= 0) return null;
+    const col = o.col || [150, 222, 255], gl = o.glow || [62, 142, 192], w = o.w || 5, G = penGeom(o.id, o.ox, o.oy, o.z, o.d, o.seed || 1), n = G.n, f = p * n, m = Math.floor(f);
+    const trace = (X, Y) => { g.beginPath(); const last = p >= 1 ? n : m; for (let i = 0; i <= last; i++) { const k = i % n; if (i) g.lineTo(X[k], Y[k]); else g.moveTo(X[k], Y[k]); } if (p < 1) { const a1 = m % n, b1 = (m + 1) % n, fr = f - m; g.lineTo(X[a1] + (X[b1] - X[a1]) * fr, Y[a1] + (Y[b1] - Y[a1]) * fr); } else g.closePath(); };
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    trace(G.X, G.Y); g.lineWidth = w * 3.4; g.strokeStyle = CB.rgba(gl, 0.3 * a); g.stroke();
+    trace(G.X, G.Y); g.lineWidth = w; g.strokeStyle = CB.rgba(col, 0.96 * a); g.stroke();
+    const G2 = penGeom(o.id, o.ox, o.oy, o.z, o.d + w * 0.35, (o.seed || 1) + 3.7); trace(G2.X, G2.Y); g.lineWidth = Math.max(1.2, w * 0.4); g.strokeStyle = `rgba(255,255,255,${0.5 * a})`; g.stroke();
+    g.restore();
+    const k0 = m % n, k1 = (m + 1) % n, fr = f - m, O = G.O;
+    return { x: G.X[k0] + (G.X[k1] - G.X[k0]) * fr, y: G.Y[k0] + (G.Y[k1] - G.Y[k0]) * fr, tx: O.T[k0][0], ty: O.T[k0][1], nx: O.N[k0][0], ny: O.N[k0][1] };
+  };
+  const drawPencil = (x, y, ang, L, lead) => {
+    const W = Math.max(5, L * 0.16), h = W / 2;
+    g.save(); g.translate(x, y); g.rotate(ang); g.lineJoin = 'round';
+    const body = () => { g.beginPath(); g.moveTo(0, 0); g.lineTo(-L * 0.16, -h); g.lineTo(-L, -h); g.lineTo(-L, h); g.lineTo(-L * 0.16, h); g.closePath(); };
+    const kk = Math.min(1, L / 90); body(); g.lineWidth = 2.4 + 4.6 * kk; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 1.3 + 2.3 * kk; g.strokeStyle = '#06080c'; g.stroke();
+    g.fillStyle = 'rgb(255,128,150)'; g.fillRect(-L, -h, L * 0.1, W);
+    g.fillStyle = 'rgb(196,202,212)'; g.fillRect(-L * 0.9, -h, L * 0.07, W);
+    g.fillStyle = 'rgb(255,201,52)'; g.fillRect(-L * 0.83, -h, L * 0.67, W);
+    g.fillStyle = 'rgb(222,152,30)'; g.fillRect(-L * 0.83, h * 0.3, L * 0.67, h * 0.7);
+    g.fillStyle = 'rgb(240,206,160)'; g.beginPath(); g.moveTo(-L * 0.16, -h); g.lineTo(0, 0); g.lineTo(-L * 0.16, h); g.closePath(); g.fill();
+    g.fillStyle = CB.rgba(lead); g.beginPath(); g.moveTo(-L * 0.065, -h * 0.4); g.lineTo(0, 0); g.lineTo(-L * 0.065, h * 0.4); g.closePath(); g.fill();
+    body(); g.lineWidth = 1.2 + 2 * kk; g.strokeStyle = '#06080c'; g.stroke();
+    g.restore();
+  };
+  // the ball that holds the pencil: it trails behind the tip, outside the line, and watches what it draws
+  SC.pencilBall = (o, head) => {
+    if (!head || !(o.a > 0) || !(o.R > 0)) return; const R = o.R, L = R * (o.small ? 1.7 : 2.1) + (o.small ? 5 : 14), c = BYID[o.id];
+    let ux = -head.nx * 0.62 + head.tx * 0.78, uy = -head.ny * 0.62 + head.ty * 0.78; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+    const bx = head.x - ux * (L + R * 0.78) + head.nx * (o.out || 0), by = head.y - uy * (L + R * 0.78) + head.ny * (o.out || 0) + Math.sin((o.t || 0) * 9 + 1.3) * R * 0.05;
+    g.save(); g.globalAlpha *= o.a;
+    CB.drawBall(g, bx, by, R, c ? c.flag : null, { id: o.id, face: 'neutral', gx: ux * 0.55, gy: uy * 0.55, color: c ? CB.rgba(c.col.avg) : '#888' });
+    drawPencil(head.x + head.nx * (o.out || 0), head.y + head.ny * (o.out || 0), Math.atan2(uy, ux), L, o.lead || [150, 222, 255]);
+    g.restore();
+  };
+
   // ---------------------------------------------------------------- the world: flags on land, a lit ring round every coast
   // o: { x, y, w, h (the window), cam {cx, cy, z} (map base coords), ring 0..1, ringPx, states {ID: {glow, outline, ring}}, t }
   SC.world = (o) => {
@@ -72,6 +136,7 @@
       if (sx1 < o.x - 60 || sx0 > o.x + o.w + 60 || sy1 < o.y - 60 || sy0 > o.y + o.h + 60) continue; list.push(c);
     }
     g.save(); g.setTransform(res * z, 0, 0, res * z, res * ox, res * oy); g.lineJoin = 'round';
+    for (const pl of o.pencil || []) { const c = M.byId[pl.id]; if (!c) continue; g.save(); g.setTransform(res, 0, 0, res, 0, 0); pl._head = SC.pencilLine({ ...pl, ox, oy, z, d: pl.d ?? 10, w: pl.w ?? 3 }); g.restore(); }
     const ringA = o.ring ?? 0;
     {
       for (const c of list) { const k = st[c.id] && st[c.id].ring != null ? st[c.id].ring : ringA; if (k <= 0) continue; g.lineWidth = ringPx; g.strokeStyle = `rgba(62,142,192,${0.62 * k})`; g.stroke(c.allPath); }
@@ -97,19 +162,19 @@
 
   // ---------------------------------------------------------------- Iceland with its ring (act title and opening)
   SC.iceland = (S) => {
-    const I = S.iceland, c = M.byId.ISL, mb = c.bb, w0 = mb[2] - mb[0], h0 = mb[3] - mb[1], k = (I.w || 740) / w0, cx = I.cx ?? 1157, cy = I.cy ?? 548;
+    const I = S.iceland, c = M.byId.ISL, mb = c.bb, w0 = mb[2] - mb[0], h0 = mb[3] - mb[1], k = (I.w || 740) / w0, cx = I.cx ?? 1157, cy = I.cy ?? 548, K = k * (I.s || 1);
     SC.navy(0, 96, 1920, 834, 960, 520);
-    g.save(); g.translate(cx, cy); g.scale(k * (I.s || 1), k * (I.s || 1)); g.translate(-(mb[0] + mb[2]) / 2, -(mb[1] + mb[3]) / 2); g.lineJoin = 'round';
-    const rp = (I.ringPx || 20) / (k * (I.s || 1)), ra = I.ring ?? 1;
-    const al = I.alarm || 0, m3 = (a1, b1) => Math.round(lerpv(a1, b1, al));
-    g.lineWidth = rp; g.strokeStyle = `rgba(${m3(62, 214)},${m3(142, 78)},${m3(192, 62)},${0.62 * ra})`; g.stroke(c.mainPath);
-    g.lineWidth = rp * 0.14; g.strokeStyle = `rgba(${m3(150, 255)},${m3(222, 160)},${m3(255, 130)},${0.95 * ra})`; g.stroke(c.mainPath);
+    g.save(); g.translate(cx, cy); g.scale(K, K); g.translate(-(mb[0] + mb[2]) / 2, -(mb[1] + mb[3]) / 2); g.lineJoin = 'round';
     g.save(); g.clip(c.mainPath); g.drawImage(c.flag, mb[0], mb[1], w0, h0); g.restore();
-    g.lineWidth = 2 / k; g.strokeStyle = 'rgba(14,26,40,0.9)'; g.stroke(c.mainPath);
+    g.lineWidth = 2 / K; g.strokeStyle = 'rgba(14,26,40,0.9)'; g.stroke(c.mainPath);
     g.restore();
+    // the line: drawn in coloured pencil, round the coast, by a ball that holds the pencil
+    const ox = cx - (mb[0] + mb[2]) / 2 * K, oy = cy - (mb[1] + mb[3]) / 2 * K, Iw = w0 * K, al = I.alarm || 0, m3 = (a1, b1) => Math.round(lerpv(a1, b1, al)), heads = [];
+    for (const r of I.rings || []) { const head = SC.pencilLine({ id: 'ISL', ox, oy, z: K, d: SC.penD(r.nm, Iw), p: r.p, a: r.a, w: r.w, seed: 1 + r.nm * 0.01, col: [m3(150, 255), m3(222, 160), m3(255, 130)], glow: [m3(62, 214), m3(142, 78), m3(192, 62)] }); if (r.ball) heads.push([r.ball, head]); }
     if (I.alarm) { g.fillStyle = `rgba(150,56,56,${0.3 * I.alarm})`; g.fillRect(0, 96, 1920, 834); }
     if (I.title) { const a = I.title.a ?? 1; CB.text(g, I.title.text, 960, I.title.y || 175, { size: 40, weight: 900, spacing: 15, align: 'center', fill: `rgba(238,246,255,${a})`, shadow: `rgba(120,200,255,${0.8 * a})`, shadowBlur: 22 }); }
     for (const s of S.ships || []) CB.drawShip(g, s);
+    for (const [b, head] of heads) SC.pencilBall({ id: 'ISL', R: 44, a: b.a, out: b.out, t: S.t, lead: [m3(150, 255), m3(222, 160), m3(255, 130)] }, head);
   };
 
   // ---------------------------------------------------------------- the sea
@@ -167,6 +232,11 @@
   // ---------------------------------------------------------------- map on the left, balls on the right (the 1952 trade scene, the NATO card, Oslo)
   SC.panel = (S) => {
     const P = S.panelScene, cam = P.cam, mp = SC.world({ x: 0, y: 96, w: 1180, h: 834, cam, ring: P.ring ?? 0, ringPx: 16, states: P.states, t: S.t });
+    { const ox = mp.sx(0), oy = mp.sy(0), z = mp.sx(1) - ox, mbI = BYID.ISL.bb, Iw = (mbI[2] - mbI[0]) * z, heads = [];
+      g.save(); g.beginPath(); g.rect(0, 96, 1180, 834); g.clip();
+      for (const r of P.pencil || []) { const head = SC.pencilLine({ id: 'ISL', ox, oy, z, d: SC.penD(r.nm, Iw), p: r.p, a: r.a, w: r.w, seed: 1 + r.nm * 0.01 }); if (r.ball) heads.push([r.ball, head]); }
+      for (const [b, head] of heads) SC.pencilBall({ id: 'ISL', R: Math.max(16, Math.min(44, Iw * 0.1 + 14)), a: b.a, out: b.out, t: S.t }, head);
+      g.restore(); }
     g.fillStyle = 'rgb(11,26,42)'; g.fillRect(1183, 96, 737, 834); g.fillStyle = NAVY.line; g.fillRect(1180, 96, 3, 834);
     for (const b of P.balls || []) {
       const A = b.alpha ?? 1; if (A <= 0) continue; const c = BYID[b.id];
@@ -182,7 +252,8 @@
 
   // ---------------------------------------------------------------- the world with a ring round every coast and balls that talk (Act 5)
   SC.worldScene = (S) => {
-    const W = S.worldScene, mp = SC.world({ x: 0, y: 96, w: 1920, h: 834, cam: W.cam, ring: W.ring, ringPx: W.ringPx || 22, states: W.states, t: S.t });
+    const W = S.worldScene, mp = SC.world({ x: 0, y: 96, w: 1920, h: 834, cam: W.cam, ring: W.ring, ringPx: W.ringPx || 22, states: W.states, pencil: W.pencil, t: S.t });
+    for (const pl of W.pencil || []) { const b = pl.ball; if (!b || !(b.a > 0) || !pl._head) continue; const c = BYID[pl.id], bb = c.bb, sz = Math.max(bb[2] - bb[0], bb[3] - bb[1]) * W.cam.z; if (sz < 30) continue; SC.pencilBall({ id: pl.id, R: Math.max(6.5, Math.min(15, sz * 0.12)), a: b.a, out: 3, t: S.t, small: true }, pl._head); }
     for (const b of W.balls || []) {
       const A = b.alpha ?? 1; if (A <= 0) continue; const c = BYID[b.id], p = mp.pt(b.id), x = p[0] + (b.dx || 0), y = p[1] + (b.dy || 0), R = b.R || 38;
       g.save(); g.globalAlpha = A; g.translate(x, y); g.scale(b.s ?? 1, b.s ?? 1); g.translate(-x, -y); CB.drawBall(g, x, y, R, c ? c.flag : null, { id: b.id, face: b.face || 'neutral', gx: b.gx || 0, sx: b.sqx, sy: b.sqy, color: c ? CB.rgba(c.col.avg) : '#888' }); g.restore();

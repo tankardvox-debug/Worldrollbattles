@@ -45,6 +45,8 @@ const hand = (gain = 0.3) => { const n = N(0.14), x = S.filt(S.noise(n, 29), 'bp
 const toll = (f, gain = 0.8) => S.bell(f, 3.2, gain);
 const snip = () => { const o = S.ping(3200, 0.05, 0.4, 'sine'), w = S.filt(S.noise(N(0.18), 31), 'hp', 3000, 0.7), r = new Float32Array(N(0.3)); for (let i = 0; i < o.length; i++) r[i] += o[i]; for (let i = 0; i < w.length; i++) r[i] += w[i] * Math.exp(-i / SR * 24) * 0.5; return r; };
 const ringTone = (nm) => { const f = 320 * Math.pow(nm / 4, 0.36), n = N(1.6), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR, fr = f * (0.78 + 0.22 * Math.min(1, t / 0.9)); ph += fr / SR; o[i] = (Math.sin(TAU * ph) + 0.4 * Math.sin(TAU * ph * 2.01) + 0.2 * Math.sin(TAU * ph * 3.02)) * Math.exp(-t * 1.9) * Math.min(1, t * 40) * 0.2; } return S.filt(o, 'lp', 5200, 0.7); };
+// pencil on paper: bandpassed noise, chopped into short strokes, with a soft swell
+const scribble = (dur, gain = 0.5, seed = 7) => { const n = N(dur), x = S.filt(S.noise(n, seed), 'bp', 2600, 1.1), y = S.filt(S.noise(n, seed + 1), 'hp', 5200, 0.7), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, stroke = 0.55 + 0.45 * Math.abs(Math.sin(t * 17 + Math.sin(t * 3.1) * 2)), env = Math.min(1, t / 0.06) * Math.min(1, Math.max(0, (dur - t) / 0.12)); o[i] = (x[i] * 0.8 + y[i] * 0.25) * stroke * env * gain; } return o; };
 const seaWash = (dur, seed) => { const n = N(dur), x = S.filt(S.noise(n, seed), 'lp', 700, 0.6), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = x[i] * (0.5 + 0.5 * Math.sin(t * 0.55 + seed)) * 0.07 * Math.min(1, t * 2) * Math.min(1, (dur - t) * 2); } return o; };
 
 // ---------------- sound effects from events ----------------
@@ -65,11 +67,11 @@ for (const e of film.events) {
       tr.add(at + 0.05, S.chime(e.winner === 'A' ? [440, 554, 659] : [392, 466, 587], 1.2, 0.22, 0.09), 0.7 * q, e.winner === 'A' ? -0.2 : 0.2);
       break;
     }
-    case 'ring': tr.add(at, ringTone(e.nm), 0.9 * q); break;
+    case 'ring': tr.add(at, ringTone(e.nm), 0.9 * q); if (e.dur > 0) tr.add(at, scribble(e.dur, 0.55, hs(at) % 90 + 1), 0.9 * q, -0.15); break;
     case 'alarm': tr.add(at, S.alarm(1.1, 0.2), 0.8 * q); tr.add(at, S.thump(60, 0.8, 0.7), 0.8 * q); break;
     case 'titlehit': tr.add(at, S.thump(46, 1.8, 1.0, 0.6), 0.95); tr.add(at, S.boom(7, 2.4, 0.8), 0.8); tr.add(at, S.stinger([147, 220, 294, 370], 3.2, 0.5), 0.85); tr.add(at, foghorn(73.4, 3.4, 0.5), 0.9); tr.add(at + 0.05, S.whoosh(0.8, 400, 3500, 66, 0.5), 0.6); break;
     case 'actcard': tr.add(at, foghorn(e.n === 5 ? 98 : 73.4, 3.4, 0.5), 0.9 * q); tr.add(at, S.riser(1.4, 0.45), 0.6 * q); tr.add(at + 1.3, toll(293.7, 0.5), 0.7 * q); break;
-    case 'wave': tr.add(at, S.riser(1.6 * e.n + 1.2, 0.5), 0.7 * q); tr.add(at + 1.4, S.chime([587, 740, 880, 1175], 1.8, 0.22, 0.1), 0.8 * q); break;
+    case 'wave': tr.add(at, S.riser(1.6 * e.n + 1.2, 0.5), 0.7 * q); tr.add(at, scribble(e.n === 2 ? 6.5 : 3, 0.5, 31), 0.8 * q); if (e.n === 2) tr.add(at + 1.5, scribble(5, 0.4, 47), 0.6 * q, 0.3); tr.add(at + 1.4, S.chime([587, 740, 880, 1175], 1.8, 0.22, 0.1), 0.8 * q); break;
     case 'silent': tr.add(at, seaWash(Math.max(1, (film.beats.find((b) => b.type === 'silent').dur)), 4), 1); break;
     case 'supper': tr.add(at + 2.8, S.chime([523, 659, 784, 1047], 2.2, 0.25, 0.14), 0.8 * q); break;
     case 'theend': tr.add(at, toll(147, 0.9), 0.95); tr.add(at, S.stinger([147, 220, 294], 3.6, 0.5), 0.8); tr.add(at, foghorn(73.4, 4.2, 0.45), 0.9); break;
