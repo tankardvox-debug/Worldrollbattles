@@ -1,0 +1,40 @@
+# THE COD WARS: process log (rebuild, started 20 Dec 2026)
+
+**Why this file exists.** The first Cod Wars film (built 3 to 4 Dec 2026, preview and full film approved, shorts made) was lost on 5 Dec when the container reset wiped the project source. That code was never in a backup. It is in none of the 24 checkpoint zips or the 5 snapshots (searched 20 Dec). This file, `docs/COD-WARS-OUTLINE.md`, and the reference pictures in `docs/cod-wars-refs/` are the written record, so the rebuild can never be lost the same way. Every step below is backed up (see "Backup routine").
+
+## What survives from the first build
+* `refs/the-cod-wars_preview15s.mp4` (also in the backup `reference/` folder): the approved 15 s preview, 1920x1080, 30 fps. A playable (yuv420p) copy is in `docs/cod-wars-refs/`; the original is yuv444p, which phones do not play.
+* `docs/cod-wars-refs/ships-mock2.png`, `ships-v2-1.png`, `ships-v2-2.png`: the ship mock-ups the owner chose from on 3 Dec.
+* `docs/cod-wars-refs/preview-contact-sheet.jpg`: one frame every 1.5 s of the preview (what the rebuild must match).
+* The owner's design decisions (memory, 3 Dec): each ship carries its country's ball seated inside the hull so the deck edge covers part of the ball; the ball speaks; no eyes or faces on ships; in multi-ship scenes only a lead ship carries a ball and it talks for the other ships.
+* The premise was a Claude Docs doc "THE COD WARS: premise" (approved 3 Dec "Go, subject to a secondary check of the history and background to confirm the accuracy"). Its link was not saved. If the owner sends it, it wins over the outline.
+
+## What the preview shows (the rebuild matches this)
+* **HUD (top):** box "ACT n / NAME", YEAR, box "FISHING LINE  12 NM / 22 KM" (50 NM / 93 KM in 1972, 200 NM / 370 KM in 1977), and from the later acts a red box "TRAWL WIRES CUT  48".
+* **Sea scenes:** dusk sky, grey-blue sea, black headland and a fish in the sky; one ship per side with the country's ball seated in it; name plates "ÆGIR · ICELAND" (with a gold UNDERDOG tag), "HMS PALLISER · UNITED KINGDOM", "PETER SCOTT · UNITED KINGDOM", "TRAWLER"; a net cutter on a line behind Ægir in 1972; a d20 under each ship in the side's flag colours.
+* **Duel line under each d20:** roll plus named bonuses, e.g. `8 +2 HOME WATERS = 10` against `16 +3 ESCORT = 19`, `19 +2 HOME WATERS = 21` against `12 = 12`. Caption bar: "Iceland 19 + 2 = 21. United Kingdom 12 = 12. Iceland wins." The underdog tag follows size, not side.
+* **Title:** "THE COD WARS" shown over a live scene, never a plain black card.
+* **Map scenes:** dark navy world map, flags on land, balls in a right-hand panel with speech bubbles (1952 to 1953: Portugal "Salted cod? Say no more. We have recipes for every...", Italy, Soviet Union, Iceland); end map (Act 5, 1977, "THE LINE EVERYWHERE") with a bright 200-mile ring round every coast and bubbles ("We have islands, so we have a lot of ring.").
+* **Captions** are plain statements of what is on screen, no spoilers of the outcome before it happens.
+* Known acts: Act 1 "THE LINE", Act 5 "THE LINE EVERYWHERE". Acts 2 to 4 names were not visible; the outline proposes new ones.
+
+## Standing rules for every new film (from the owner, condensed; the full list is in memory)
+Polandball style, no mouths, 195 UN countries on maps; honest d20 duels, ties re-roll, never a third country losing by proxy; faces from the expression sheet, never the banned ones (spiral, one-big-one-tiny, panicking, guten tag, Asian eyes); no spoilers on the title or in captions, no day counter; every line unique and a little funny; check every line that names a roll against the real roll; spell-check names; gender-neutral characters; opening must be snappy with the rules taught by a worked example (see `channel-docs/retention-fix-brief`); each film's music must sound new; bubbles animate smoothly with short tails; nothing may overlap. **Workflow:** 15 s preview first, owner approves, then the full long-form, then the joined film (or two halves), then the 9:16 shorts (each at least 60 s), all under 30 MiB per file except the joined film; the project zip goes separately.
+
+## Rebuild plan (each step ends with a backup)
+1. History check and story outline, sent to the owner (done 20 Dec: `docs/COD-WARS-OUTLINE.md`).
+2. Ship and scene art in `web/` (ships with seated balls, net cutter, name plates, HUD boxes), measured against the preview frames with `scripts/refdiff.py`, as done for Pass the Bomb.
+3. Cod Wars sim and script in `src/` (acts, duels with HOME WATERS / ESCORT style bonuses, wires-cut counter, banter lines).
+4. New voices-and-music pass (a score that sounds unlike every earlier film).
+5. New 15 s preview, sent for approval. **No full render before the owner says OK.**
+6. Full film, joined film, shorts; project zip sent separately.
+
+## Backup routine (the promise)
+After every step above and before every long render:
+1. `bash /mnt/user-data/outputs/countryball-backup/backup-project.sh /home/claude/outbreak`
+2. a dated checkpoint zip in `/mnt/user-data/outputs/`
+3. `git push` of the project to GitHub (`tankardvox-debug/Worldrollbattles`)
+4. a line in the log below.
+
+## Log
+* 2026-12-20: owner asked for the full Cod Wars film. Found the source gone. Searched all backups (none). Studied the preview, checked the history, wrote the outline and this log. Backups made (see below).
