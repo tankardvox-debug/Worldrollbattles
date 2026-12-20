@@ -303,6 +303,55 @@
     if (S.white) { g.fillStyle = `rgba(255,255,255,${S.white})`; g.fillRect(0, 0, 1920, 1080); }
     if (S.fade) { g.fillStyle = `rgba(0,0,0,${S.fade})`; g.fillRect(0, 0, 1920, 1080); }
   };
+
+  // ---------------------------------------------------------------- 9:16 shorts: the same frame, re-composed for a phone (scene crop, big HUD rows, big caption)
+  let V, vg;
+  SC.drawShort = (t, o = {}) => {
+    const S = window.FilmTimeline.stateAt(t);
+    // speech bubbles are lifted out of the frame and redrawn bigger on the phone layout
+    const holder = S.kind === 'sea' ? S.sea : S.kind === 'panel' ? S.panelScene : S.kind === 'supper' ? S.supper : S.kind === 'world' ? S.worldScene : null, bub = holder && holder.bubbles ? holder.bubbles : [];
+    if (holder) holder.bubbles = [];
+    SC.drawScene(S, t);
+    if (!V) { V = document.createElement('canvas'); V.width = 1080; V.height = 1920; vg = V.getContext('2d'); window.shortCanvas = V; }
+    const r = res, src = canvas, crop = (sx, sy, sw, sh, dx, dy, dw, dh) => vg.drawImage(src, sx * r, sy * r, sw * r, sh * r, dx, dy, dw, dh);
+    vg.setTransform(1, 0, 0, 1, 0, 0); vg.globalAlpha = 1; vg.fillStyle = 'rgb(11,26,42)'; vg.fillRect(0, 0, 1080, 1920);
+    vg.fillStyle = 'rgba(255,255,255,0.045)'; for (let yy = 20; yy < 1920; yy += 40) for (let xx = 20; xx < 1080; xx += 40) vg.fillRect(xx - 1, yy - 1, 2, 2);
+    let top = 70;
+    if (S.hud) { CB.text(vg, o.part || 'THE COD WARS', 540, 34, { size: 22, weight: 800, spacing: 7, align: 'center', fill: GREY }); crop(14, 6, 600, 84, 76, 56, 928, 130); crop(730, 6, 700, 84, 20, 196, 1040, 125); top = 335; }
+    else CB.text(vg, 'THE COD WARS', 540, 150, { size: 54, weight: 900, spacing: 10, align: 'center', fill: 'rgb(150,214,255)', shadow: 'rgba(90,180,255,0.7)', shadowBlur: 24 });
+    const kind = S.kind, bl = [];
+    if (kind === 'panel') bl.push({ sx: 0, sy: 96, sw: 1180, sh: 834, dw: 880 }, { sx: 1183, sy: 96, sw: 737, sh: 834, dw: 590 });
+    else if (kind === 'sea') bl.push({ sx: 265, sy: 96, sw: 1380, sh: 834, dw: 1080 });
+    else if (kind === 'iceland') bl.push({ sx: 480, sy: 96, sw: 1340, sh: 834, dw: 1080 });
+    else if (kind === 'world') bl.push({ sx: 430, sy: 96, sw: 1180, sh: 834, dw: 1080 });
+    else if (kind === 'supper') bl.push({ sx: 380, sy: 96, sw: 1160, sh: 834, dw: 1080 });
+    else bl.push({ sx: 420, sy: 0, sw: 1080, sh: 1080, dw: 1080 });
+    const gap = 10, H = bl.reduce((a, b) => a + b.dw * b.sh / b.sw, 0) + gap * (bl.length - 1), zone = 1640 - top;
+    let y = top + Math.max(0, (zone - H) / 2);
+    if (kind === 'sea') {   // sky and sea carry on above and below the crop (flat colours sampled at the crop's top and bottom edge)
+      const b0 = bl[0], px = (x, yy) => { const d = g.getImageData(Math.round(x * r), Math.round(yy * r), 1, 1).data; return [d[0], d[1], d[2]]; };
+      const a = px(b0.sx + 8, 97), b = px(b0.sx + b0.sw - 8, 97), c0 = px(b0.sx + 8, 927), c1 = px(b0.sx + b0.sw - 8, 927);
+      let gr = vg.createLinearGradient(0, 0, 1080, 0); gr.addColorStop(0, CB.rgba(a)); gr.addColorStop(1, CB.rgba(b)); vg.fillStyle = gr; vg.fillRect(0, top, 1080, y - top + 1);
+      gr = vg.createLinearGradient(0, 0, 1080, 0); gr.addColorStop(0, CB.rgba(c0)); gr.addColorStop(1, CB.rgba(c1)); vg.fillStyle = gr; vg.fillRect(0, y + H - 1, 1080, 1647 - (y + H) + 2);
+    }
+    for (const b of bl) { const dh = b.dw * b.sh / b.sw; b.dx = (1080 - b.dw) / 2; b.dy = y; b.k = b.dw / b.sw; vg.save(); vg.beginPath(); vg.rect(b.dx, y, b.dw, dh); vg.clip(); crop(b.sx, b.sy, b.sw, b.sh, b.dx, y, b.dw, dh); vg.restore(); y += dh + gap; }
+    { const bb = bl[bl.length - 1], mx = (x) => bb.dx + (x - bb.sx) * bb.k, my = (yy) => bb.dy + (yy - bb.sy) * bb.k;
+      for (const b of bub) {
+        let x = b.x, bottom = b.bottom, tail = b.tailX;
+        if (b.who) { const ball = (holder.balls || []).find((q) => q.id === b.who); if (!ball || ball._x == null) continue; x = ball._x; bottom = ball._y - (ball.R || 38) - 12; tail = x; }
+        CB.drawBubble(vg, b.text, mx(x), my(bottom), mx(tail ?? x), { k: b.k, alpha: b.alpha, scale: b.scale, fill: b.fill, size: 31, maxW: 520, minX: 50, maxX: 1030 });
+      } }
+    vg.fillStyle = 'rgb(4,13,20)'; vg.fillRect(0, 1650, 1080, 270); vg.fillStyle = 'rgb(32,70,102)'; vg.fillRect(0, 1647, 1080, 3);
+    const c = S.caption; if (c && c.alpha > 0 && c.text) {
+      const big = !!c.hero, lines = CB.wrap(vg, c.text, 960, { size: 46, weight: 800 }), lh = 58, y0 = 1785 - (lines.length - 1) * lh / 2 + 14;
+      vg.save(); vg.globalAlpha = c.alpha; lines.forEach((ln, i) => CB.text(vg, big ? ln.toUpperCase() : ln, 540, y0 + i * lh, { size: 46, weight: 800, align: 'center', fill: big ? 'rgb(255,200,66)' : 'rgb(248,249,252)' })); vg.restore();
+    }
+    if (S.white) { vg.fillStyle = `rgba(255,255,255,${S.white})`; vg.fillRect(0, 0, 1080, 1920); }
+    let f = S.fade || 0; if (o.end != null) f = Math.max(f, C01((t - (o.end - 0.5)) / 0.5)); if (f > 0) { vg.fillStyle = `rgba(0,0,0,${f})`; vg.fillRect(0, 0, 1080, 1920); }
+  };
+  const C01 = (x) => Math.max(0, Math.min(1, x));
+  window.drawShortFrame = (t, o) => { SC.drawShort(t, o || {}); return true; };
+
   window.drawScene = SC.drawScene;
   window.drawFrame = (t) => { const S = window.FilmTimeline.stateAt(t); SC.drawScene(S, t); return true; };
   window.SC = SC;

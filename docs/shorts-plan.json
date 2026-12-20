@@ -1,0 +1,138 @@
+[
+ {
+  "t0": 0,
+  "t1": 82.03333333333333,
+  "n": 1,
+  "len": 82.03,
+  "beats": [
+   "iceland",
+   "palliser",
+   "peter_scott",
+   "title",
+   "iceland",
+   "a1_ban",
+   "a1_trade",
+   "a1_oeec",
+   "a1_twelve",
+   "a1_line"
+  ]
+ },
+ {
+  "t0": 82.03333333333333,
+  "t1": 146.03333333333333,
+  "n": 2,
+  "len": 64,
+  "beats": [
+   "iceland",
+   "palliser",
+   "northern_foam",
+   "lifeguard"
+  ]
+ },
+ {
+  "t0": 146.03333333333333,
+  "t1": 220.13333333333333,
+  "n": 3,
+  "len": 74.1,
+  "beats": [
+   "russell_ram",
+   "a2_truce",
+   "hackness",
+   "a2_geneva",
+   "a2_1961"
+  ]
+ },
+ {
+  "t0": 220.13333333333333,
+  "t1": 292.93333333333334,
+  "n": 4,
+  "len": 72.8,
+  "beats": [
+   "iceland",
+   "a3_fifty",
+   "peter_scott",
+   "a3_ministers",
+   "a3_volcano",
+   "a3_court",
+   "a3_frigates"
+  ]
+ },
+ {
+  "t0": 292.93333333333334,
+  "t1": 354.93333333333334,
+  "n": 5,
+  "len": 62,
+  "beats": [
+   "everton",
+   "scylla",
+   "a3_apollo",
+   "a3_notes"
+  ]
+ },
+ {
+  "t0": 354.93333333333334,
+  "t1": 424.3666666666667,
+  "n": 6,
+  "len": 69.43,
+  "beats": [
+   "iceland",
+   "a4_announce",
+   "a4_expiry",
+   "a4_quotas",
+   "andromeda_thor",
+   "tyr_cut"
+  ]
+ },
+ {
+  "t0": 424.3666666666667,
+  "t1": 485.567,
+  "pad": 1.2,
+  "n": 7,
+  "len": 61.2,
+  "beats": [
+   "a4_break",
+   "yarmouth_thor",
+   "scylla_tyr",
+   "juno_tyr",
+   "mermaid_thor"
+  ]
+ },
+ {
+  "t0": 484.3666666666667,
+  "t1": 550.9333333333333,
+  "n": 8,
+  "len": 66.57,
+  "beats": [
+   "mermaid_thor",
+   "diomede_baldur",
+   "falmouth_tyr",
+   "a4_lease"
+  ]
+ },
+ {
+  "t0": 550.9333333333333,
+  "t1": 613.2333333333333,
+  "n": 9,
+  "len": 62.3,
+  "beats": [
+   "a4_march",
+   "tartar_aegir",
+   "jacinth",
+   "a4_oslo"
+  ]
+ },
+ {
+  "t0": 613.2333333333333,
+  "t1": 674.3333333333334,
+  "n": 10,
+  "len": 61.1,
+  "beats": [
+   "iceland",
+   "a5_leave",
+   "a5_1977",
+   "a5_1982",
+   "a5_supper",
+   "end"
+  ]
+ }
+]
