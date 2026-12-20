@@ -1,0 +1,11 @@
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+import { chromium } from 'playwright';
+import { loadWorld, loadColors } from '/home/claude/outbreak/src/load-world.mjs';
+const ROOT='/home/claude/outbreak'; const world=loadWorld(), colors=loadColors();
+const server = http.createServer((req, rsp) => { const p = path.join(ROOT, 'web', decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'cod.html'); if (!fs.existsSync(p)||fs.statSync(p).isDirectory()) { rsp.writeHead(404); return rsp.end(); } rsp.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml' }[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(rsp); }).listen(0);
+await new Promise(r=>server.once('listening',r));
+const b=await chromium.launch(), page=await b.newPage({viewport:{width:1920,height:1080}});
+await page.goto(`http://127.0.0.1:${server.address().port}/cod.html`);
+await page.evaluate(async (p)=>{await window.init(p)},{world,colors,film:null,res:1});
+console.log(JSON.stringify(await page.evaluate(()=>{const M=CB.Map; const o={}; for(const id of ['ISL','GBR','DEU','NOR','USA','RUS']){const c=M.byId[id]; o[id]={bb:c.bb.map(Math.round),anchor:c.anchor.map(Math.round)};} o.frame=M.frame(['ISL','GBR','DEU','NOR'],1.45,7); o.PANEL=M.PANEL; return o;})));
+await b.close(); server.close();
