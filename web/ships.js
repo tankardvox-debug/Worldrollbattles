@@ -11,6 +11,9 @@
     frigate: { top: 580, bot: 485, h: 100, sheer: 10, R: 85 },
     trawler: { top: 340, bot: 270, h: 74, sheer: 8, R: 80 },
     tug: { top: 310, bot: 250, h: 66, sheer: 6, R: 70 },
+    destroyer: { top: 700, bot: 590, h: 84, sheer: 14, R: 82 },     // THE CUBAN MISSILE CRISIS (Dec 21): the navy ship of the quarantine line
+    freighter: { top: 640, bot: 540, h: 90, sheer: 10, R: 80 },     // a Soviet cargo ship
+    tanker: { top: 780, bot: 690, h: 70, sheer: 6, R: 78 },         // the oil tanker Bucharest: long low hull, tank domes, deckhouse aft
   };
   CB.SHIP_KIND = KIND;
   const rgb = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
@@ -30,6 +33,7 @@
   }
 
   CB.drawShip = (g, o) => {
+    if (CB.VEH && CB.VEH[o.kind]) return CB.VEH[o.kind](g, o);
     const k = KIND[o.kind || 'gunboat'], dir = o.dir || 1, s = o.s || 1, a = o.alpha ?? 1; if (a <= 0) return;
     g.save(); g.globalAlpha = a; g.translate(o.x, o.y + (o.bob || 0) + (o.sink || 0)); g.rotate(o.tilt || 0); g.scale(s * dir, s);
     const stripes = o.stripes && o.stripes.length ? o.stripes : [[[255, 255, 255], 1]], acc = o.accent || [170, 60, 50], tot = stripes.reduce((n, x) => n + x[1], 0);
@@ -46,6 +50,28 @@
         { path: rect(200, top - 56, 84, 60, 8), fill: solid([150, 156, 166]) }, { path: rect(212, top - 42, 58, 20, 5), fill: solid([36, 46, 62]) },
         { path: line([[242, top - 56], [242, top - 124]]), line: true });
       fore.push({ path: rect(-250, top - 18, 64, 18, 5), fill: solid([60, 64, 72]) });
+    } else if (o.kind === 'destroyer') {
+      behind.push(
+        { path: rect(-285, top - 70, 44, 76, 6), fill: solid([120, 126, 136]) }, { path: rect(-292, top - 82, 58, 14, 4), fill: solid([36, 38, 44]) },     // rear funnel
+        { path: rect(-205, top - 78, 44, 84, 6), fill: solid([120, 126, 136]) }, { path: rect(-212, top - 90, 58, 14, 4), fill: solid([36, 38, 44]) },     // front funnel
+        { path: rect(150, top - 58, 120, 62, 8), fill: solid([150, 156, 166]) }, { path: rect(168, top - 44, 82, 20, 5), fill: solid([36, 46, 62]) },      // bridge
+        { path: line([[210, top - 58], [210, top - 132]]), line: true }, { path: line([[188, top - 112], [232, top - 112]]), line: true });                 // mast and radar bar
+      fore.push({ path: rect(296, top - 22, 56, 22, 8), fill: solid([60, 64, 72]) }, { path: rect(318, top - 33, 42, 10, 4), fill: solid([60, 64, 72]) },
+        { path: rect(-336, top - 20, 50, 20, 6), fill: solid([60, 64, 72]) });
+    } else if (o.kind === 'freighter') {
+      behind.push(
+        { path: rect(-250, top - 96, 130, 102, 8), fill: solid([236, 238, 242]) }, { path: rect(-236, top - 80, 100, 20, 5), fill: solid([36, 46, 62]) }, { path: rect(-236, top - 50, 100, 18, 5), fill: solid([36, 46, 62]) },
+        { path: rect(-214, top - 140, 50, 48, 6), fill: solid(acc) }, { path: rect(-222, top - 150, 66, 12, 4), fill: solid([34, 36, 42]) },                  // funnel
+        { path: line([[170, top], [170, top - 122]]), line: true }, { path: line([[170, top - 114], [272, top - 36]]), line: true },                        // kingpost and boom
+        { path: line([[-10, top], [-10, top - 104]]), line: true }, { path: line([[-10, top - 96], [66, top - 34]]), line: true });
+      fore.push({ path: rect(70, top - 16, 70, 16, 4), fill: solid([70, 64, 60]) }, { path: rect(214, top - 16, 70, 16, 4), fill: solid([70, 64, 60]) });
+    } else if (o.kind === 'tanker') {
+      behind.push(
+        { path: rect(-350, top - 104, 140, 110, 8), fill: solid([236, 238, 242]) }, { path: rect(-336, top - 86, 108, 20, 5), fill: solid([36, 46, 62]) }, { path: rect(-336, top - 56, 108, 18, 5), fill: solid([36, 46, 62]) },
+        { path: rect(-316, top - 150, 52, 48, 6), fill: solid(acc) }, { path: rect(-324, top - 160, 68, 12, 4), fill: solid([34, 36, 42]) },
+        { path: line([[-170, top - 12], [150, top - 12]]), line: true }, { path: line([[-60, top - 12], [-60, top - 70]]), line: true }, { path: line([[-60, top - 66], [20, top - 30]]), line: true });
+      for (let i = 0; i < 4; i++) fore.push({ path: rect(-170 + i * 78, top - 32, 62, 32, 16), fill: solid([92, 98, 108]) });
+      fore.push({ path: rect(318, top - 16, 48, 16, 4), fill: solid([60, 64, 72]) });
     } else if (o.kind === 'tug') {
       behind.push({ path: rect(40, top - 74, 70, 80, 8), fill: solid([236, 238, 242]) }, { path: rect(54, top - 58, 40, 22, 5), fill: solid([36, 46, 62]) }, { path: rect(-60, top - 56, 36, 62, 6), fill: solid(acc) });
     } else {   // trawler: bridge forward, funnel, mast and the A-frame gantry at the stern
@@ -71,7 +97,7 @@
   };
 
   // where the top of the ball sits in screen space (for speech bubbles): the ship's centre plus the ball's offset and radius, scaled
-  CB.ballTop = (o) => { const k = KIND[o.kind || 'gunboat'], R = (o.ball && o.ball.R) || k.R, s = o.s || 1; return { x: o.x + (o.ball && o.ball.dx ? o.ball.dx * s * (o.dir || 1) : 0), y: o.y + (o.bob || 0) + (o.sink || 0) - (k.h + R * 0.52 + R) * s }; };
+  CB.ballTop = (o) => { const k = KIND[o.kind || 'gunboat'] || (CB.VEHK && CB.VEHK[o.kind]) || KIND.gunboat, R = (o.ball && o.ball.R) || k.R, s = o.s || 1; return { x: o.x + (o.ball && o.ball.dx ? o.ball.dx * s * (o.dir || 1) : 0), y: o.y + (o.bob || 0) + (o.sink || 0) - (k.h + R * 0.52 + R) * s }; };
 
   // a hull's stripes from a country's flag colours: the 2 to 3 most common, lightest first, divided by thin white lines
   CB.hullStripes = (col) => {

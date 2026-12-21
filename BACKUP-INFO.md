@@ -24,3 +24,6 @@ node live/test/run.mjs          # 537 checks, ALL PASSED on the v11.3 build (Nod
 ## State at this backup
 * v11.3 fixes the flicker every 10 seconds (Grok's patch, plus `HostFader` for host balls that change in the middle of a beat). Details in `CHANGELOG.md`.
 * Tests run in the builder's Linux sandbox only: unit suite 537 / 537, `boundary-probe` 0 jumps on 6 seeds, `rt-test --mode flicker` 0 jumps, realtime / full / spec / tap / bridge / pace pass. Blink (item 1) is still partly met. **Nothing has been run on the real Windows machine or on YouTube.**
+
+## Update 21 Dec 2026: The Cuban Missile Crisis
+Film (12.0 min, 99 scenes, seed 1968) and 10 shorts, built the same way as the Cod Wars: `src/film-cuba.mjs` (beats), `web/timeline-cuba.js` + `web/film-cuba.js` + `web/film-cuba2.js` + `web/vehicles.js` (picture, plus the 9:16 composer `SC.drawShort`), `src/cuba-sim.mjs` (the dice), `src/audio-cuba.mjs` (score, voices, effects, final level lift), `render-cuba.mjs`, `render-short-cuba.mjs`, `tools/plan-shorts-cuba.mjs`, `docs/shorts-plan-cuba.json` and `docs/CUBA-PREMISE.md` (decisions, dice, sources, honest limits). `docs/shorts-plan.json` is still the Cod Wars plan.
