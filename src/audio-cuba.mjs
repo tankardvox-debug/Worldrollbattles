@@ -1,13 +1,14 @@
 // node src/audio-cuba.mjs --from 0 --to 15 --out /tmp/a.wav [--fadeout 2.5] [--stats] [--only music|voice|sfx]
-// Audio for THE CUBAN MISSILE CRISIS, built from the same film data as the picture (events + tension curve). A NEW score, unlike every earlier film:
-// a wall clock that ticks (faster and doubled when the tension is high), slow minor chords on soft pad tones (Am, F, Dm, E), sonar pings with echoes, a two-ring telephone bell,
-// a low prop drone for the aircraft and a camera shutter. No foghorn, no kick-drum pulse, no arpeggio, no sharp static.
+// Audio for THE CUBAN MISSILE CRISIS, built from the same film data as the picture (events + tension curve). v2: the ticking clock and the four-chord pad are gone. The music is a real mood-based score
+// (src/music-cuba.mjs: strings, cello, muted trumpet, piano, choir, brass, timpani, pizzicato, clave, vibraphone, a reverb) that follows the scene and the tension and ducks under every voice.
+// The sound effects stay: sonar pings with echoes, a two-ring telephone bell, a low prop drone for the aircraft, a camera shutter, dice. No foghorn, no sharp static.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { loadWorld } from './load-world.mjs';
 import { buildCubaFilm } from './film-cuba.mjs';
 import * as S from './synth.mjs';
 import { voiceFor, speak } from './voices.mjs';
+import { renderMusic, duckEnvelope, reverb } from './music-cuba.mjs';
 const { SR, Track } = S;
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]]) : a), []));
 const world = loadWorld(), film = buildCubaFilm(world, args.seed ? { seed: +args.seed } : {});
@@ -54,20 +55,19 @@ for (const e of film.events) {
     case 'check': if (e.n > 0.5) { tr.add(at, S.ping(880, 0.14, 0.13, 'sine'), 0.7, -0.2); tr.add(at + 0.07, S.ping(1320, 0.16, 0.11, 'sine'), 0.7, -0.2); } else tr.add(at, S.ping(440, 0.14, 0.1, 'sine'), 0.6, 0.2); break;
     case 'lamp': tr.add(at, S.thump(70, 0.4, 0.6, 0.25), 0.7); tr.add(at + 0.02, S.ping(330, 0.3, 0.1, 'sine'), 0.6); break;
     case 'sting': tr.add(at, S.bell(220, 2.2, 0.35), 0.7); tr.add(at, S.thump(55, 0.9, 0.7, 0.3), 0.7); break;
+    case 'reelriser': tr.add(at, S.riser(e.dur, 0.3, 7), 0.7); break;
+    case 'cut': tr.add(at, S.whoosh(0.22, 1200, 5200, 40 + e.n, 0.3), 0.7); tr.add(at, S.thump(52 + e.n * 3, 0.5, 0.9, 0.3), 0.62); if (e.n > 0) tr.add(at, S.ping(660 + e.n * 90, 0.2, 0.1, 'sine'), 0.6); break;
+    case 'titlehit': tr.add(at, S.boom(3, 3.4, 0.95), 0.62); tr.add(at, S.bell(146.8, 5.0, 0.4), 0.6); tr.add(at + 0.02, S.thump(55, 1.2, 0.9, 0.3), 0.6); break;
   }
 }
 
-// ---------------- music: the clock and the pad ----------------
+// ---------------- music: the score (src/music-cuba.mjs) on its own bus, with a reverb, ducked under the voices ----------------
 if (!args.only || args.only === 'music') {
   const TK = film.tension, tensionAt = (t) => { if (!TK.length) return 0.3; if (t <= TK[0].t) return TK[0].v; for (let i = 1; i < TK.length; i++) if (t <= TK[i].t) { const a = TK[i - 1], b = TK[i], k = (t - a.t) / ((b.t - a.t) || 1); return a.v + (b.v - a.v) * k * k * (3 - 2 * k); } return TK[TK.length - 1].v; };
-  // the clock: a tick every half second (tick, tock), doubled once the tension is up; it is a little louder as the tension rises
-  for (let k = Math.floor((from - 1) * 4); k * 0.25 < to; k++) {
-    const t = 0.25 + k * 0.25; if (t < from - 0.2 || t >= to) continue; const tn = tensionAt(t), on = k % 2 === 0, dbl = !on && tn > 0.55;
-    if (on || dbl) tr.add(t, tick(((k / 2) | 0) % 2 === 0, (dbl ? 0.28 : 0.42) + 0.2 * tn), duck(t), ((k / 2) | 0) % 2 ? 0.12 : -0.12);
-  }
-  // the chords: Am, F, Dm, E, four seconds each
-  const CH = [[110, 164.8, 220, 261.6], [87.3, 130.8, 174.6, 220], [73.4, 110, 146.8, 174.6], [82.4, 123.5, 164.8, 207.7]];
-  for (let k = Math.floor((from - 5) / 4); k * 4 < to; k++) { const t0 = Math.max(0, k * 4); if (k < 0 || t0 + 5 < from) continue; const tn = tensionAt(t0 + 2), ch = CH[k % 4]; ch.forEach((f, i) => tr.add(t0, pad(f, 5.2, 0.045 + 0.03 * tn), duck(t0 + 2) * (i === 0 ? 1.1 : 0.9), (i - 1.5) * 0.22)); }
+  const mt = new Track(from, to), cues = renderMusic(film, from, to, mt, tensionAt); if (!args.noreverb) reverb(mt, +(args.wet || 0.5));
+  const env = duckEnvelope(from, mt.n, VOICES.map(([a, b]) => [a + 0.08 - 0.1, b]), +(args.duck || 0.46)), MG = +(args.musicgain || 1.15);
+  for (let i = 0; i < mt.n && i < tr.n; i++) { tr.L[i] += mt.L[i] * env[i] * MG; tr.R[i] += mt.R[i] * env[i] * MG; }
+  if (args.cues) console.log(cues.join(' '));
 }
 
 // ---------------- master ----------------
@@ -80,5 +80,5 @@ for (let i = 0; i < n; i++) {
 }
 S.writeWav(args.out || '/tmp/audio.wav', tr, fs);
 // final level: the mix peaks at about 0.75 and sits near -22 LUFS, too quiet next to other videos; lift it 4.5 dB with a gentle peak limiter (about -17.5 LUFS, true peak below -1 dBTP)
-if (!args.nomaster) { const o = args.out || '/tmp/audio.wav', m = o + '.master.wav', r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', o, '-af', 'volume=4.5dB,alimiter=limit=0.84:attack=5:release=80:level=disabled', '-ar', String(SR), m]); if (r.status === 0) fs.renameSync(m, o); else { console.error('master failed'); process.exit(1); } }
+if (!args.nomaster) { const o = args.out || '/tmp/audio.wav', m = o + '.master.wav', r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', o, '-af', 'volume=4dB,alimiter=limit=0.80:attack=5:release=80:level=disabled', '-ar', String(SR), m]); if (r.status === 0) fs.renameSync(m, o); else { console.error('master failed'); process.exit(1); } }
 if (args.stats) console.log(`audio ${from}-${to}s  peak ${pk.toFixed(2)}  rms ${(20 * Math.log10(Math.sqrt(sq / (2 * n)) + 1e-9)).toFixed(1)} dB`);

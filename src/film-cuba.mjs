@@ -23,19 +23,20 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
   const beats = [], events = [], tension = [], tally = [], acts = [], report = { seed, faceoffs: {} };
   let T = 0, wins = { usa: 0, sun: 0 };
   const tens = (t, v) => tension.push({ t: q(t), v });
-  const add = (b, dur) => { b.t0 = q(T); b.t1 = q(T + dur); b.dur = q(dur); T = b.t1; beats.push(b); for (const s of b.speech || []) events.push({ t: q(b.t0 + s.t), type: 'voice', id: s.id, text: s.text, dur: s.dur }); return b; };
-  const ev = (b, t, e) => events.push({ t: q(b.t0 + t), ...e });
+  const add = (b, dur) => { b.t0 = q(T); b.t1 = q(T + dur); b.dur = q(dur); T = b.t1; beats.push(b); for (const s of b.speech || []) events.push({ t: q(b.t0 + (b.est || 0) + s.t), type: 'voice', id: s.id, text: s.text, dur: s.dur }); return b; };
+  const ev = (b, t, e) => events.push({ t: q(b.t0 + (b.est || 0) + t), ...e });
   const speak = (id, text, t, face) => ({ id, text, t: q(t), dur: +speechDur(text).toFixed(3), bl: blipTimes(text), face });
   // lines are [id, text, face, at, t]; unless t is given each line starts after the one before it
   const lines = (list, t0 = 0.7, gap = 0.5) => { let t = t0; return list.map(([id, text, face, at, tt]) => { const s = speak(id, text, tt ?? t, face); if (at != null) s.at = at; t = s.t + s.dur + gap; return s; }); };
   const AIRK = new Set(['bomber', 'jet', 'u2']);
 
   // one beat: type, tag, minimum length, fields; length stretches to fit the speech
+  const EST = { set: 1.6, map: 0.9, duel: 2.0 };   // establishing hold (s): the scene is on screen, the camera moves, before the first line or move
   function B(type, tag, d, o = {}) {
     const sp = o.sp ? lines(o.sp, o.sp0 ?? 0.7, o.gap ?? 0.5) : [], endSp = sp.length ? Math.max(...sp.map((s) => s.t + s.dur + 0.62)) : 0, dur = q(Math.max(d, endSp + 0.5));
-    const { sp: _s, sp0: _s0, gap: _g, c, caps, ten, evs, ...rest } = o;
+    const { sp: _s, sp0: _s0, gap: _g, c, caps, ten, evs, est: _e, ...rest } = o;
     let cs = caps; if (!cs) { const arr = c == null ? [] : Array.isArray(c) ? c : [c], n = arr.length, span = dur - 0.3; cs = arr.map((text, i) => ({ t: q(0.15 + i * span / n), dur: q(span / n - 0.05), text })); }
-    const b = add({ type, tag, speech: sp, caps: cs, lamps: (evs || []).filter(([, e]) => e.type === 'lamp').map(([t]) => t), ...rest }, dur);
+    const est = o.est ?? EST[type] ?? 0, b = add({ type, tag, speech: sp, caps: cs, est, lamps: (evs || []).filter(([, e]) => e.type === 'lamp').map(([t]) => t), ...rest }, dur + est);
     if (!o.noWhoosh && beats.length > 1) ev(b, 0, { type: 'whoosh' });
     if (type === 'map') {
       for (const p of b.pens || []) if (p.ball) ev(b, p.t0, { type: 'scribble', dur: Math.min(p.d, b.dur - p.t0) });
@@ -59,16 +60,16 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
     const rolls = r.attempts.map((a) => ({ A: { nat: a.A.nat, total: a.A.total, pill: pillOf(a, 'A', d.chipsA.map((k) => CHIPS[k])) }, B: { nat: a.B.nat, total: a.B.total, pill: pillOf(a, 'B', d.chipsB.map((k) => CHIPS[k])) } }));
     const sp = lines(o.sp, 0.6, 0.35), endSp = Math.max(...sp.map((s) => s.t + s.dur)), base = two ? { rA: 2.15, rB: 2.55, spin: 1.0, spin2: 1.5, tie: 3.7, rA2: 4.3, rB2: 4.45, win: 6.45, exit: 7.0 } : { rA: 2.1, rB: 2.5, spin: 1.0, win: 4.0, exit: 4.6 };
     const shift = Math.max(0, endSp + 0.45 - base.rA), tl = {}; for (const k of Object.keys(base)) tl[k] = q(base[k] + (['spin', 'spin2'].includes(k) ? 0 : shift));
-    const dur = q(Math.max(two ? 10.4 : 8.4, tl.exit + 3.0));
+    const est = o.est ?? EST.duel, dur = q(Math.max(two ? 10.4 : 8.4, tl.exit + 3.0));
     const caps = two ? [{ t: 0.15, dur: tl.tie - 0.3, text: o.pre }, { t: tl.tie, dur: tl.rA2 + 0.7 - tl.tie, text: 'Equal totals. Roll again.' }, { t: tl.win, dur: dur - tl.win - 0.2, text: o.post }] : [{ t: 0.15, dur: tl.win - 0.3, text: o.pre }, { t: tl.win, dur: dur - tl.win - 0.2, text: o.post }];
-    const { sp: _x, pre, post, ten, ...rest } = o;
-    const b = add({ type: 'duel', id: key, tag, rolls, speech: sp, tl, caps, win: r.winner, lamps: (o.evs || []).filter(([, e]) => e.type === 'lamp').map(([t]) => t), ...rest }, dur);
+    const { sp: _x, pre, post, ten, est: _e2, ...rest } = o;
+    const b = add({ type: 'duel', id: key, tag, rolls, speech: sp, tl, caps, win: r.winner, est, lamps: (o.evs || []).filter(([, e]) => e.type === 'lamp').map(([t]) => t), ...rest }, dur + est);
     if (beats.length > 1) ev(b, 0, { type: 'whoosh', big: true });
     ev(b, tl.rA, { type: 'dice', dur: 1.0 }); ev(b, tl.rA + tl.spin + 0.05, { type: 'settle' }); ev(b, tl.rB, { type: 'dice', dur: 1.0 }); ev(b, tl.rB + tl.spin + 0.05, { type: 'settle' });
     if (two) { ev(b, tl.tie, { type: 'tie' }); ev(b, tl.rA2, { type: 'dice', dur: 1.0 }); ev(b, tl.rB2, { type: 'dice', dur: 1.0 }); ev(b, tl.rA2 + 1.55, { type: 'settle' }); }
     ev(b, tl.win, { type: 'stamp' }); for (const [t, e] of o.evs || []) ev(b, t, e);
-    const winnerId = r.winner === 'A' ? d.A : d.B; if (winnerId === 'USA') wins.usa++; else if (winnerId === 'SUN') wins.sun++; tally.push({ t: q(b.t0 + tl.win), usa: wins.usa, sun: wins.sun });
-    if (ten) { tens(b.t0, ten[0]); tens(b.t0 + tl.rA, ten[0] + (ten[1] - ten[0]) * 0.5); tens(b.t0 + tl.win - 0.1, ten[2] ?? ten[1]); tens(b.t1 - 0.02, ten[1]); }
+    const winnerId = r.winner === 'A' ? d.A : d.B; if (winnerId === 'USA') wins.usa++; else if (winnerId === 'SUN') wins.sun++; tally.push({ t: q(b.t0 + est + tl.win), usa: wins.usa, sun: wins.sun });
+    if (ten) { tens(b.t0, ten[0]); tens(b.t0 + est + tl.rA, ten[0] + (ten[1] - ten[0]) * 0.5); tens(b.t0 + est + tl.win - 0.1, ten[2] ?? ten[1]); tens(b.t1 - 0.02, ten[1]); }
     report.faceoffs[key] = { attempts: rolls.map((x) => ({ A: x.A.pill, B: x.B.pill })), winner: winnerId, why: r.why, record: d.record, at: q(b.t0) };
     return b;
   }
@@ -78,6 +79,15 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
   const SPINE = [[-84.4, 22.0], [-82.5, 22.8], [-80.5, 22.4], [-78.5, 21.6], [-77, 21.2], [-75.5, 20.6], [-74.4, 20.2]];
   const troopDots = (n, t0, dt, col, seed) => Array.from({ length: n }, (_, i) => { const f = (i * 0.61803 + seed) % 1, k = f * (SPINE.length - 1), j = Math.min(SPINE.length - 2, Math.floor(k)), u = k - j; return { lon: SPINE[j][0] + (SPINE[j + 1][0] - SPINE[j][0]) * u + (rnd(i + seed * 9) - 0.5) * 0.35, lat: SPINE[j][1] + (SPINE[j + 1][1] - SPINE[j][1]) * u + (rnd(i * 3 + seed * 5) - 0.5) * 0.22, t0: t0 + i * dt, r: 7, col }; });
   const loop = (cx, cy, rx, ry, ph, n = 18) => Array.from({ length: n + 1 }, (_, k) => { const a = ph + k / n * Math.PI * 2; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+
+  // ======================================================================== v2: THE HIGHLIGHT REEL (about 9 s) then the title, before the cold open
+  // Quick cuts of real moments from later in the film, shown before they resolve (no stamps, no results), a title slam over the last shot, then the cold open. The shot times are filled in once the whole film is built.
+  const REEL = { shotLen: [1.0, 0.9, 0.9, 0.95, 0.9, 0.95], titleAt: 6.25, dur: 9.0 };
+  { const at = []; let a = 0; for (const l of REEL.shotLen) { at.push(q(a)); a += l; } at.push(q(a));
+    const b = add({ type: 'reel', tag: '', noCaption: false, shots: [], shotAt: at, titleAt: REEL.titleAt, caps: [{ t: 6.45, dur: 2.4, text: 'October 1962. Thirteen days. Every roll counts.', hero: true }] }, REEL.dur);
+    ev(b, 0.0, { type: 'reelriser', dur: 5.6 }); at.forEach((x, i) => { if (i < at.length - 1 && i > 0) ev(b, x, { type: 'cut', n: i }); });
+    ev(b, 0.0, { type: 'cut', n: 0 }); ev(b, at[at.length - 1], { type: 'cut', n: 7 }); ev(b, REEL.titleAt, { type: 'titlehit' });
+    tens(0, 0.42); tens(5.6, 0.86); tens(REEL.titleAt, 0.78); tens(b.t1 - 0.02, 0.4); }
 
   // ======================================================================== the approved 15 s preview (kept exactly)
   { const b = add({ type: 'mapArc', tag: 'ATLANTIC · 24.10.1962', arc: { t0: 0.0, d: 2.7, pts: ARC }, caps: [{ t: 0.1, dur: 3.4, text: '24 October 1962. A line is drawn on the sea.' }] }, 3.6);
@@ -110,7 +120,7 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
   B('map', 'ATLANTIC · SUMMER 1962', 7.0, { cam: [-20, 42, 3.1], full: ['USA', 'CUB'], labels: [{ text: 'ATLANTIC OCEAN', lon: -38, lat: 38, size: 30, sp: 12, rot: 0.03 }],
     pens: [{ pts: ROUTE_BS, t0: 0.4, d: 5.4, col: [255, 150, 130], glow: [170, 60, 50], w: 4, seed: 8, ball: null }, { pts: ROUTE_BALTIC, t0: 0.9, d: 5.4, col: [255, 150, 130], glow: [170, 60, 50], w: 4, seed: 11, ball: null }],
     mv: [0, 1, 2].map((i) => ({ kind: 'freighter', path: ROUTE_BS, t0: 0.4 + i * 0.5, d: 5.4, s: 0.09, stripes: 'SUN', accent: [196, 24, 40], a: 1 })).concat([{ kind: 'freighter', path: ROUTE_BALTIC, t0: 0.9, d: 5.4, s: 0.09, stripes: 'SUN', accent: [196, 24, 40] }]),
-    act: act(1, 'THE PHOTOGRAPHS', 0.3, 4.2, { film: 'NINETY MILES', sub: 'THE CUBAN MISSILE CRISIS' }), c: 'Summer 1962. Soviet ships cross the Atlantic in secret.', ten: [0.18, 0.2] });
+    act: act(1, 'THE PHOTOGRAPHS', 0.3, 4.0), c: 'Summer 1962. Soviet ships cross the Atlantic in secret.', ten: [0.18, 0.2] });
 
   // ======================================================================== ACT 1 · THE PHOTOGRAPHS (14-20 October)
   B('map', 'CUBA · APRIL 1961', 6.8, { cam: [-81.2, 22.2, 30], full: ['CUB'], labels: [{ text: 'BAY OF PIGS', lon: -80.9, lat: 21.35, size: 24, sp: 8 }, { text: 'CARIBBEAN SEA', lon: -80.6, lat: 20.5, size: 22, sp: 8 }], dots: [{ lon: -81.1, lat: 22.1, t0: 2.6, r: 9, col: [255, 120, 70] }],
@@ -291,15 +301,15 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
     c: 'Moscow now asks the US to remove its missiles from Turkey as well.', ten: [0.7, 0.72] });
   B('set', 'WASHINGTON · 27.10.1962', 7.0, { theme: 'cabinet', balls: [{ id: 'USA', x: 960, y: 548, R: 108, face: 'confused', gx: 0, gy: 0.2 }], cards: [{ text: 'LETTER 1', col: [236, 196, 70], t0: 0.3 }, { text: 'LETTER 2', col: [210, 64, 52], t0: 0.45 }], clock: [10, 5, 30], fx: [{ k: 'pop', ch: '?', x: 1130, y: 340, t0: 1.6, rot: 0.18 }, { k: 'pop', ch: '?', x: 780, y: 360, t0: 2.3, rot: -0.2 }],
     sp: [['USA', 'Which letter is the real one?', 'confused'], ['USA', 'Maybe both. Maybe neither.', 'doubting']], c: 'Two letters, two different offers. Which one is real?', ten: [0.72, 0.74] });
-  B('set', 'HAVANA · 27.10.1962', 6.2, { theme: 'havana', balls: [{ id: 'CUB', x: 640, y: 548, R: 108, face: 'angry', gx: 0.3, prop: 'headset' }], props: { beam: 0 }, beamSpin: 2.4, sp: [['CUB', 'All guns ready. Nobody sneeze.', 'angry'], ['CUB', 'Aim at the sky. Politely.', 'passiveangry']], c: 'Cuban and Soviet air defences are on alert.', ten: [0.74, 0.78] });
+  B('set', 'HAVANA · 27.10.1962', 6.2, { theme: 'havana', balls: [{ id: 'CUB', x: 640, y: 548, R: 108, face: 'angry', gx: 0.3, prop: 'headset' }], props: { beam: 0 }, beamSpin: 2.4, sp: [['CUB', 'All guns ready. Nobody sneeze.', 'snapping'], ['CUB', 'Aim at the sky. Politely.', 'passiveangry']], c: 'Cuban and Soviet air defences are on alert.', ten: [0.74, 0.78] });
   B('set', 'HAVANA · 27.10.1962', 7.6, { theme: 'havana', balls: [{ id: 'CUB', x: 640, y: 548, R: 108, face: 'worried', gx: 0.3, prop: 'headset' }], props: {}, fx: [{ k: 'env', from: [760, 700], to: [2100, 520], t0: 4.6, d: 1.8, s: 1.3 }],
-    sp: [['CUB', 'An attack could come within three days.', 'worried'], ['CUB', 'Tell Moscow. Use an urgent envelope.', 'sadconf']], c: 'Early on 27 October, Cuba’s leader writes to Moscow. He expects an American attack within one to three days.', ten: [0.74, 0.76] });
+    sp: [['CUB', 'An attack could come within three days.', 'ohno'], ['CUB', 'Tell Moscow. Use an urgent envelope.', 'sadconf']], c: 'Early on 27 October, Cuba’s leader writes to Moscow. He expects an American attack within one to three days.', ten: [0.74, 0.76] });
   B('map', 'CUBA · 27.10.1962', 7.0, { cam: [-80.2, 22.2, 24], full: ['CUB'], labels: [],
     mv: [0, 1].map((i) => ({ kind: 'jet', path: [[-84.6 + i * 0.4, 22.0 + i * 0.9], [-82.6, 22.6 + i * 0.9], [-80.4, 22.5 + i * 0.9], [-77.5, 21.6 + i * 0.9]], t0: 0.4 + i * 0.4, d: 5.0, s: 0.7, col: [150, 156, 172] })),
     dots: [[-82.7, 22.7], [-80.9, 22.6], [-79.4, 22.3]].map(([lon, lat], i) => ({ lon, lat, t0: 1.4 + i * 0.7, r: 8, col: [255, 70, 50] })), rings: [[-82.7, 22.7], [-80.9, 22.6], [-79.4, 22.3]].map(([lon, lat], i) => ({ lon, lat, t0: 1.4 + i * 0.7, d: 1.4, r1: 60, col: [255, 70, 50], w: 4, n: 1, gap: 0 })),
     caps: [{ t: 0.2, dur: 3.2, text: 'The low-flying Navy jets keep photographing the sites.' }, { t: 3.6, dur: 3.2, text: 'By 27 October, ground fire is being reported against them.' }], ten: [0.76, 0.78] });
   B('set', 'WASHINGTON · 27.10.1962', 6.8, { theme: 'cabinet', balls: [{ id: 'USA', x: 960, y: 548, R: 108, face: 'worried', gx: 0, gy: 0.2 }], cards: [{ text: 'LETTER 2', col: [236, 196, 70], t0: 0.3 }, { text: 'U-2', col: [66, 124, 206], t0: 0.45 }, { text: 'SUBMARINE', col: [210, 64, 52], t0: 0.6 }], clock: [9, 0, 0],
-    sp: [['USA', 'Please, nothing else today.', 'worried']], c: '27 October will be remembered as Black Saturday. Three dangers arrive in a single day.', ten: [0.76, 0.8] });
+    sp: [['USA', 'Please, nothing else today.', 'ohno']], c: '27 October will be remembered as Black Saturday. Three dangers arrive in a single day.', ten: [0.76, 0.8] });
   
   B('map', 'EASTERN CUBA · 27.10.1962', 6.0, { cam: [-76.2, 21, 40], full: ['CUB'], labels: [{ text: 'ATLANTIC OCEAN', lon: -74.4, lat: 22.6, size: 24, sp: 8 }, { text: 'CARIBBEAN SEA', lon: -76, lat: 19.6, size: 24, sp: 8 }],
     mv: [{ kind: 'u2', from: [-78.4, 20.3], to: [-74.6, 21.6], t0: 0.3, d: 5.0, s: 0.9 }], dots: [{ lon: -75.8, lat: 20.9, t0: 1.4, r: 9, col: [255, 70, 50] }], rings: [{ lon: -75.8, lat: 20.9, t0: 1.4, d: 3.5, r1: 90, col: [255, 70, 50], w: 5, n: 3, gap: 1.0 }], c: 'A U-2 flies over eastern Cuba.', ten: [0.78, 0.82] });
@@ -314,7 +324,7 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
     caps: [{ t: 0.2, dur: 3.6, text: '27 October. A U-2 leaves Alaska on a long air-sampling flight over the Arctic.' }, { t: 4.0, dur: 4.0, text: 'The northern lights confuse its star navigation. It drifts toward Soviet territory.' }], ten: [0.78, 0.82] });
   
   DUEL('fo5', 'ARCTIC · 27.10.1962', { bg: 'arctic', A: { id: 'USA', kind: 'u2', plate: 'U-2 + F-102 ESCORT · UNITED STATES', dx: 150, acc: [86, 98, 116], escort: true }, B: { id: 'SUN', kind: 'jet', plate: 'MIG FIGHTERS · USSR', dx: 40, acc: [196, 24, 40] },
-    sp: [['USA', 'Why is the sun in the wrong place?', 'confused'], ['SUN', 'Someone is in our sky.', 'doubting'], ['USA', 'Friendly jets, please arrive now.', 'worried']], pre: 'Soviet fighters scramble to meet the strayed U-2. US jets rise to guide it home. Both sides roll.', post: 'The U-2 gets home. No shots are fired.', stamp: 'NO SHOTS FIRED', exit: 'turn', stampY: 650, lay: { ay: 400, by: 400, ap: 520, bp: 520 }, ten: [0.84, 0.74, 0.86] });
+    sp: [['USA', 'Why is the sun in the wrong place?', 'confused'], ['SUN', 'Someone is in our sky.', 'doubting'], ['USA', 'Friendly jets, please arrive now.', 'ohno']], pre: 'Soviet fighters scramble to meet the strayed U-2. US jets rise to guide it home. Both sides roll.', post: 'The U-2 gets home. No shots are fired.', stamp: 'NO SHOTS FIRED', exit: 'turn', stampY: 650, lay: { ay: 400, by: 400, ap: 520, bp: 520 }, ten: [0.84, 0.74, 0.86] });
   B('map', 'ALASKA · 27.10.1962', 5.8, { cam: [-160, 66.4, 16], full: ['USA'], labels: [{ text: 'KOTZEBUE', lon: -162.2, lat: 65.75, size: 24, sp: 6, land: true }],
     mv: [{ kind: 'u2', from: [-170.0, 67.6], to: [-163.2, 66.8], t0: 0.4, d: 4.0, s: 0.5, ease: 'out' }], dots: [{ lon: -162.6, lat: 66.9, t0: 3.6, r: 9, col: [120, 230, 150] }], c: 'It glides down at Kotzebue in Alaska with almost no fuel.', ten: [0.72, 0.66] });
   B('set', 'WASHINGTON · 27.10.1962', 7.0, { theme: 'cabinet', balls: [{ id: 'USA', x: 960, y: 548, R: 108, face: 'shocked', gx: 0, gy: 0.2, sweat: true }], cards: [], clock: [4, 0, 12], fx: [{ k: 'pop', ch: '!', x: 1130, y: 340, t0: 0.4, rot: 0.14 }],
@@ -328,10 +338,10 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
     caps: [{ t: 0.2, dur: 3.5, text: '27 October. Four Soviet submarines are near Cuba. Each one carries a nuclear torpedo.' }, { t: 3.9, dur: 3.5, text: 'The US Navy does not know this.' }], ten: [0.88, 0.9] });
   
   B('set', 'ATLANTIC · 27.10.1962', 10.0, { theme: 'sub', balls: [{ id: 'SUN', x: 660, y: 560, R: 100, face: 'worried', gx: 0.2, sweat: true }, { id: 'SUN', x: 960, y: 560, R: 100, face: 'angry', gx: 0, sweat: true }, { id: 'SUN', x: 1260, y: 560, R: 100, face: 'doubting', gx: -0.2, sweat: true }], props: { lamp: 0, gauge: 0.2 }, lampPulse: true,
-    sp: [['SUN', 'Something keeps banging on the hull.', 'worried', 0], ['SUN', 'Maybe it is war. Maybe it is rude.', 'angry', 1], ['SUN', 'Let us not decide in a hurry.', 'doubting', 2]], evs: [[1.2, { type: 'lamp' }], [3.2, { type: 'lamp' }], [5.2, { type: 'lamp' }], [7.2, { type: 'lamp' }]],
+    sp: [['SUN', 'Something keeps banging on the hull.', 'ohno', 0], ['SUN', 'Maybe it is war. Maybe it is rude.', 'insane', 1], ['SUN', 'Let us not decide in a hurry.', 'doubting', 2]], evs: [[1.2, { type: 'lamp' }], [3.2, { type: 'lamp' }], [5.2, { type: 'lamp' }], [7.2, { type: 'lamp' }]],
     c: 'According to people aboard, the officers argued about firing a nuclear torpedo.', ten: [0.9, 0.96] });
   DUEL('fo6', 'ATLANTIC · 27.10.1962', { bg: 'deep', A: { id: 'USA', kind: 'destroyer', plate: 'US NAVY · UNITED STATES', dx: 10, acc: [120, 126, 136] }, B: { id: 'SUN', kind: 'sub', plate: 'SUBMARINE B-59 · USSR', dx: 5, acc: [196, 24, 40] },
-    sp: [['USA', 'Please come up for a chat.', 'neutral'], ['SUN', 'Please go away.', 'angry']], pre: 'The Navy signals the submarine with small practice charges. Both sides roll.', post: 'The submarine surfaces. No torpedo is fired.', stamp: 'SURFACED', exit: 'rise', stampX: 740, stampY: 580, lay: { ay: 330, by: 640, ap: 392, bp: 706 }, evs: [[0.5, { type: 'lamp' }], [1.5, { type: 'lamp' }]], ten: [0.96, 0.8, 0.98] });
+    sp: [['USA', 'Please come up for a chat.', 'neutral'], ['SUN', 'Please go away.', 'pissed']], pre: 'The Navy signals the submarine with small practice charges. Both sides roll.', post: 'The submarine surfaces. No torpedo is fired.', stamp: 'SURFACED', exit: 'rise', stampX: 740, stampY: 580, lay: { ay: 330, by: 640, ap: 392, bp: 706 }, evs: [[0.5, { type: 'lamp' }], [1.5, { type: 'lamp' }]], ten: [0.96, 0.8, 0.98] });
 
   // ======================================================================== ACT 5 · THE LAST MOVE (27 evening - 28 October)
   B('set', 'WASHINGTON · 27.10.1962', 9.2, { theme: 'cabinet', balls: [{ id: 'USA', x: 960, y: 548, R: 108, face: 'doubting', gx: 0, gy: 0.2 }], cards: [{ text: 'LETTER 1', col: [236, 196, 70], t0: 0.3 }, { text: 'LETTER 2', col: [210, 64, 52], t0: 0.45, out: 4.4 }], clock: [7, 40, 10],
@@ -387,5 +397,21 @@ export function buildCubaFilm(world, { seed = CUBA_SEED } = {}) {
   B('end', 'WORLD · 1962', 20.0, { cam: [-30, 28, 3.0], full: 'ALL', pens: [], labels: [], endAt: { endA: [0.4, 3.6], subA: 4.2 }, noCaption: true, ten: [0.08, 0.05] });
 
   tens(T, 0.05);
+  // ---- fill in the reel: real moments of the film (the scene is drawn live from that time on), each shown BEFORE it resolves
+  { const reel = beats[0], pick = [];
+    const nth = (arr, n) => arr[Math.min(n, arr.length - 1)];
+    const sea = beats.filter((x) => x.type === 'duel' && x.bg === 'sea'), lab = beats.find((x) => x.type === 'set' && x.theme === 'lab' && (x.speech || []).some((s) => s.face === 'shocked'));
+    const sky = beats.find((x) => x.type === 'duel' && x.bg === 'sky'), sub = beats.find((x) => x.type === 'set' && x.theme === 'sub' && (x.speech || []).some((s) => s.face === 'insane'));
+    const cub = beats.find((x) => x.type === 'set' && x.theme === 'havana' && (x.speech || []).some((s) => s.id === 'CUB' && s.face === 'snapping')), crowd = beats.find((x) => x.type === 'crowd' && x.exhale == null);
+    const live = (b) => b.t0 + (b.est || 0), face = (b, f) => (b.speech || []).find((s) => s.face === f);
+    pick.push({ src: live(nth(sea, 1)) + nth(sea, 1).tl.rA + 0.3, zoom: 'in' });                // the destroyer and the tanker, dice in the air
+    if (lab) pick.push({ src: live(lab) + face(lab, 'shocked').t + 0.12, zoom: 'in' });         // the analyst who sees the photographs
+    if (sky) pick.push({ src: live(sky) + 0.7, zoom: 'out' });                                   // the U-2 and the missile site, before the dice
+    if (sub) pick.push({ src: live(sub) + face(sub, 'insane').t + 0.2, zoom: 'in' });            // the submarine captain
+    if (cub) pick.push({ src: live(cub) + face(cub, 'snapping').t + 0.25, zoom: 'in' });           // Havana
+    if (crowd) pick.push({ src: crowd.t0 + 1.6, zoom: 'out' });                                 // the world watches
+    pick.push({ src: live(nth(sea, 0)) + 0.5, zoom: 'in', title: true });                       // the first standoff: the title lands on this
+    reel.shots = pick.map((x, i) => ({ at: reel.shotAt[Math.min(i, reel.shotAt.length - 1)], src: q(x.src), zoom: x.zoom, title: !!x.title }));
+    if (reel.shots.length !== 7) throw new Error('reel: expected 7 shots, got ' + reel.shots.length); }
   return { seed, duration: q(T), beats, events, tension, tally, acts, report };
 }

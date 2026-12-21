@@ -41,7 +41,7 @@ async function openPage() {
 const grab = (page, t, fmt) => page.evaluate(([tt, f]) => { window.drawFrame(tt); return document.getElementById('c').toDataURL(f === 'png' ? 'image/png' : 'image/jpeg', 0.97).split(',')[1]; }, [t, fmt]);
 
 if (args.still) {
-  const page = await openPage();
+  const page = await openPage(); if (args.dbg) await page.evaluate(() => { window.__dbgcam = true; });
   for (const s of String(args.still).split(',')) { const t = +s, f = path.join(outDir, `still-${t.toFixed(2)}.png`); fs.writeFileSync(f, Buffer.from(await grab(page, t, 'png'), 'base64')); console.log('wrote', f); }
   await browser.close(); server.close(); process.exit(0);
 }
@@ -107,7 +107,10 @@ if (ranges.length > 1 || (!args.mib && !args.halves)) {
   const byRange = ranges.map((_, ri) => chunks.filter((c) => c.ri === ri));
   finish(chunks, ranges, tag);
 } else if (args.halves) {
-  const mid = film.duration / 2, acts = film.acts.map((a) => a.t0).slice(1), cut = acts.reduce((p, a) => (Math.abs(a - mid) < Math.abs(p - mid) ? a : p), acts[0] || mid), cf = Math.round(cut * FPS);
+  const mid = film.duration / 2, bounds = [...new Set(chunks.map((c) => c.f0).concat(chunks.map((c) => c.f1)))].filter((f) => f > 0 && f < Math.round(film.duration * FPS)), acts = film.acts.map((a) => film.beats[a.beat].t0).slice(1);
+  // the cut must sit on a chunk boundary (a chunk that straddles it would be lost from both halves): the chunk boundary nearest the act start closest to the middle
+  const near = (arr, v) => arr.reduce((p, a) => (Math.abs(a - v) < Math.abs(p - v) ? a : p), arr[0]);
+  const cf = near(bounds, near(acts, mid) * FPS), cut = cf / FPS; console.log('halves cut at', cut.toFixed(2), 's (frame', cf + ')');
   const A = chunks.filter((c) => c.f1 <= cf), B = chunks.filter((c) => c.f0 >= cf);
   finish(A, [[ranges[0][0], cut]], tag + '_part1'); finish(B, [[cut, ranges[0][1]]], tag + '_part2');
 } else {

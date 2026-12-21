@@ -5,7 +5,7 @@ A country-ball world-map film in the style of the earlier films, plus a TikTok-s
 ## Decisions (approved 21 Dec 2026)
 1. No hands on any ball.
 2. Gibberish voices, text bubbles and captions.
-3. About 14 min in the premise; the film as built is 12.0 min (717.6 s, 99 beats). 10 shorts of 61-98 s.
+3. About 14 min in the premise; v1 was 12.0 min (717.6 s, 99 beats); v2 is 14.05 min (843.3 s, 100 beats). 10 shorts of at least 60 s.
 4. Working title NINETY MILES; "The Cuban Missile Crisis" goes in the description.
 5. Cabinet room with three option cards (AIR STRIKE, BLOCKADE, TALK).
 6. Epilogue to April 1963: Jupiters leave Turkey and Italy (the secret half of the deal), Cuba is left out of the deal, the pencil arc is rubbed out.
@@ -38,3 +38,13 @@ Chips: ALLIES BEHIND +2 USA in all six, ESCORT +3 USA in fo5, AIR RUNNING OUT -2
 - 2026-12-21 09:36 user asks for the Cuban Missile Crisis in the reference video's style.
 - 2026-12-21 10:23 user approves the 15 s preview ("This looks good to go") and supplies the real USSR flag.
 - 2026-12-21 11:20 verified backup outbreak-20261221-112009.tar.gz taken, full render started (chunk 5 s, 2 jobs, about 11 fps).
+- 2026-12-21 20:56 user asks for v2 changes: zoom-ins when balls talk, a real mood-based score instead of ticking, more time and detail in backgrounds, more expressive balls at extreme emotion, and a 5-10 s action highlight before the title and cold open.
+- 2026-12-21 21:31 user approves the v2 samples ("ok build it"); v1 film kept in out/v1-archive.
+
+## v2 changes (21 Dec 2026)
+- Camera: `S.cam {x,y,z}` in web/timeline-cuba.js (sets zoom to about 1.24-1.32 on the speaker, +0.12 on extreme faces; duels about 1.3 on the speaker and about 1.12 during rolls; map beats blend lon/lat/zoom toward the speaking mark). Bubbles are drawn unscaled, only their anchors follow the camera.
+- Establishing lead (`EST` in src/film-cuba.mjs: set 1.6 s, map 0.9 s, duel 2.0 s) before the action in each beat; hence the longer film.
+- Opening reel: 9 s beat `reel` (7 shots taken from the film itself, flash and shake on each cut, riser), title "NINETY MILES" slams at 6.25 s over live footage, then the cold open. Act 1 no longer carries the title.
+- Emotes: web/emote.js wraps CB.drawBall; flat ink-outlined effects keyed to the 27-name face list (rage, shock, dread, cry, dead, laugh, insane, disgusted, happy). Seven speech faces upgraded (text unchanged).
+- Backgrounds: DEC/LIGHT blocks in web/film-cuba2.js (dust, beams, lamps, fan, rain, steam, TV flicker, far ships and gulls) plus a new OAS hall (windows, curtains, seals, lamps).
+- Score: src/music-cuba.mjs (strings, cello, muted trumpet, brass, piano, vibes, pluck, choir, timpani, snare, drones). D minor, major for relief and finale, motif A-D-F-E. Moods follow beat type, theme and tension. Music bus is reverbed and ducked under voices (40 ms attack, 380 ms release). Master volume +4 dB, limiter 0.80. Verified by numbers only (LUFS, peak, spectrum); not listened to.

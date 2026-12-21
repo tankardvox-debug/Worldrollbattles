@@ -46,6 +46,11 @@
     const W = 1920, H = 930, z = o.cam.z, ox = W / 2 - o.cam.cx * z, oy = H / 2 - o.cam.cy * z, vis = [];
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgb(13,50,82)'); gr.addColorStop(1, 'rgb(7,33,58)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(255,255,255,0.04)'; for (let y = 20; y < H; y += 40) for (let x = 20; x < W; x += 40) g.fillRect(x - 1, y - 1, 2, 2);
+    // v2 detail: a faint lat/lon grid that is part of the world (so it moves with the camera), a shimmer on the open sea, and cloud shadows drifting over everything
+    { const t = o.t || 0; g.save(); g.setTransform(res * z, 0, 0, res * z, res * ox, res * oy); g.lineWidth = 1.2 / z; g.strokeStyle = 'rgba(120,190,236,0.09)'; const stepD = z > 14 ? 1 : z > 6 ? 2 : z > 2.4 ? 5 : 10;
+      for (let lo = -180; lo <= 180; lo += stepD) { g.beginPath(); for (let la = -80; la <= 80; la += 4) { const [x, y] = M.proj(lo, la); la === -80 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
+      for (let la = -80; la <= 80; la += stepD) { g.beginPath(); for (let lo = -180; lo <= 180; lo += 6) { const [x, y] = M.proj(lo, la); lo === -180 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); } g.restore(); g.setTransform(res, 0, 0, res, 0, 0);
+      g.save(); g.strokeStyle = 'rgba(170,220,250,0.10)'; g.lineWidth = 2; g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const h1 = CB.hash(i * 5 + 1), h2 = CB.hash(i * 5 + 2), x = ((h1 * 2200 + t * (10 + h2 * 12)) % 2200) - 140, y = h2 * H, a2 = 0.5 + 0.5 * Math.sin(t * 0.8 + i * 2.1), L = 14 + 18 * CB.hash(i * 5 + 3); g.globalAlpha = a2; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + L / 2, y - 4, x + L, y); g.stroke(); } g.restore(); }
     for (const c of M.countries) { const b = c.allbb; if (ox + b[2] * z < -120 || ox + b[0] * z > W + 120 || oy + b[3] * z < -120 || oy + b[1] * z > H + 120) continue; vis.push(c); }
     g.save(); g.setTransform(res * z, 0, 0, res * z, res * ox, res * oy); g.lineJoin = 'round'; g.lineCap = 'round';
     for (const [px, a] of [[230, 0.07], [150, 0.09], [92, 0.12], [48, 0.17], [20, 0.24]]) { g.lineWidth = px / z; g.strokeStyle = `rgba(62,140,192,${a})`; for (const c of vis) g.stroke(smooth(c.id).all); }   // depth bands
@@ -63,6 +68,7 @@
       if (full.has(c.id)) { g.lineWidth = 0.8 / z; g.strokeStyle = 'rgba(255,255,255,0.35)'; g.stroke(S.all); }
     }
     g.restore(); g.setTransform(res, 0, 0, res, 0, 0);
+    { const t = o.t || 0; g.save(); g.fillStyle = 'rgba(3,10,20,0.10)'; for (let i = 0; i < 5; i++) { const x = ((CB.hash(i + 70) * 2600 + t * (12 + i * 3)) % 2800) - 450, y = 120 + CB.hash(i + 80) * 700 + 24 * Math.sin(t * 0.2 + i); g.beginPath(); g.ellipse(x, y, 260 + 60 * i, 90 + 20 * i, -0.3, 0, TAU); g.fill(); } g.restore(); }
     const P = (lon, lat) => { const [x, y] = M.proj(lon, lat); return [ox + x * z, oy + y * z]; };
     for (const l of o.labels || []) { const [x, y] = P(l.lon, l.lat); lab(l.text, x, y, l); }
     for (const d of o.dots || []) { if (d.a <= 0) continue; const [x, y] = P(d.lon, d.lat); g.save(); g.globalAlpha = d.a; g.beginPath(); g.arc(x, y, d.r || 8, 0, TAU); g.fillStyle = CB.rgba(d.col || [255, 214, 90]); g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#06080c'; g.stroke(); g.restore(); }
@@ -188,6 +194,7 @@
     { const u = M.byId.USA; g.fillStyle = '#06080c'; g.fillRect(1796, 120, 10, 520); g.beginPath(); g.arc(1801, 116, 12, 0, TAU); g.fillStyle = 'rgb(236,196,70)'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#06080c'; g.stroke();
       const w = 230, h = 150, x = 1796 - w, y = 158; g.save(); g.beginPath(); g.moveTo(x, y); for (let i = 0; i <= 20; i++) g.lineTo(x + w * i / 20, y + 6 * Math.sin(i * 0.5 + t * 2.2) * (i / 20)); for (let i = 20; i >= 0; i--) g.lineTo(x + w * i / 20, y + h + 6 * Math.sin(i * 0.5 + t * 2.2) * (i / 20)); g.closePath(); g.clip();
       if (u && u.flag && u.flag.complete) g.drawImage(u.flag, x, y - 8, w, h + 16); g.restore(); }
+    if (CU.roomDecor) CU.roomDecor(R, t);
     // the chairs and the balls behind the table (the main ball, then any visitors)
     for (const B of [R.ball, ...(R.extra || [])]) {
       const bc = CU.who(B.id), bx = B.x ?? 960, by = B.y ?? 548, BR = B.R ?? 108;
@@ -211,6 +218,7 @@
     }
     // the question and exclamation marks
     const pop = (k, x, y, ch, rot) => { if (k <= 0) return; const s = 0.6 + 0.4 * (1 - Math.pow(1 - C(k), 3)) + 0.06 * Math.sin(t * 9 + x); g.save(); g.translate(x, y); g.rotate(rot + 0.05 * Math.sin(t * 7 + x)); g.scale(s, s); g.globalAlpha = C(k * 3); CB.text(g, ch, 0, 40, { size: 128, weight: 900, align: 'center', fill: 'rgb(255,214,90)', stroke: '#06080c', strokeW: 16 }); g.restore(); };
+    if (CU.roomLight) CU.roomLight(R, t);
     pop((R.marks || {}).q, 1128, 340, '?', 0.18); pop((R.marks || {}).ex, 1222, 372, '!', 0.14);
     for (const b of R.bubbles || []) CU.bubs.push({ ...b, maxW: b.maxW || 380 });
     const vg = g.createRadialGradient(960, 440, 380, 960, 440, 1180); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.38)'); g.fillStyle = vg; g.fillRect(0, 0, 1920, 930);

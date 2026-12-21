@@ -17,6 +17,45 @@
   const speakerIdx = (s, i, bl) => (s.at != null && typeof s.at === 'number' ? s.at === i : s.at == null && s.id === bl.id);
   let UN_IDS = null; const allIds = () => UN_IDS || (UN_IDS = M.countries.filter((c) => c.un).map((c) => c.id));
 
+  // ================================================================ the camera (v2): a push-in that follows whoever is talking
+  const EXTREME = new Set(['shocked', 'ohno', 'snapping', 'insane', 'extrasad', 'dead', 'angry', 'pissed', 'takenaback', 'laughing', 'sadconf', 'disgusted']);
+  // a speaker's weight 0..1 over time: the camera is on them from just before the line to just after it, and glides between speakers
+  const wOf = (s, u) => sm(Math.min((u - (s.t - 0.32)) / 0.5, (s.t + s.dur + 0.42 - u) / 0.6));
+  const blendFocus = (cands, u, base) => {
+    let W = 0, sx = 0, sy = 0, sz = 0; for (const c of cands) { const w = wOf(c.s, u); if (w <= 0) continue; W += w; sx += w * c.x; sy += w * c.y; sz += w * c.z; }
+    if (W <= 0) return base; const k = Math.min(1, W);   // the weighted average of whoever is speaking, blended in by how much anyone is
+    return { x: base.x * (1 - k) + sx / W * k, y: base.y * (1 - k) + sy / W * k, z: base.z * (1 - k) + sz / W * k };
+  };
+  const finishCam = (c, t) => {
+    const z = c.z, x = c.x + 5 * Math.sin(t * 0.37), y = c.y + 3 * Math.sin(t * 0.51 + 1);   // a very slight hand-held drift so nothing is ever fully still
+    return { z: +z.toFixed(4), x: +Math.max(960 / z, Math.min(1920 - 960 / z, x)).toFixed(2), y: +Math.max(465 / z, Math.min(930 - 465 / z, y)).toFixed(2) };
+  };
+  function camFor(b, S, u, raw, t) {
+    const kind = S.kind, sp = b.speech || [], dur = b.dur || 8, e = sm(raw / dur);
+    if (kind === 'set') {
+      const balls = b.type === 'room' ? [{ id: 'USA', x: 960, y: 548, R: 108 }] : (b.balls || []);
+      const mx = balls.length ? balls.reduce((a, q) => a + (q.x ?? 960), 0) / balls.length : 960;
+      const base = { x: 960 + (mx - 960) * 0.35, y: 480, z: 1.0 + 0.09 * e };
+      const cands = sp.map((s) => {
+        if (s.at === 'tv') return { s, x: 1450, y: 250, z: 1.22 };
+        const i = typeof s.at === 'number' ? s.at : balls.findIndex((q) => q.id === s.id), bl = balls[i]; if (!bl) return null;
+        const R = bl.R ?? 108; return { s, x: bl.x ?? 960, y: (bl.y ?? 548) - 30, z: (R > 96 ? 1.24 : 1.32) + (EXTREME.has(s.face) ? 0.12 : 0) };
+      }).filter(Boolean);
+      return finishCam(blendFocus(cands, u, base), t);
+    }
+    if (kind === 'duel') {
+      const T = b.tl, A = b.A, B = b.B, lay = b.lay || {}, xs = { [A.id]: [A.x ?? 560, lay.ay ?? 641], [B.id]: [B.x ?? 1340, lay.by ?? 641] };
+      const rollW = sm((u - (T.rA - 0.45)) / 0.6) * (1 - sm((u - T.win + 0.05) / 0.45));
+      const base = { x: 960, y: 520 - 40 * rollW, z: 1.0 + 0.05 * e + 0.12 * rollW };
+      const cands = sp.map((s) => { const q = xs[s.id]; if (!q) return null; return { s, x: q[0], y: q[1] - 70, z: 1.3 + (EXTREME.has(s.face) ? 0.1 : 0) }; }).filter(Boolean);
+      const f = blendFocus(cands, u, base);
+      const after = sm((u - T.win) / 0.5) * (1 - sm((u - T.win - 2.0) / 0.6)); if (after > 0) { const wid = b.win === 'A' ? A.id : B.id, q = xs[wid]; f.x += (q[0] - f.x) * 0.3 * after; }   // after the result, a little drift toward the winner (the stamp stays in frame)
+      return finishCam(f, t);
+    }
+    if (kind === 'crowd' || kind === 'sea') return finishCam({ x: 960, y: 480, z: 1.0 + 0.14 * e }, t);
+    return null;
+  }
+
   // ================================================================ the approved preview, scene by scene
   const lerpArc = (ARC, f) => { const x = f * (ARC.length - 1), i = Math.min(ARC.length - 2, Math.floor(x)), k = x - i; return [lerp(ARC[i][0], ARC[i + 1][0], k), lerp(ARC[i][1], ARC[i + 1][1], k)]; };
   const arcP = (b, u) => { const e = C((u - b.arc.t0) / b.arc.d); return 0.08 + 0.92 * (0.5 * e + 0.5 * sm(e)); };
@@ -87,8 +126,13 @@
   }
   const SHIPK = new Set(['destroyer', 'freighter', 'tanker']);
   function map(b, u, t) {
-    const [lo, la, z0] = b.cam, drift = 1 + 0.03 * u / b.dur;
-    let cam; if (b.cam2) { const k = sm(u / b.dur); cam = CU_cam(lerp(lo, b.cam2[0], k), lerp(la, b.cam2[1], k), lerp(z0, b.cam2[2], k)); } else cam = CU_cam(lo, la, z0 * drift);
+    const raw = u + (b.est || 0);
+    let [lo, la, z0] = b.cam, drift = 1 + 0.045 * raw / b.dur;
+    if (b.cam2) { const k = sm(raw / b.dur); lo = lerp(lo, b.cam2[0], k); la = lerp(la, b.cam2[1], k); z0 = lerp(z0, b.cam2[2], k); drift = 1; }
+    // v2: while a mark is talking the camera eases toward it and pushes in; it glides back when the line is done
+    { let W = 0, fl = 0, fa = 0, fz = 0; for (const s of b.speech || []) { const mi = typeof s.at === 'number' ? s.at : (b.marks || []).findIndex((q) => q.id === s.id), mk = (b.marks || [])[mi]; if (!mk) continue; const w = wOf(s, u) * C((u - mk.t0) / 0.3 + 0.2); if (w <= 0) continue; W += w; fl += w * mk.lon; fa += w * mk.lat; fz += w * (1.3 + (EXTREME.has(s.face) ? 0.1 : 0)); }
+      if (W > 0) { const k = Math.min(1, W); lo = lerp(lo, fl / W, 0.55 * k); la = lerp(la, fa / W, 0.55 * k); z0 *= lerp(1, fz / W, k); } }
+    const cam = CU_cam(lo, la, z0 * drift);
     const icons = [], marks = [], rings = [], dots = [], pen = [], pills = []; let plane = null;
     for (const p of b.pens || []) {
       const e = p.t0 < 0 ? 1 : C((u - p.t0) / p.d), pr = p.t0 < 0 ? 1 : 0.5 * e + 0.5 * sm(e), exit = p.ball && p.t0 >= 0 ? C((u - p.t0 - p.d - 0.1) / 0.4) : 0;
@@ -121,7 +165,7 @@
   // ================================================================ the face-off (the dice are the sim's real rolls)
   function duel(b, u, t) {
     const T = b.tl, sp = b.speech || [], lay = b.lay || {}, A = b.A, B = b.B, win = b.win, loser = win === 'A' ? 'B' : 'A', two = b.rolls.length > 1;
-    const xA = A.x ?? 560, xB = B.x ?? 1340, yA = lay.ay ?? 641, yB = lay.by ?? 641, enter = 0.55, e = outC(u / enter);
+    const xA = A.x ?? 560, xB = B.x ?? 1340, yA = lay.ay ?? 641, yB = lay.by ?? 641, est = b.est || 0, enter = 0.55, e = est > 0 ? 1 - Math.pow(1 - C((u + est) / (est + enter)), 2.2) : outC(u / enter);
     const tied = u >= T.tie, rerolling = two && u >= T.rA2 - 0.1, after = u >= T.win;
     const faceOf = (side, id) => { const s = speaking(sp, u, id); if (s && s.face) return s.face; if (after) return side === win ? (b.faceW || 'mildhappy') : (b.faceL || 'sadconf'); if (rerolling) return side === 'A' ? 'worried' : 'holdback'; if (tied) return 'confused'; if (u >= T.rA) return 'doubting'; return 'neutral'; };
     const ships = [], plates = [], dice = [], lines = [], bubbles = [], stamps = [], sonar = [], leads = {};
@@ -169,7 +213,8 @@
     const ringing = (b.ring || []).some((rt) => u >= rt && u < rt + 0.9);
     const balls = (b.balls || []).map((bl, i) => {
       const spk = sp.find((s) => speakerIdx(s, i, bl) && u >= s.t && u <= s.t + s.dur + 0.15), pl = pulse(spk, u);
-      return { ...bl, face: spk && spk.face ? spk.face : bl.face, sqx: 1 + 0.05 * pl, sqy: 1 - 0.08 * pl, ring: bl.prop === 'phone' && ringing };
+      const est = b.est || 0, pop = est > 0 ? outB((u + est - 0.3 - i * 0.22) / 0.45) : 1;   // v2: each ball hops in during the establishing lead
+      return { ...bl, face: spk && spk.face ? spk.face : bl.face, sqx: (1 + 0.05 * pl) * pop, sqy: (1 - 0.08 * pl) * pop, ring: bl.prop === 'phone' && ringing };
     });
     const props = { ...(b.props || {}) };
     if (props.ring !== undefined || (b.ring || []).length) props.ring = ringing;
@@ -209,14 +254,30 @@
     S.endcard = { endA: Math.min(C((u - b.endAt.endA[0]) / 0.5), 1 - C((u - b.endAt.endA[1]) / 0.5)), subA: C((u - b.endAt.subA) / 0.6) }; return S;
   }
 
-  const STATE = { mapArc, seaOff, mapU2, room, map, duel, set, crowd, end };
+  // ================================================================ v2: the highlight reel. Each shot is the real scene, drawn live from a later moment of the film, with the story furniture removed
+  function reel(b, u, t) {
+    const sh = b.shots; let k = 0; for (let i = 0; i < sh.length; i++) if (u >= (sh[i].at ?? b.shotAt[i])) k = i;
+    const s = sh[k], at = s.at ?? b.shotAt[k], len = (b.shotAt[k + 1] ?? b.dur) - at, local = Math.max(0, u - at), S = window.FilmTimeline.stateAt(s.src + local, true);
+    S.tag = null; S.caption = null; S.act = null; S.rules = null; S.pills = null; S.tally = null; S.endcard = null; S.dark = 0; S.noHud = true;
+    if (S.set) S.set.bubbles = []; if (S.duel) S.duel.bubbles = []; if (S.crowd) S.crowd.bubbles = []; if (S.map) for (const m of S.map.marks || []) m.bubbles = [];
+    // a push in (or a pull out) over the shot, a small punch and a flash on every cut
+    const p = sm(local / Math.max(len, 0.5)), zr = (s.zoom === 'out' ? 1.2 - 0.2 * p : 1 + 0.16 * p) * (k > 0 ? 1 + 0.07 * Math.max(0, 1 - local / 0.16) : 1), c0 = S.cam || { x: 960, y: 465, z: 1 };
+    S.cam = finishCam({ x: c0.x, y: c0.y, z: c0.z * zr }, t);
+    if (k > 0) { S.white = 0.55 * Math.max(0, 1 - local / 0.12); S.shake = 9 * Math.max(0, 1 - local / 0.15); }
+    // the title slams in over the last shot
+    const q = u - b.titleAt; if (q > -0.6) S.dark = 0.5 * sm((u - (b.titleAt - 0.25)) / 0.5);
+    if (q >= 0) { S.title = { a: C(q / 0.08), k: outB(q / 0.4), sub: C((q - 0.55) / 0.4) }; S.shake = Math.max(S.shake || 0, 16 * Math.max(0, 1 - q / 0.28)); }
+    return S;
+  }
+  const STATE = { reel, mapArc, seaOff, mapU2, room, map, duel, set, crowd, end };
   window.FilmTimeline = {
     init(film) { F = film; beats = film.beats; },
-    stateAt(t) {
-      const i = find(t), b = beats[i], u = Math.max(0, t - b.t0), S = STATE[b.type](b, u, t);
-      S.tag = { text: b.tag, a: i === 0 ? 1 : sm(u / 0.3) }; S.caption = b.noCaption ? null : capOf(b, u); S.meter = tensionAt(t); S.beat = i;
+    stateAt(t, inner) {
+      const i = find(t), b = beats[i], est = b.est || 0, raw = Math.max(0, t - b.t0), u = t - b.t0 - est, S = STATE[b.type](b, u, t);   // u is negative during the establishing lead (est)
+      S.tag = { text: b.tag, a: i === 0 ? 1 : sm(raw / 0.3) }; S.caption = b.noCaption ? null : capOf(b, u); S.meter = tensionAt(t); S.beat = i;
+      if (b.type !== 'reel') { const cm = camFor(b, S, u, raw, t); if (cm) S.cam = cm; } else { S.tag = null; S.noHud = true; S.tally = null; }
       let tl = { usa: 0, sun: 0 }; for (const q of F.tally || []) if (q.t <= t) tl = q; S.tally = tl;
-      let f = i === 0 ? 0 : Math.max(0, 0.6 * (1 - u / 0.16)); if (t > F.duration - 0.45) f = Math.max(f, (t - (F.duration - 0.45)) / 0.45); S.fade = f; return S;
+      let f = i === 0 ? 0 : Math.max(0, 0.6 * (1 - raw / 0.16)); if (t > F.duration - 0.45) f = Math.max(f, (t - (F.duration - 0.45)) / 0.45); S.fade = f; return S;
     },
   };
 })();
