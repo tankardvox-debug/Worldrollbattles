@@ -12,6 +12,13 @@ export const defaults = { field: 32, winnerHold: 16, rehookEvery: [120, 180], mu
   replays: 2, replayHold: 8, ctaHold: 9, longformHold: 7, critSlow: 1.4,   // the finale: the champion, replays of the biggest upsets, the call to action, the Long-Form card; a critical roll's dice fly 1.4x slower
   thanksPerBeat: 3, thanksExtend: 30, thanksBeatMax: 22,       // thank-yous (only in the opening window): at most 3 callouts per beat; the window may stretch by up to 30 s in total to fit them; one beat never runs past 22 s
   friendTie: 0.7, friendBorder: 0.3, pairPre: 0.7, pairPost: 0.6 };                         // friendly banter: chance when the pair has a link in ties.json / is only neighbours
+// v12 (22 Dec): LOOP PRESETS. 'classic' is every default above (32 countries, about 48 minutes a run at a quiet chat). 'mini' is for small crowds (1 to 5 viewers): 16 countries, so one bracket is about 19 minutes and
+// the ROUND OF 16 (the longest act) is about 9.6 minutes; the vote and boost windows are shorter but never below the floors the engine already enforces (minBoost 14 s, a 60 s opening vote). The live host uses 'mini' by default
+// (?preset=classic restores the old show; any explicit ?field=, ?next=, ?boost=, ?lobby= or ?chaos= still wins). Measured with a quiet chat and no pauses: 18.8 minutes a run, the Round of 16 9.6 minutes.
+export const presets = {
+  classic: {},
+  mini: { field: 16, lobbySeconds: 60, voteSeconds: [42, 32, 32, 36], boostSeconds: [14, 20], minBoost: 14, recapSeconds: 8, forcedSeconds: 8, chaosEvery: [420, 600] },
+};
 // the fight is built in four parts: the boost window (the match-up beat), a build-up before the roll (tension), the roll(s), and the reactions after the result (tail)
 const TIER = { minor: { tension: 4, roll: 1.4, tail: 7 }, notable: { tension: 6, roll: 1.8, tail: 9 }, big: { tension: 8, roll: 2.2, tail: 12 } };   // v8: the dice spin fast (1.4 to 2.2 s); the tension lives in the build-up and the 3-2-1, not in a long spin
 const ACT_K = { 'Round of 32': 0, 'Round of 16': 0.35, 'Quarter-finals': 0.65, 'Semi-finals': 0.85, 'The Final': 1 };           // how far through the run: the boost window grows from its short end to its long end (v11 item 21: six acts, so quarter-finals and semi-finals each have their own step)

@@ -39,8 +39,9 @@ const view = new RunView({ roster }); beats.forEach((b) => view.add(b));
 const idx = (pred, from = 0) => { for (let i = from; i < beats.length; i++) if (pred(beats[i], i)) return i; return -1; };
 
 const FEED = [{ text: '@Ada backed Germany', tone: 'up', a: 1 }, { text: '@Adam backed Ireland again', tone: 'info', a: 1 }, { text: '@Adam switched to United Kingdom', tone: 'up', a: 0.9 }, { text: "France isn't in this fight: vote counted for the next pair", tone: 'info', a: 0.7 }];   // the v8 wording, exactly what feedText() says
+const KING = { king: { name: 'Ada', pts: 47 }, chase: [{ name: 'Marek', pts: 44, gap: 3 }], flash: 0, need: 0, players: 5 };   // v12: the King of the Stream row in the band
 const scenes = [];
-const add = (name, i, tl, extra = {}) => { if (i >= 0) scenes.push({ name, i, tl: Math.min(tl, beats[i].duration - 0.05), ex: { t: 40 + scenes.length, seed: SEED, feed: FEED, voters: 31, ...extra } }); };
+const add = (name, i, tl, extra = {}) => { if (i >= 0) scenes.push({ name, i, tl: Math.min(tl, beats[i].duration - 0.05), ex: { t: 40 + scenes.length, seed: SEED, feed: FEED, voters: 31, king: KING, ...extra } }); };
 add('01-open', idx((b) => b.type === 'open'), 3);
 const lobbies = beats.map((b, i) => (b.type === 'vote' && b.phase === 'lobby' ? i : -1)).filter((i) => i >= 0);
 add('02-lobby-how', lobbies[2], 7); add('03-lobby-hall', lobbies.find((i) => beats[i].lobby && beats[i].lobby.kind === 'hall'), 7); add('04-lobby-defender', lobbies.find((i) => beats[i].lobby && beats[i].lobby.kind === 'defender'), 7);
@@ -49,6 +50,8 @@ add('06-first-fight-set', idx((b) => b.type === 'lock'), 3);
 const m1 = idx((b) => b.type === 'matchup'); add('07-boost-window', m1, 9, { boost: { a: 6, b: 11 } });
 const mv0 = idx((b) => b.type === 'matchup'); add('07b-chat-reconnecting', mv0, 6, { chatNote: 'CHAT RECONNECTING' });
 add('07c-welcome-toast', mv0, 6, { toasts: [{ kind: 'welcome', text: welcomeText(['Bea', 'Cal']), a: 1 }, { kind: 'welcome', text: welcomeText(['Marianne', 'Christopher', 'Bo', 'Cy', 'Di']), a: 1 }, { kind: 'welcome', text: welcomeText(['Ada', 'Bo', 'Cy']), a: 1 }] });
+add('07i-king-and-callout', mv0, 6, { callouts: [{ kind: 'boost', text: 'MAREK BOOSTED BRAZIL', sub: 'NOT IN THIS FIGHT: COUNTED FOR THE NEXT PAIR', a: 1 }, { kind: 'crown', text: 'ADA TAKES THE CROWN', sub: '47 PTS, 3 AHEAD OF MAREK', a: 1 }], king: { ...KING, flash: 0.7 }, preds: [{ name: 'Ada', points: 4, correct: 4, made: 5 }, { name: 'Bo', points: 2, correct: 2, made: 2 }] });
+add('07j-king-free', mv0, 6, { king: { king: null, chase: [], flash: 0, need: 3, players: 0 } });
 add('07d-predictor-grey', mv0, 6, { preds: [{ name: 'Zed', points: 3, correct: 1, made: 1 }, { name: 'Ada', points: 4, correct: 4, made: 5 }, { name: 'Bo', points: 2, correct: 2, made: 2 }] });
 // v10: the Top Predictors card with names of every length: 16+ letters, a very long one, short ones, with a 3-digit score, and the greyed "fewer than 3 calls" state
 const PRED_SETS = {
@@ -120,8 +123,8 @@ for (const sc of scenes) {
   const pred = [];
   if (/^07[d-h]-/.test(sc.name)) {
     const head = texts.find((q) => q.s === 'TOP PREDICTORS'), CARD_R = 16 + 1148;                // the card's right edge: BAND.x + BAND.w
-    if (!head) pred.push('no TOP PREDICTORS card drawn'); else for (let k = 0; k < 3; k++) {
-      const y = head.y + 36 + k * 30, row = texts.filter((q) => Math.abs(q.y - y) < 0.5 && q.x > head.x && q.a >= 0.2), pts = row.find((q) => q.s === 'PTS'), num = row.find((q) => /^\d+$/.test(q.s) && q !== pts), nm = row.find((q) => q !== pts && q !== num && q.x > head.x + 20 && q.size >= 22 && !/^\d$/.test(q.s) || (q !== pts && q !== num && q.x > head.x + 20 && !/^\d$/.test(q.s)));
+    if (!head) pred.push('no TOP PREDICTORS card drawn'); else for (let k = 0; k < 2; k++) {                                   // v12: two predictor rows (the King row takes the third)
+      const y = head.y + 28 + k * 28, row = texts.filter((q) => Math.abs(q.y - y) < 0.5 && q.x > head.x && q.a >= 0.2), pts = row.find((q) => q.s === 'PTS'), num = row.find((q) => /^\d+$/.test(q.s) && q !== pts), nm = row.find((q) => q !== pts && q !== num && q.x > head.x + 20 && q.size >= 22 && !/^\d$/.test(q.s) || (q !== pts && q !== num && q.x > head.x + 20 && !/^\d$/.test(q.s)));
       if (!pts || !num || !nm) { pred.push(`row ${k + 1}: name, score or PTS not drawn`); continue; }
       if (nm.r > num.x - 4 + 1e-6) pred.push(`row ${k + 1}: the name "${nm.s}" ends at ${nm.r.toFixed(0)} but the score starts at ${num.x.toFixed(0)}`);
       if (nm.r > CARD_R - 16 - 110 + 1e-6 && num.x - 4 < nm.r) pred.push(`row ${k + 1}: the name enters the score column`);

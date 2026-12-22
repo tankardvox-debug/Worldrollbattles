@@ -1,9 +1,45 @@
-# World Roll Battles LIVE: v11.3 CHANGELOG (built from v10; v11.1 on 10 Dec 2026 replaced the first v11 zips; v11.2 on 11 Dec 2026 makes the USA sunglasses turn with the gaze; v11.3 on 11 Dec 2026 fixes the flicker every 10 seconds)
+# World Roll Battles LIVE: v12 CHANGELOG (22 Dec 2026, on top of v11.3), then v11.3 (built from v10; v11.1 on 10 Dec 2026 replaced the first v11 zips; v11.2 on 11 Dec 2026 makes the USA sunglasses turn with the gaze; v11.3 on 11 Dec 2026 fixes the flicker every 10 seconds)
 
 Built from the v10 tree. A full copy of v10 was taken **before any v11 work** (`world-roll-battles-live-v10-BACKUP.zip`).
 Status key: **DONE** = built and covered by a test in `node live/test/run.mjs`; **PARTLY** = built, but something the request asks for is not met or could not be checked here; **NOT FOUND** = the source material was not available to me.
 
 **Honesty first.** Everything below was run in the builder's Linux sandbox (headless Chromium, software-rendered canvas, a fake crowd). **Nothing was run on the real Windows machine or on YouTube.** The numbers for item 1 in particular must be re-measured on the stream machine.
+
+## v12 (22 Dec 2026): GROWTH + WINDOWS FIX BRIEF
+
+Source: `WORLD ROLL BATTLES LIVE v12 — GROWTH + WINDOWS FIX BRIEF (22 Dec 2026)`. Built on the v11.3 live code. A copy of the tree before any v12 work is kept in the backup folder as `pre-v12_outbreak-20261221-230828.tar.gz` (it is not rotated away), and a snapshot after the work (`backup-project.sh`) is listed in the hand-off message.
+
+**Honesty first.** Everything here ran in the builder's Linux sandbox (headless Chromium, Xvfb, software rendering, a pretend crowd, ffmpeg with test pictures). **Nothing ran on a real Windows PC, on a phone, or on YouTube.** The sound was never listened to (it cannot be); only its path and level are measured. The visuals were checked through stills and numbers (text size audit, mirror comparison), not by watching a stream. The brief's "3 hours" per run was not reproduced: a 32-country run is about 48 minutes at a quiet chat.
+
+Status key as before. **DONE** = built and covered by a test or a measured run; **PARTLY** = built, with a limit named.
+
+| # | Brief item | Status | What was done, and what is not proven |
+|---|---|---|---|
+| 1 | 9:16 layout, 1080x1920, `host.html?layout=vertical`: top bar hook + countdown / crown holder, arena in the middle, Top 5 and King below | **DONE** | `LS.drawVertical` (21 screens in `live/tools/screens-vertical.mjs`: 0 texts under 22 px in the 1080x1920 frame). The countdown is in the top bar during EVERY open vote (lobby, tease, ballots, the band's close timer). Not seen on a phone. |
+| 1 | Both 16:9 and 9:16 pushable: `--layout vertical`, `--sink-vertical` / second key; 16:9 standalone | **DONE** | `--layout wide|vertical|dual`; the second key is `YT_STREAM_KEY_VERTICAL` in `%APPDATA%\wrb-live\stream.env` (`SET-VERTICAL-KEY.bat`), outside the project, masked in logs. One ffmpeg, one sound input, two outputs (checked with a real ffmpeg: 1920x1080 and 720x1280, each with sound). The same address twice is refused. `START-STREAM.bat` is unchanged (apart from one reminder line it prints) and still the 16:9 show on its own. The whole dual stream also ran through the real supervisor on Linux (`live/tools/dual-e2e.mjs`: Xvfb and two files in place of the screen and YouTube; two Chromes, 0 restarts). |
+| 2 | Chat parser: `!BOSST`, `! Boots`, `!voat`, `!bost`, britain, United Arab Emirates, turkiye, spaaain | **DONE** | **Finding:** britain, United Arab Emirates and turkiye already matched in v11.3; the real gaps were command typos, spacing, glued commands, filler words and stretched spellings. 43 must-read messages and 64 must-NOT-vote chat lines in the unit tests, plus the Niger/Nigeria/slur guards. **Limit:** no real chat log was available in the sandbox, so the "must not vote" corpus is written by me. |
+| 2 | A boost for a country not in the fight is not dropped: viewer called out, vote queued into the Top 5 | **DONE** | It was already counted in v11.3; v12 adds the viewer's name on screen and in the feed line ("@Di: Brazil isn't in this fight, boost counted for the next pair"), and a closed-window line ("boosts open during a fight"). Stop words and the anti-spam guard are kept. |
+| 3 | Tighter loop: 8 to 10 minute rounds, a fresh bracket every 20 to 30 minutes | **PARTLY** | `mini` preset (default in live mode): 16 countries, **18.8 minutes a run, Round of 16 9.6 minutes** (quiet chat, no pauses). That is just under the 20 to 30 minute window; a busy chat and the thank-yous stretch it toward 20. A longer loop is one preset line (`presets.mini` in `formats/last-flag-standing.js`). `?preset=classic` is the old 48 minute show. The vote and boost floors (14 s boost, 60 s opening vote) are kept. |
+| 3 | Viewer-name call-outs on vote, boost and predict; a persistent King of the Stream beside the Top 5 | **DONE** | `engine/crown.js` (points, saved crown, 12 hour rule, hashed ids, call-out limiter). Right-call points wait until the result is on screen (no spoilers; tested). |
+| 3 | The hook "Type your country to play" and the title "Your Country vs The World 🔴 Type Your Country" | **DONE** | The hook is the top line of the 9:16 view with a rotating sub-line; the title is in `README-WINDOWS.md`. |
+| 4 | Remove `-thread_queue_size` from `ffmpegArgsWin()` (ffmpeg 9.1 exit -22) | **DONE** | Gone from gdigrab, ddagrab and the sound input. `legacyQueue` / `--legacy-queue` puts it back for an old ffmpeg; the Linux `ffmpegArgs` and the Linux x11 test path keep it. Not run against ffmpeg 9.1 itself (the sandbox ffmpeg is older); the exit -22 is the first PC test's report. |
+| 5 | Dual monitor: gdigrab `-i desktop` is all monitors | **DONE** | `-offset_x -offset_y -video_size` before `-i desktop`, from `--monitor-size`, `--offset-x/-y` (negative allowed), `--v-offset-x`, or `WRB_*` in `stream.env`. Command lines are unit-tested; the real grab is untested. |
+| 6 | Taskbar over kiosk Chrome | **DONE (untested on Windows)** | `--hide-taskbar` / `WRB_HIDE_TASKBAR=1` (auto-hide through the shell's own API, old setting saved to a file and restored on exit), `RESTORE-TASKBAR.bat`, the OBS / window-capture note and a reminder in the README, `CHECK-THIS-PC.bat` and `START-STREAM.bat`. |
+| 7 | UX docs: restart File Explorer after a winget install; YouTube Auto-stop | **DONE** | `README-WINDOWS.md`, `CHECK-THIS-PC.bat` (prints all three tips every time), tested for the words being there. |
+
+**Not done, on purpose.** `live/stream/supervisor.mjs` (the Linux stream) has no vertical layout: the brief is about the Windows PC and that file's hash guard is untouched. The browser-side crown is saved every 60 s and when the crown changes hands, so a crash can lose up to a minute of points. Startup `Non-monotonic DTS` audio warnings (about 80 to 110 packets, the first 2 seconds) also show in the plain 16:9 stream: they are not new.
+
+**Every file touched** (against the tree of 21 Dec 23:08):
+
+*New:* `live/engine/crown.js`, `live/host/follow.js`, `live/tools/screens-vertical.mjs`, `live/tools/dual-e2e.mjs`, `live/windows/SET-VERTICAL-KEY.bat`, `live/windows/START-STREAM-VERTICAL.bat`, `live/windows/START-STREAM-DUAL.bat`, `live/windows/RESTORE-TASKBAR.bat`, `live/test/v12-stream-md5.txt`.
+
+*Changed:* `live/bridge/server.mjs` (`/mirror`, `/state/king`, `/health.mirror`), `live/engine/chat.js`, `live/engine/engage.js`, `live/engine/match.js`, `live/formats/last-flag-standing.js` (`presets`), `live/host/host.html`, `live/host/host.js`, `live/stage/live-stage.js`, `live/stage/view.js`, `live/stream/args.mjs`, `live/stream/ffargs.mjs`, `live/stream/supervisor-win.mjs`, `live/stream/winenv.mjs`, `live/test/run.mjs`, `live/tools/rt-test.mjs` (`--mode dual`), `live/tools/screens.mjs`, `live/windows/CHECK-THIS-PC.bat`, `live/windows/README-WINDOWS.md`, `live/windows/START-STREAM.bat` (one reminder line only), `live/README.md`, `docs/LIVE-FRAMEWORK.md`, `CHANGELOG.md`.
+
+*Unchanged on purpose:* `live/stream/supervisor.mjs`, `live/stream/sync-measure.mjs`, `live/stream/xdisplay.mjs` (still byte-identical to v10), the audio, the dice rules and the no-spoilers guarantees, every existing `/health` field, the PCM TCP tap.
+
+**The v10 file guard.** The old test "live/stream/* is byte-identical to v10" could not stay as it was, because the brief changes four stream files. It is now two tests: the three untouched stream files must still be v10 byte for byte (`v10-stream-md5.txt`, unchanged), and the four changed files must be exactly the reviewed v12 versions (`v12-stream-md5.txt`), so a later unreviewed edit still fails.
+
+**Tests and checks run:** `node live/test/run.mjs` (all pass), `node live/tools/screens-vertical.mjs` (21 screens, 0 small texts, 0 mirror differences), `node live/tools/screens.mjs` (16:9, 0 small texts), `node live/tools/rt-test.mjs --mode dual` (show page + follower page against the real bridge, 0 errors, call-outs and the crown on the follower), `node live/tools/dual-e2e.mjs` (supervisor, two Chromes, one ffmpeg, two files), real ffmpeg two-output test inside `run.mjs`.
 
 ## v11.3 (11 Dec 2026): the flicker every 10 seconds
 

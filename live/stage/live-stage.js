@@ -7,8 +7,10 @@
   const WORLD = { cx: 590, cy: 416.5, z: 1 }, sm = CB.smooth, clamp = CB.clamp;
   let canvas, g, res = 1, FLAGS = {}, BYID = {};
 
-  LS.init = async ({ world, colors, res: r, warm }) => {   // warm: undefined = every tier; false = skip the warm-up (stills tools); [1, 2] = only those tiers (less memory)
-    res = r || 1; canvas = document.getElementById('c'); canvas.width = Math.round(1920 * res); canvas.height = Math.round(1080 * res); g = canvas.getContext('2d');
+  LS.init = async ({ world, colors, res: r, warm, layout }) => {   // warm: undefined = every tier; false = skip the warm-up (stills tools); [1, 2] = only those tiers (less memory)
+    // v12 layout: 'vertical' makes the canvas 1080 x 1920 (times res) for the 9:16 phone view (LS.drawVertical); there is no map in it, so the map warm-up is skipped
+    res = r || 1; LS.layout = layout === 'vertical' ? 'vertical' : 'wide'; if (LS.layout === 'vertical') warm = false;
+    canvas = document.getElementById('c'); canvas.width = Math.round((LS.layout === 'vertical' ? 1080 : 1920) * res); canvas.height = Math.round((LS.layout === 'vertical' ? 1920 : 1080) * res); g = canvas.getContext('2d');
     await Promise.all(['600', '700', '800', '900'].map((w) => document.fonts.load(`${w} 24px Inter`)));
     const loads = []; for (const c of world.countries) { if (FLAGS[c.iso2]) continue; const im = new Image(); im.src = `/web/flags/${c.iso2}.svg`; FLAGS[c.iso2] = im; loads.push(im.decode().catch(() => {})); }
     await Promise.all(loads); M.init(world, FLAGS, colors); for (const c of M.countries) BYID[c.id] = c;
@@ -149,8 +151,8 @@
   };
 
   // ---------- map overlays ----------
-  const banner = (bn) => {
-    if (!bn || bn.a <= 0.01) return; g.save(); g.globalAlpha = bn.a; const x = 16, y = 108 - 14 * (1 - bn.a), w = 1148, h = 56;
+  const banner = (bn, W = 1148) => {
+    if (!bn || bn.a <= 0.01) return; g.save(); g.globalAlpha = bn.a; const x = 16, y = 108 - 14 * (1 - bn.a), w = W, h = 56;
     CB.rr(g, x, y, w, h, 12); g.fillStyle = 'rgba(14,9,18,0.88)'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgb(74,49,60)'; g.stroke();
     const o = { size: 22, weight: 800, spacing: 2.6 }, tw = CB.measure(g, bn.tag, o) + 34; CB.rr(g, x + 8, y + 8, tw, h - 16, 8); g.fillStyle = CB.rgba(AMB); g.fill(); CB.text(g, bn.tag, x + 8 + tw / 2, y + 34, { ...o, align: 'center', fill: 'rgb(30,18,20)' });
     CB.text(g, bn.text, x + 8 + tw + 22, y + 36, fit(bn.text, { size: 27, weight: 700, fill: '#fff' }, w - tw - 60)); g.restore();
@@ -315,6 +317,20 @@
   // ---------- the permanent parts: the vote band, the chat-feedback ticker, toasts, the viewer-goal pill, the CRITICAL banner ----------
   // BAND: the live TOP 5 of the next-fight vote (the opening vote in the lobby) with its countdown, and the Top Predictors card. Chips glide to their new rank with an arrow, flash when a vote lands,
   // slide in when a country enters the top 5 and fade out when it drops out.
+  // v12: THE KING OF THE STREAM. K = Crown.view() from engine/crown.js: { king: {name, pts} | null, chase: [{name, pts, gap}], flash, need }. One row (the 16:9 band, the 9:16 top bar) and one block (the 9:16 lower part).
+  // The row flashes gold for 4 s after the crown changes hands.
+  const kingRow = (K, x, y, w, h, t, o = {}) => {
+    if (!K) return; const has = !!K.king, fl = has ? clamp(K.flash) : 0, sz = o.size || 26;
+    g.save(); CB.rr(g, x, y, w, h, Math.min(12, h / 2)); g.fillStyle = has ? `rgba(255,200,66,${0.14 + 0.34 * fl})` : 'rgba(255,255,255,0.05)'; g.fill();
+    if (fl > 0.02) { g.shadowColor = CB.rgba(GOLD, 0.9 * fl); g.shadowBlur = 20 * fl; } g.lineWidth = 1.8 + 1.6 * fl; g.strokeStyle = has ? CB.rgba(GOLD, 0.6 + 0.4 * fl) : 'rgba(255,255,255,0.16)'; CB.rr(g, x, y, w, h, Math.min(12, h / 2)); g.stroke(); g.shadowBlur = 0;
+    const ck = h * 0.0056 * (o.crownK || 1), cx = x + 12 + 76 * ck, cb = y + h * 0.5 + 41 * ck; crown(cx, cb, ck, has ? 1 : 0.35);
+    const tx = x + 24 + 152 * ck, base = y + h / 2 + sz * 0.36;
+    if (has) { const pts = String(K.king.pts), po = { size: sz, weight: 900, align: 'right', fill: CB.rgba(GOLD) }, pw = CB.measure(g, pts, po), uo = { size: Math.max(22, sz - 4), weight: 800, spacing: 1.2, align: 'right', fill: GREY }, uw = CB.measure(g, 'PTS', uo);
+      CB.text(g, 'PTS', x + w - 14, base, uo); CB.text(g, pts, x + w - 14 - uw - 8, base, po);
+      const [nm, no] = clipText(String(K.king.name || 'viewer').toUpperCase(), { size: sz, weight: 900, spacing: 0.6, fill: '#fff' }, w - (tx - x) - pw - uw - 38); CB.text(g, nm, tx, base, no); }
+    else { const tx2 = K.need > 0 ? `THE CROWN IS FREE  ·  ${K.need} PTS TO CLAIM IT` : 'THE CROWN IS FREE'; const [nm, no] = clipText(tx2, { size: Math.max(22, sz - 4), weight: 800, spacing: 0.8, fill: 'rgb(214,196,140)' }, w - (tx - x) - 12); CB.text(g, nm, tx, base, no); }
+    g.restore();
+  };
   const BAND = { x: 16, y: 786, w: 1148, h: 140, vw: 800 };
   const bandState = () => LS._band || (LS._band = { pos: new Map(), t: null });
   const bandChip = (B, r, k, p, t, a, x) => {
@@ -355,26 +371,28 @@
     const px = x + vw + 12, pw = BAND.w - vw - 12;
     CB.rr(g, px, y, pw, h, 14); g.fillStyle = 'rgba(14,9,18,0.92)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgb(74,49,60)'; g.stroke();
     label('TOP PREDICTORS', px + 18, y + 34, 24, { spacing: 2.6, fill: CB.rgba(GOLD) });
-    if (B.preds.length) { const crownAt = B.preds.findIndex((q) => q.ok !== false);   // gold goes to the first viewer who has made enough calls to be the top predictor; fewer than 3 calls is greyed out, so the gold never points at someone who will not get the crown
+    const PR = B.preds.slice(0, 2);   // v12: two predictors and the King row fit the card
+    if (PR.length) { const crownAt = PR.findIndex((q) => q.ok !== false);   // gold goes to the first viewer who has made enough calls to be the top predictor; fewer than 3 calls is greyed out, so the gold never points at someone who will not get the crown
       // each row is  rank | name | score + PTS.  The score + PTS sit in their own right-hand column (about 110 px, wider only if a score needs it, and the same for all three rows); the name is clipped
       // to the space left of that column (shrunk to 22 px at the smallest, then cut with an ellipsis), so a name can never run into the points.
       const numTxt = (q) => String(q.points != null ? q.points : q.correct), nO = { size: 28, weight: 900 }, pO = { size: 22, weight: 800, spacing: 1.4 }, ptsW = CB.measure(g, 'PTS', pO);
-      const colW = Math.max(110, ...B.preds.map((q) => Math.ceil(CB.measure(g, numTxt(q), nO) + 8 + ptsW + 16 + 10))), nameW = pw - 48 - colW;
-      B.preds.forEach((q, i) => { const yy = y + 70 + i * 30, live = q.ok !== false, dim = 'rgb(112,116,122)'; CB.text(g, String(i + 1), px + 18, yy, { size: 26, weight: 900, fill: i === crownAt ? CB.rgba(GOLD) : live ? GREY : dim });
+      const colW = Math.max(110, ...PR.map((q) => Math.ceil(CB.measure(g, numTxt(q), nO) + 8 + ptsW + 16 + 10))), nameW = pw - 48 - colW;
+      PR.forEach((q, i) => { const yy = y + 62 + i * 28, live = q.ok !== false, dim = 'rgb(112,116,122)'; CB.text(g, String(i + 1), px + 18, yy, { size: 26, weight: 900, fill: i === crownAt ? CB.rgba(GOLD) : live ? GREY : dim });
         const [nm, no] = clipText((q.name || 'viewer').toUpperCase(), { size: 26, weight: 800, fill: live ? '#fff' : dim }, nameW); CB.text(g, nm, px + 48, yy, no);
         CB.text(g, 'PTS', px + pw - 16, yy, { ...pO, align: 'right', fill: live ? GREY : dim }); CB.text(g, numTxt(q), px + pw - 16 - ptsW - 8, yy, { ...nO, align: 'right', fill: live ? CB.rgba(GOLD) : dim }); }); }
-    else { CB.text(g, B.call ? 'TYPE A FIGHTER NOW' : 'CALL THE WINNER', px + pw / 2, y + 86, fit(B.call ? 'TYPE A FIGHTER NOW' : 'CALL THE WINNER', { size: 30, weight: 900, spacing: 1.6, align: 'center', fill: B.call ? CB.rgba(AMB) : 'rgb(248,249,252)' }, pw - 24, 20)); label('RIGHT CALL = 1 POINT', px + pw / 2, y + 120, 22, { align: 'center', spacing: 1.8 }); }
+    else { CB.text(g, B.call ? 'TYPE A FIGHTER NOW' : 'CALL THE WINNER', px + pw / 2, y + 68, fit(B.call ? 'TYPE A FIGHTER NOW' : 'CALL THE WINNER', { size: 30, weight: 900, spacing: 1.6, align: 'center', fill: B.call ? CB.rgba(AMB) : 'rgb(248,249,252)' }, pw - 24, 20)); label('RIGHT CALL = 1 POINT', px + pw / 2, y + 94, 22, { align: 'center', spacing: 1.8 }); }
+    kingRow(B.king, px + 8, y + 100, pw - 16, 34, t);                                  // v12: the King of the Stream, under the predictors
   };
   // FEED: what the screen says about each chat message ("Germany +1 from @Ada", "@Ada already voted", "France isn't in this fight, vote counted for the next fight")
   const TONE = { up: TEAL, dim: [150, 160, 164], info: ICE, warn: CORAL };
-  const feedBox = (items) => {
-    if (!items || !items.length) return; const x = 22, base = 770, maxW = 700;
+  const feedBox = (items, x = 22, base = 770, maxW = 700) => {
+    if (!items || !items.length) return;
     items.forEach((it, k) => {
       const y = base - (items.length - 1 - k) * 42, txt = it.text + (it.more > 0 ? `  (+${it.more} more)` : ''), col = TONE[it.tone] || ICE, o = fit(txt, { size: 25, weight: 700, fill: it.tone === 'dim' ? 'rgb(190,198,200)' : '#fff' }, maxW - 40, 17), w = Math.min(maxW, CB.measure(g, txt, o) + 40);
       g.save(); g.globalAlpha = clamp(it.a); CB.rr(g, x, y - 29, w, 38, 10); g.fillStyle = 'rgba(14,9,18,0.86)'; g.fill(); CB.rr(g, x, y - 29, 7, 38, 3); g.fillStyle = CB.rgba(col); g.fill(); CB.text(g, txt, x + 20, y - 1, o); g.restore();
     });
   };
-  const TOAST = { shout: GOLD, predict: TEAL, giant: GOLD, fire: CORAL, welcome: ICE };
+  const TOAST = { shout: GOLD, predict: TEAL, giant: GOLD, fire: CORAL, welcome: ICE, callout: GOLD };
   const toastsBox = (items) => {
     if (!items || !items.length) return; const w = 430, x = 1164 - w;
     items.slice(-3).forEach((it, k, arr) => {
@@ -387,6 +405,21 @@
       } else CB.text(g, T1, x + 16, y + (it.sub ? 31 : 45), o1);
       if (it.sub) CB.text(g, it.sub.toUpperCase(), x + 16, y + 60, fit(it.sub.toUpperCase(), { size: 22, weight: 800, spacing: 1.2, fill: CB.rgba(col) }, w - 30, 15)); g.restore();
     });
+  };
+  // v12: CALL-OUTS. The viewer's name in big letters the moment they vote, boost or call ("ADA BOOSTED FRANCE"), and when the crown changes hands. items = S.callouts: [{ kind, text, sub, a }].
+  const CALL = { vote: ICE, boost: AMB, predict: TEAL, right: TEAL, crown: GOLD };
+  const calloutBox = (items, x0 = 22, y0 = 112, maxW = 760, k = 1) => {
+    if (!items || !items.length) return; let y = y0;
+    for (const it of items.slice(-2)) {
+      const a = clamp(it.a ?? 1); if (a <= 0.01) continue; const col = CALL[it.kind] || GOLD, big = it.kind === 'crown', T = String(it.text).toUpperCase(), sub = it.sub ? String(it.sub).toUpperCase() : '';
+      const [T2, o] = clipText(T, { size: (big ? 46 : 42) * k, weight: 900, spacing: 1.2, fill: '#fff' }, maxW - 64 * k), w = Math.min(maxW, Math.max(CB.measure(g, T2, o) + 64 * k, sub ? CB.measure(g, sub, { size: Math.max(22, 24 * k), weight: 800, spacing: 1.2 }) + 56 * k : 0)), h = (sub ? 96 : 68) * k;
+      g.save(); g.globalAlpha = a; g.translate((1 - a) * -26, 0);
+      if (big) { g.shadowColor = CB.rgba(col, 0.85); g.shadowBlur = 26; } CB.rr(g, x0, y, w, h, 14 * k); g.fillStyle = 'rgba(14,9,18,0.95)'; g.fill(); g.shadowBlur = 0; g.lineWidth = big ? 3.6 : 2.6; g.strokeStyle = CB.rgba(col); CB.rr(g, x0, y, w, h, 14 * k); g.stroke();
+      CB.rr(g, x0, y, 11 * k, h, 5); g.fillStyle = CB.rgba(col); g.fill();
+      CB.text(g, T2, x0 + 28 * k, y + (sub ? 44 : 49) * k, o);
+      if (sub) { const [s2, so] = clipText(sub, { size: Math.max(22, 24 * k), weight: 800, spacing: 1.2, fill: CB.rgba(col) }, w - 44 * k); CB.text(g, s2, x0 + 28 * k, y + 80 * k, so); }
+      g.restore(); y += h + 10 * k;
+    }
   };
   const goalPill = (G) => {
     if (!G) return; const txt = G.goal ? `${G.n} WATCHING  ·  GOAL ${G.goal.viewers}` : `${G.n} WATCHING`, o = { size: 26, weight: 900, spacing: 1.6 }, w = CB.measure(g, txt, o) + 40, x = 1164 - w, y = 172;
@@ -740,11 +773,109 @@
     g.restore();
   };
 
+  // ---------- v12: THE 9:16 PHONE VIEW ----------
+  // LS.init({ layout: 'vertical' }) makes the canvas 1080 x 1920 (times res). The same S that the 16:9 view draws is drawn again for a phone held upright (YouTube's Shorts live feed):
+  //   y 150 to 280   the hook, TYPE YOUR COUNTRY TO PLAY, and a line that changes every 4 s
+  //   y 284 to 360   the countdown to the next thing (left) and the King of the Stream (right)
+  //   y 372 to 1305  THE ARENA: the 16:9 right-hand panel (the vote, the boost window, the dice, the result), the very same drawing scaled up 1.12 times: vector, so it stays sharp
+  //   y 1315 to 1398 what is being said (banner or caption), or the last two chat lines
+  //   y 1408 to 1566 the live Top 5 of the next-fight vote, five big chips
+  //   y 1580 to 1700 the King of the Stream with the viewer behind and the gap
+  //   y 1722 to 1790 the round, how many are still in, and how many are watching
+  // YouTube puts its own buttons over the right edge and its title over the bottom (below about y 1700), so nothing that has to be read goes there. The viewer call-outs ("ADA BOOSTED FRANCE") sit over the top of the arena.
+  const VW = 1080, VH = 1920, ARENA = { s: 1.12, y: 372 }; ARENA.x = (VW - 737 * ARENA.s) / 2; ARENA.w = 737 * ARENA.s; ARENA.h = 833 * ARENA.s;
+  const HOOKS = ['EVERY MESSAGE ADDS A VOTE', 'TYPE A FIGHTER TO BOOST IT', 'THE DICE DECIDE'];
+  const vstate = () => LS._v || (LS._v = { n: new Map(), flashAt: new Map() });
+  const vChip = (r, k, x, y, w, h, t) => {
+    const st = vstate(), prev = st.n.get(r.id); if (prev != null && r.n > prev) st.flashAt.set(r.id, t); st.n.set(r.id, r.n); const fl = clamp(1 - (t - (st.flashAt.get(r.id) ?? -9)) / 0.6) || 0, top = k === 0;
+    g.save(); CB.rr(g, x, y, w, h, 16); g.fillStyle = top ? 'rgba(255,200,66,0.17)' : 'rgba(255,255,255,0.06)'; g.fill();
+    if (fl > 0) { CB.rr(g, x, y, w, h, 16); g.fillStyle = `rgba(255,236,170,${0.32 * fl})`; g.fill(); }
+    g.lineWidth = top ? 3 : 1.6; g.strokeStyle = top ? CB.rgba(GOLD) : 'rgba(255,255,255,0.2)'; CB.rr(g, x, y, w, h, 16); g.stroke();
+    flagBall(r.id, x + 44, y + 44, 30); const pop = 1 + 0.28 * fl; g.save(); g.translate(x + w - 14, y + 56); g.scale(pop, pop); CB.text(g, String(r.n), 0, 0, { size: 52, weight: 900, align: 'right', fill: CB.rgba(top ? GOLD : AMB) }); g.restore();
+    let nm = r.name.toUpperCase(), o = fit(nm, { size: 28, weight: 800, spacing: 0.4, fill: '#fff' }, w - 22, 22); if (CB.measure(g, nm, o) > w - 18) { nm = r.id; o = { size: 30, weight: 800, spacing: 1.2, fill: '#fff' }; }
+    CB.text(g, nm, x + 12, y + h - 14, o); g.restore();
+  };
+  const kingBlock = (K, x, y, w, h, t) => {
+    if (!K) return; const has = !!K.king, fl = has ? clamp(K.flash) : 0;
+    g.save(); if (fl > 0.02) { g.shadowColor = CB.rgba(GOLD, 0.9 * fl); g.shadowBlur = 30 * fl; }
+    CB.rr(g, x, y, w, h, 18); g.fillStyle = has ? `rgba(255,200,66,${0.12 + 0.3 * fl})` : 'rgba(255,255,255,0.05)'; g.fill(); g.lineWidth = 2.6 + 2 * fl; g.strokeStyle = has ? CB.rgba(GOLD, 0.65 + 0.35 * fl) : 'rgba(255,255,255,0.18)'; CB.rr(g, x, y, w, h, 18); g.stroke(); g.shadowBlur = 0;
+    crown(x + 76, y + h / 2 + 26, 0.5, has ? 1 : 0.35);
+    const tx = x + 164, maxW = w - 164 - 200;
+    label('KING OF THE STREAM', tx, y + 34, 24, { spacing: 3, fill: CB.rgba(GOLD) });
+    if (has) {
+      const pts = String(K.king.pts), pw2 = CB.measure(g, pts, { size: 62, weight: 900 }) + 92 + 40; CB.text(g, pts, x + w - 24 - 92, y + 88, { size: 62, weight: 900, align: 'right', fill: CB.rgba(GOLD) }); label('PTS', x + w - 24, y + 88, 26, { align: 'right', spacing: 2 });
+      const [nm, no] = clipText(String(K.king.name || 'viewer').toUpperCase(), { size: 46, weight: 900, spacing: 0.6, fill: '#fff' }, w - 164 - pw2); CB.text(g, nm, tx, y + 86, no);
+      const c = K.chase && K.chase[0]; if (c) { const line = `${String(c.name).toUpperCase()}  ${c.pts} PTS  ·  ${c.gap > 0 ? c.gap + ' BEHIND' : 'LEVEL'}`, [t2, o2] = clipText(line, { size: 26, weight: 800, spacing: 0.8, fill: 'rgb(214,214,220)' }, w - 164 - pw2); CB.text(g, t2, tx, y + 120, o2); }
+      else CB.text(g, 'NOBODY IS CLOSE YET', tx, y + 120, { size: 26, weight: 800, spacing: 0.8, fill: 'rgb(214,214,220)' });
+    } else {
+      const [t1, o1] = clipText('THE CROWN IS FREE', { size: 46, weight: 900, spacing: 0.6, fill: '#fff' }, w - 164 - 24); CB.text(g, t1, tx, y + 86, o1);
+      const hint = K.need > 0 ? `VOTE, BOOST AND CALL: ${K.need} MORE POINT${K.need === 1 ? '' : 'S'} TO CLAIM IT` : 'VOTE, BOOST AND CALL TO CLAIM IT'; const [t3, o3] = clipText(hint, { size: 26, weight: 800, spacing: 0.8, fill: 'rgb(214,214,220)' }, w - 164 - 24); CB.text(g, t3, tx, y + 120, o3);
+    }
+    g.restore();
+  };
+  // a part of the 16:9 map area (banner, map card, critical banner, end card) drawn inside the vertical frame: (mx, my) of the 16:9 frame lands on (x, y), scaled by k
+  const mapPart = (mx, my, x, y, k, fn) => { g.save(); g.translate(x, y); g.scale(k, k); g.translate(-mx, -my); fn(); g.restore(); };
+  const drawVertical = (S) => {
+    const t = S.t || 0; LS._t = t; g.setTransform(res, 0, 0, res, 0, 0); const K = S.band && S.band.king || null, X = ARENA;
+    // ground
+    const bg = g.createLinearGradient(0, 0, 0, VH); bg.addColorStop(0, 'rgb(30,17,30)'); bg.addColorStop(0.5, 'rgb(20,12,24)'); bg.addColorStop(1, 'rgb(14,9,18)'); g.fillStyle = bg; g.fillRect(0, 0, VW, VH);
+    // the corner: live badge and the channel (kept small and high: YouTube's own buttons sit over this part)
+    CB.rr(g, 40, 64, 132, 52, 12); g.fillStyle = 'rgb(206,38,44)'; g.fill(); g.beginPath(); g.arc(68, 90, 8, 0, TAU); g.fillStyle = `rgba(255,255,255,${0.65 + 0.35 * Math.sin(t * 4.2)})`; g.fill(); CB.text(g, 'LIVE', 86, 102, { size: 30, weight: 900, spacing: 2, fill: '#fff' });
+    label('WORLD ROLL BATTLES', 192, 100, 26, { spacing: 3, fill: 'rgb(226,230,232)' });
+    // the hook: the one instruction a stranger needs
+    const pulse = 0.5 + 0.5 * Math.sin(t * 3.2), hk = 'TYPE YOUR COUNTRY TO PLAY';
+    CB.text(g, hk, VW / 2, 218, fit(hk, { size: 66, weight: 900, spacing: 2, align: 'center', fill: CB.rgba(GOLD), shadow: `rgba(255,150,30,${0.35 + 0.3 * pulse})`, shadowBlur: 22 }, 1000, 40));
+    const sub = HOOKS[Math.floor(t / 4) % HOOKS.length]; CB.text(g, sub, VW / 2, 262, { size: 30, weight: 800, spacing: 4, align: 'center', fill: 'rgb(170,186,188)' });
+    // the countdown (left) and the crown holder (right)
+    const c = S.chrome, sy = 284, sh = 76;
+    CB.rr(g, 40, sy, 480, sh, 16); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = 'rgba(255,255,255,0.2)'; CB.rr(g, 40, sy, 480, sh, 16); g.stroke();
+    const PN = S.panel || {}, Bd = S.band || {}, cd = c && c.label ? c : (['lobby', 'tease', 'ballotChaos', 'ballotRevive'].includes(PN.kind) && PN.left > 0.05 ? { label: 'VOTE CLOSES IN', secs: PN.left } : Bd.closes > 0.05 ? { label: 'VOTE CLOSES IN', secs: Bd.closes } : null);   // v12: the clock is ALWAYS in the top bar while a vote is open, not only in the arena
+    if (cd) { label(cd.label, 62, sy + 32, 24, { spacing: 2.6, fill: 'rgb(226,230,232)' }); if (cd.status) CB.text(g, cd.status, 500, sy + 58, fit(cd.status, { size: 40, weight: 900, spacing: 1.5, align: 'right', fill: 'rgb(226,230,232)' }, 230, 26)); else CB.text(g, clock(cd.secs), 500, sy + 60, { size: 54, weight: 900, align: 'right', fill: CB.rgba(cd.secs <= 10 && cd.secs > 0.05 ? CORAL : GOLD) }); }
+    else label('THE SHOW IS LIVE', 62, sy + 46, 28, { spacing: 3 });
+    kingRow(K, 540, sy, 500, sh, t, { size: 34, crownK: 1.2 });
+    // the arena: the right-hand panel of the 16:9 frame, scaled; it brings its own background, header and clock
+    g.save(); g.beginPath(); g.rect(X.x, X.y, X.w, X.h); g.clip(); g.translate(X.x, X.y); g.scale(X.s, X.s); g.translate(-1183, -97);
+    UI.panelBg(g); g.save(); g.beginPath(); g.rect(1183, 97, 737, 833); g.clip(); const fn = panels[S.panel.kind]; if (fn) fn(S.panel, t); g.restore(); g.restore();
+    g.save(); g.lineWidth = 3; g.strokeStyle = 'rgb(74,49,60)'; CB.rr(g, X.x, X.y, X.w, X.h, 6); g.stroke(); g.restore();
+    // over the arena: the critical banner, the map card (round title), a flash, the replay tint, the end card
+    g.save(); g.beginPath(); g.rect(X.x, X.y, X.w, X.h); g.clip();
+    if (S.flash > 0.01) { g.fillStyle = `rgba(255,248,230,${clamp(S.flash)})`; g.fillRect(X.x, X.y, X.w, X.h); }
+    mapPart(590, 330, X.x + X.w / 2, X.y + X.h * 0.34, 0.8, () => critBanner(S.crit, t));
+    mapPart(590, 513, X.x + X.w / 2, X.y + X.h / 2, 0.75, () => mapCard(S.card));
+    if (S.full && S.full.a > 0.01) { g.fillStyle = `rgba(10,6,12,${0.94 * S.full.a})`; g.fillRect(X.x, X.y, X.w, X.h); mapPart(960, 513, VW / 2, X.y + X.h / 2, 0.55, () => { const F = S.full; g.save(); g.globalAlpha = F.a; CB.drawD20(g, 960, 300, 20, 1, { size: 120, pal: [[255, 200, 66], [255, 150, 40], [236, 96, 68]], seed: 9, numA: 1 }); CB.text(g, F.sub.toUpperCase(), 960, 440, { size: 36, weight: 800, spacing: 12, align: 'center', fill: CB.rgba(AMB) }); const o = fit(F.title.toUpperCase(), { size: 118, weight: 900, spacing: 3, align: 'center', fill: 'rgb(255,226,150)' }, 1700, 56); CB.text(g, F.title.toUpperCase(), 960, 580, o); const o2 = fit(F.text.toUpperCase(), { size: 50, weight: 900, spacing: 4, align: 'center', fill: '#fff' }, 1700, 28); CB.text(g, F.text.toUpperCase(), 960, 680, o2); g.restore(); }); }
+    if (S.replay && S.replay.a > 0.01) { g.fillStyle = `rgba(30,86,200,${0.28 * S.replay.a})`; g.fillRect(X.x, X.y, X.w, X.h); g.fillStyle = `rgba(2,10,40,${0.18 * S.replay.a})`; for (let yy = X.y; yy < X.y + X.h; yy += 4) g.fillRect(X.x, yy, X.w, 2); CB.rr(g, X.x + 16, X.y + 70, 240, 54, 12); g.fillStyle = `rgba(22,62,150,${0.95 * S.replay.a})`; g.fill(); CB.text(g, 'REPLAY', X.x + 36, X.y + 108, { size: 34, weight: 900, spacing: 6, fill: 'rgb(214,236,255)' }); }
+    calloutBox(S.callouts, X.x + 12, X.y + 74, X.w - 24, 0.9);   // below the panel's own header line
+    if (S.toasts && S.toasts.length && !(S.callouts && S.callouts.length)) { const it = S.toasts[S.toasts.length - 1], a = clamp(it.a ?? 1); if (a > 0.01) { g.save(); g.globalAlpha = a; const T = String(it.text).toUpperCase(), o = fit(T, { size: 30, weight: 900, spacing: 1, fill: '#fff' }, X.w - 100, 22), w = Math.min(X.w - 24, CB.measure(g, T, o) + 48); CB.rr(g, X.x + 12, X.y + 74, w, 56, 14); g.fillStyle = 'rgba(14,9,18,0.94)'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = CB.rgba(TOAST[it.kind] || GOLD); CB.rr(g, X.x + 12, X.y + 74, w, 56, 14); g.stroke(); CB.text(g, T, X.x + 36, X.y + 111, o); g.restore(); } }
+    g.restore();
+    // what is being said: the banner, else the caption, else the last two chat lines
+    const zy = X.y + X.h + 10;
+    if (S.banner && S.banner.a > 0.01) mapPart(16, 108, 40, zy + 8, 1, () => banner(S.banner, 1000));
+    else if (S.caption && S.caption.text && S.caption.alpha > 0.01) { g.save(); g.globalAlpha = S.caption.alpha; const hero = S.caption.hero, lines = CB.wrap(g, S.caption.text, 1000, { size: 34, weight: 800 }).slice(0, 2); lines.forEach((ln, i) => CB.text(g, hero ? ln.toUpperCase() : ln, VW / 2, zy + 36 + i * 40 - (lines.length - 1) * 8, { size: 34, weight: 800, align: 'center', fill: hero ? 'rgb(255,200,66)' : 'rgb(248,249,252)' })); g.restore(); }
+    else if (S.feed && S.feed.length) feedBox(S.feed.slice(-2), 40, zy + 70, 1000);
+    // the Top 5
+    const B = S.band, ty = 1408;
+    if (B) {
+      label(B.card ? B.card.title : B.title || 'NEXT FIGHT VOTE  ·  TOP 5', 40, ty + 26, 26, { spacing: 2.4, fill: 'rgb(236,238,240)' });
+      if (B.closes != null && B.closes > 0.05) label(`CLOSES IN ${clock(B.closes)}`, 1040, ty + 26, 26, { align: 'right', spacing: 2, fill: CB.rgba(B.closes <= 10 ? CORAL : GOLD) }); else label(B.hint === '' ? '' : 'VOTE ANY TIME', 1040, ty + 26, 24, { align: 'right', spacing: 2.4 });
+      const cw = 190, gap = 10, cx0 = 40, cy = ty + 44, ch = 112;
+      if (B.card) { const C = B.card; flagBall(C.a.id, 150, cy + 56, 46); flagBall(C.b.id, 930, cy + 56, 46); CB.text(g, 'VS', VW / 2, cy + 74, { size: 56, weight: 900, spacing: 4, align: 'center', fill: 'rgb(255,214,120)' }); const na = C.a.name.toUpperCase(), nb = C.b.name.toUpperCase(); CB.text(g, na, 212, cy + 70, fit(na, { size: 34, weight: 900, fill: '#fff' }, 270, 24)); CB.text(g, nb, 868, cy + 70, fit(nb, { size: 34, weight: 900, align: 'right', fill: '#fff' }, 270, 24)); }
+      else if (B.rows && B.rows.length) B.rows.slice(0, 5).forEach((r, k) => vChip(r, k, cx0 + k * (cw + gap), cy, cw, ch, t));
+      else { const e = B.empty || ['TYPE A COUNTRY TO VOTE', 'NO VOTES YET']; CB.text(g, e[0], VW / 2, cy + 54, fit(e[0], { size: 44, weight: 900, spacing: 3, align: 'center', fill: 'rgb(248,249,252)' }, 980, 26)); label(e[1], VW / 2, cy + 94, 26, { align: 'center', spacing: 4 }); }
+    }
+    kingBlock(K, 40, 1584, 1000, 132, t);
+    // the round and the crowd
+    const h = S.hud; if (h) { const rc = h.round || { label: 'ACT ' + h.actNo + ' OF 6', name: h.act }, line = `${rc.name.toUpperCase()}${h.fight ? '  ·  FIGHT ' + h.fight : ''}  ·  ${h.still} / ${h.total} STILL IN`; const [t4, o4] = clipText(line, { size: 28, weight: 800, spacing: 1.4, fill: 'rgb(170,186,188)' }, S.goalPill ? 640 : 1000); CB.text(g, t4, 40, 1766, o4); }
+    if (S.goalPill) { const txt = S.goalPill.goal ? `${S.goalPill.n} WATCHING  ·  GOAL ${S.goalPill.goal.viewers}` : `${S.goalPill.n} WATCHING`; CB.text(g, txt, 1040, 1766, fit(txt, { size: 28, weight: 900, spacing: 1.4, align: 'right', fill: CB.rgba(ICE) }, 380, 22)); }
+    if (S.chatNote && S.chatNote.text) { const o = { size: 26, weight: 900, spacing: 1.6 }, w = CB.measure(g, S.chatNote.text, o) + 60; CB.rr(g, VW / 2 - w / 2, 1796, w, 44, 22); g.fillStyle = 'rgba(14,9,18,0.92)'; g.fill(); g.lineWidth = 2; g.strokeStyle = CB.rgba(GOLD); CB.rr(g, VW / 2 - w / 2, 1796, w, 44, 22); g.stroke(); CB.text(g, S.chatNote.text, VW / 2 - w / 2 + 30, 1827, { ...o, fill: '#fff' }); }
+    grainV();
+  };
+  const grainV = () => { /* the 16:9 view lays a faint film grain over the frame; the phone view stays clean (it is encoded smaller) */ };
+
   // ---------- one frame ----------
-  LS.draw = (S) => {
+  const drawWide = (S) => {
     const t = S.t || 0; LS._t = t; g.setTransform(res, 0, 0, res, 0, 0); UI.frameBg(g);
     const cam = camOf(S), states = mapStates(S); mapLayer(cam, states, t);
-    g.save(); g.beginPath(); g.rect(0, 97, 1180, 833); g.clip(); rings(S, cam); banner(S.banner); mapCard(S.card); goalPill(S.goalPill); supportIcon(S.support); chatNote(S.chatNote, S.t || 0); feedBox(S.feed); toastsBox(S.toasts); band(S.band, t); critBanner(S.crit, t); g.restore();
+    g.save(); g.beginPath(); g.rect(0, 97, 1180, 833); g.clip(); rings(S, cam); banner(S.banner); mapCard(S.card); goalPill(S.goalPill); supportIcon(S.support); chatNote(S.chatNote, S.t || 0); feedBox(S.feed); toastsBox(S.toasts); calloutBox(S.callouts, 22, S.banner && S.banner.a > 0.01 ? 176 : 112); band(S.band, t); critBanner(S.crit, t); g.restore();
     UI.panelBg(g); g.save(); g.beginPath(); g.rect(1183, 97, 737, 833); g.clip(); const fn = panels[S.panel.kind]; if (fn) fn(S.panel, t); g.restore();
     if (S.confetti && S.confetti.a > 0) { const cc = BYID[S.confetti.ids[0]], pal = [...(cc ? cc.col.dom.map((x) => x.slice(0, 3)) : []), [255, 214, 90], [255, 255, 255], [255, 120, 90]]; for (let i = 0; i < 110; i++) { const sp = 0.55 + CB.hash(i + 7) * 0.9, x = CB.hash(i) * 1920 + 40 * Math.sin(S.confetti.p * 2 + i), y = ((S.confetti.p * 240 * sp + CB.hash(i + 99) * 1200) % 1200) - 60; g.save(); g.globalAlpha = S.confetti.a; g.translate(x, y); g.rotate(S.confetti.p * (2 + CB.hash(i + 3) * 4) + i); g.fillStyle = CB.rgba(pal[i % pal.length], 0.92); g.fillRect(-7, -3.5, 14, 7); g.restore(); } }
     if (S.flash > 0.01) { g.save(); g.fillStyle = `rgba(255,248,230,${clamp(S.flash)})`; g.fillRect(0, 97, 1920, 833); g.restore(); }
@@ -753,5 +884,7 @@
     replayLook(S.replay, t);
     grain();
   };
+  LS.draw = (S) => (LS.layout === 'vertical' ? drawVertical(S) : drawWide(S));        // v12: one entry point, either layout
+  LS.drawVertical = drawVertical; LS.drawWide = drawWide;
   window.drawLive = LS.draw;
 })();

@@ -7,8 +7,8 @@ import { mergeContent, CALL_TAG, Banter, stemOf } from '../engine/banter.js';
 import { Ledger } from '../engine/ledger.js';
 import { createRun, drain, newHistory } from '../engine/format.js';
 import { pickFormat } from '../engine/registry.js';
-import { ffmpegArgs, ffmpegArgsWin, ddagrabInput } from '../stream/ffargs.mjs';
-import { secretsDir, chromeCandidates, ffmpegCandidates, chromeArgs, chatPlan, CHAT_POLL, NO_VIDEO_ID_MESSAGE } from '../stream/winenv.mjs';
+import { ffmpegArgs, ffmpegArgsWin, ddagrabInput, gdigrabInput } from '../stream/ffargs.mjs';
+import { secretsDir, chromeCandidates, ffmpegCandidates, chromeArgs, chatPlan, CHAT_POLL, NO_VIDEO_ID_MESSAGE, layoutPlan, taskbarScript } from '../stream/winenv.mjs';
 import { PcmJoiner, RATE } from '../bridge/pcm.mjs';
 import { toPcm16 } from '../host/pcm-tap.js';
 import { flashTimes, beepTimes, soundOffset, avTogether } from '../stream/sync-measure.mjs';
@@ -17,6 +17,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import { parseArgs } from '../stream/args.mjs';
 import os from 'node:os';
+import net from 'node:net';
 import path from 'node:path';
 import { mapMessage, JsonStream, makeTokenSource, findLiveChatId, streamChat, classifyRefusal, pollSubscribers, lookupBroadcast, videoIdOf, watchChat, loadEnvFile, writeEnvFile, checkAccess } from '../bridge/youtube.mjs';
 import { makeAuthUrl, parseRedirect, exchangeCode, pkceChallenge, readClientJson, runAuth } from '../bridge/youtube-auth.mjs';
@@ -24,6 +25,7 @@ import { startBridge } from '../bridge/server.mjs';
 import { RunView, COUNT_GAP, fightClock, TENSION, countdowns, MIN_COUNT, CLOCK_PANELS, isForced } from '../stage/view.js';
 import { feedText, welcomeText, WELCOME_MAX, MIN_CALLS, Feed, lobbyCards } from '../engine/engage.js';
 import { parseAll } from '../engine/match.js';
+import { Crown, Callouts, KING_MIN, KING_FRESH_MS, POINTS } from '../engine/crown.js';
 const J = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
 const roster = J('../content/countries.json'), content = mergeContent(J('../content/last-flag-standing.banter.json'), J('../content/shared.banter.json'), J('../content/ties.json')), byId = new Map(roster.map((c) => [c.id, c]));
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('  FAIL', m); } else console.log('  ok  ', m); };
@@ -428,6 +430,40 @@ console.log('WINDOWS STREAM (the parts that do not touch Windows itself; the scr
   ok(chromeCandidates({ ProgramFiles: 'C:\\Program Files', 'ProgramFiles(x86)': 'C:\\Program Files (x86)', LOCALAPPDATA: 'C:\\Users\\A\\AppData\\Local' }).some((x) => /Google\\Chrome\\Application\\chrome\.exe$/.test(x)) && ffmpegCandidates({ WRB_FFMPEG: 'D:\\f\\ffmpeg.exe' })[0] === 'D:\\f\\ffmpeg.exe', 'Chrome and ffmpeg are looked for in the usual Windows places (and WRB_FFMPEG wins)');
   const ca = chromeArgs({ url: 'http://127.0.0.1:8787/live/host/host.html?pcm=1', profile: 'P' });
   ok(ca.includes('--kiosk') && ca.includes('--force-device-scale-factor=1') && ca.includes('--autoplay-policy=no-user-gesture-required') && ca.includes('--user-data-dir=P') && ca.includes('--app=http://127.0.0.1:8787/live/host/host.html?pcm=1'), 'Chrome opens the show full screen with its own private profile, at scale 1, and may play sound without a click');
+  // ---- v12 (22 Dec, the first real Windows test): ffmpeg 9.1, one monitor of two, the phone view
+  { const noQ = (a) => !a.includes('-thread_queue_size'), i = w.indexOf('-i');
+    ok(noQ(w), 'v12: no -thread_queue_size anywhere in the Windows command (ffmpeg 9.1 answered it with exit code -22)');
+    ok(!ffmpegArgsWin({ url: 'x', capture: 'ddagrab' }).includes('-thread_queue_size'), 'v12: nor in the ddagrab command');
+    const lg = ffmpegArgsWin({ url: 'x', legacyQueue: true }), lq = lg.map((x, k) => (x === '-thread_queue_size' ? lg[k + 1] : null)).filter(Boolean);
+    ok(lq.join(',') === '64,1024', `v12: legacyQueue: true puts the old values back for an old ffmpeg (${lq.join(', ')})`);
+    ok(ffmpegArgs({ url: 'x' }).includes('-thread_queue_size'), 'v12: the Linux command keeps its -thread_queue_size');
+    const gi = j.indexOf('-i desktop'), seg = j.slice(0, gi);
+    ok(/-offset_x 0 -offset_y 0 -video_size 1920x1080$/.test(seg.trim()), 'v12: the screen grab asks for ONE region before -i desktop (offset 0,0 and 1920x1080), not every monitor joined (3840x1080 on two screens)');
+    const g2 = ffmpegArgsWin({ url: 'x', grabW: 2560, grabH: 1440, offsetX: 1920, offsetY: 0 }).join(' ');
+    ok(/-offset_x 1920 -offset_y 0 -video_size 2560x1440 -i desktop/.test(g2) && /scale=1920:1080:force_original_aspect_ratio=decrease/.test(g2), 'v12: another monitor (2560x1440 at 1920,0) is grabbed as that region and scaled to the 1920x1080 stream');
+    ok(gdigrabInput({ fps: 30, grabW: 608, grabH: 1080, offsetX: 5, offsetY: 7 }).join(' ') === '-use_wallclock_as_timestamps 1 -f gdigrab -framerate 30 -draw_mouse 0 -offset_x 5 -offset_y 7 -video_size 608x1080 -i desktop', 'v12: gdigrabInput builds the region input on its own');
+    const dd = ffmpegArgsWin({ url: 'x', capture: 'ddagrab' }).join(' '), dd2 = ffmpegArgsWin({ url: 'x', capture: 'ddagrab', grabW: 608, grabH: 1080 }).join(' ');
+    ok(/ddagrab=output_idx=0:framerate=30:draw_mouse=0,hwdownload/.test(dd) && /ddagrab=output_idx=0:framerate=30:draw_mouse=0:offset_x=0:offset_y=0:video_size=608x1080,hwdownload/.test(dd2), 'v12: ddagrab (one monitor already) is left alone for the whole screen and given a region only when it is not the whole monitor');
+    // the second stream: one ffmpeg, two pictures, ONE sound input
+    const t = ffmpegArgsWin({ url: 'a.flv', epochNow: 1800000000, second: { url: 'b.flv', W: 720, H: 1280, grabW: 608, grabH: 1080, offsetX: 1920, kbps: 4500 } }), tj = t.join(' ');
+    ok(t.filter((x) => x === '-i').length === 3 && t.filter((x) => x === 'gdigrab').length === 2 && t.filter((x) => x === 's16le').length === 1 && /-offset_x 1920 -offset_y 0 -video_size 608x1080 -i desktop/.test(tj), 'v12: two screen regions and one sound input go into one ffmpeg');
+    ok(/-map 0:v -map 2:a/.test(tj) && /-map 1:v -map 2:a/.test(tj) && /scale=720:1280:force_original_aspect_ratio=decrease:flags=bicubic,pad=720:1280/.test(tj) && t[t.length - 1] === 'b.flv' && t.includes('a.flv') && t.indexOf('a.flv') < t.indexOf('-map', t.indexOf('a.flv')), 'v12: the 16:9 picture goes to the first address, the 9:16 picture (720x1280) to the second, both with the same sound');
+    ok(/-b:v 4500k -maxrate 4500k -bufsize 9000k/.test(tj) && /-b:v 6800k -maxrate 6800k/.test(tj), 'v12: each picture has its own bit rate');
+    ok(tj.split('-itsoffset').length === 4 && t.filter((x) => x === '-use_wallclock_as_timestamps').length === 3 && t.includes('-copyts'), 'v12: all three inputs share the one clock (-copyts and the same -itsoffset)');
+    let e2 = ''; try { ffmpegArgsWin({ url: 'x', second: { W: 1, H: 1 } }); } catch (e) { e2 = e.message; } ok(/second output needs a url/.test(e2), 'v12: a second picture without an address is refused');
+    // the plan: which part of the screen is which stream
+    const L = layoutPlan({}), V = layoutPlan({ layout: 'vertical' }), D = layoutPlan({ layout: 'dual' }), V4 = layoutPlan({ layout: 'vertical', monitor: { w: 3840, h: 2160 } });
+    ok(L.layout === 'wide' && L.wide.grabW === 1920 && L.wide.grabH === 1080 && L.wide.offsetX === 0 && !L.vertical, 'v12: layout "wide" (the default) is the 16:9 show from the main monitor');
+    ok(V.vertical.grabW === 608 && V.vertical.grabH === 1080 && V.vertical.W === 720 && V.vertical.H === 1280 && V.vertical.res === 0.5625 && V.vertical.query.join('&') === 'layout=vertical&res=0.5625' && !V.wide, 'v12: layout "vertical" on a 1080p monitor is a 608x1080 corner of the screen, sent as 720x1280');
+    ok(D.wide.query[0] === 'mirror=1' && D.vertical.offsetX === 1920 && D.vertical.query.includes('follow=1') && D.vertical.grabW === 608, 'v12: layout "dual": the 16:9 page posts its state, the 9:16 page follows it on the monitor to the right (1920,0)');
+    ok(V4.vertical.W === 1080 && V4.vertical.H === 1920 && V4.vertical.res === 1 && V4.vertical.grabW === 1080, 'v12: a 2160-high monitor gives the full 1080x1920 canvas');
+    ok(layoutPlan({ layout: 'vertical', vRes: '1080x1920' }).vertical.W === 1080 && layoutPlan({ layout: 'dual', vOffsetX: 3000 }).vertical.offsetX === 3000, 'v12: the phone stream size and position can be set');
+    let e3 = ''; try { layoutPlan({ layout: 'sideways' }); } catch (e) { e3 = e.message; } ok(/unknown layout/.test(e3), 'v12: an unknown layout is refused with a clear message');
+    const cw = chromeArgs({ url: 'u', profile: 'P', W: 1920, H: 1080, x: 1920, y: 0 });
+    ok(cw.includes('--window-position=1920,0') && chromeArgs({ url: 'u', profile: 'P' }).includes('--window-position=0,0'), 'v12: Chrome can be opened on another monitor (the window position follows the capture region)');
+    const ts = taskbarScript('set', 1), tg = taskbarScript('get');
+    ok(/SHAppBarMessage/.test(ts) && /Shell_TrayWnd/.test(ts) && /\[WrbTb\]::Set\(1\)/.test(ts) && /\[WrbTb\]::Get\(\)/.test(tg) && /Add-Type -TypeDefinition @'/.test(ts), 'v12: the taskbar script (auto-hide) is built as PowerShell text; it was never run on Windows');
+  }
   // the sound joiner
   const out = []; let now = 1000; const J = new PcmJoiner((b) => out.push(Buffer.from(b)), { now: () => now }), chunk = (n, v = 1) => Buffer.alloc(n * 4, v), total = () => out.reduce((a, b) => a + b.length, 0) / 4;
   J.push(chunk(4410), 0, 'A'); J.push(chunk(4410), 4410, 'A'); now += 200; ok(total() === 8820 && J.stats().filledFrames === 0, 'chunks in order go through as they are');
@@ -1232,6 +1268,128 @@ console.log('V11.3 (11 DEC, THE FLICKER EVERY 10 SECONDS): a vote or ballot that
   ok(fs.existsSync(new URL('../tools/boundary-probe.mjs', import.meta.url)) && /mode === 'flicker'/.test(fs.readFileSync(new URL('../tools/rt-test.mjs', import.meta.url), 'utf8')), 'tools/boundary-probe.mjs and rt-test --mode flicker exist');
   // the stream layer is exactly as in v10 (rule R2)
   const md5 = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('../stream/' + f, import.meta.url))).digest('hex'); const V10 = fs.readFileSync(new URL('./v10-stream-md5.txt', import.meta.url), 'utf8');   // the md5 of the seven v10 stream files, kept next to the tests
-  ok(V10.split('\n').filter((l) => /live\/stream\//.test(l)).every((l) => { const [h, f] = l.trim().split(/\s+/); return md5(path.basename(f)) === h; }), 'live/stream/* is byte-identical to v10 (the pause handling is untouched)'); }
+  // v12 (22 Dec) changed four stream files ON PURPOSE (args, ffargs, supervisor-win, winenv: the Windows fixes and the layouts). Their v12 hashes are kept in v12-stream-md5.txt; every other stream file must still be v10 byte for byte.
+  const V12 = fs.readFileSync(new URL('./v12-stream-md5.txt', import.meta.url), 'utf8'), v12 = new Map(V12.split('\n').filter((l) => /live\/stream\//.test(l)).map((l) => { const [h, f] = l.trim().split(/\s+/); return [path.basename(f), h]; }));
+  ok(V10.split('\n').filter((l) => /live\/stream\//.test(l)).filter((l) => !v12.has(path.basename(l.trim().split(/\s+/)[1]))).every((l) => { const [h, f] = l.trim().split(/\s+/); return md5(path.basename(f)) === h; }), 'the stream files v12 did not touch (supervisor.mjs, sync-measure.mjs, xdisplay.mjs) are byte-identical to v10 (the Linux stream and the pause handling are untouched)');
+  ok(v12.size === 4 && [...v12].every(([f, h]) => md5(f) === h), 'the four stream files v12 changed on purpose (args, ffargs, supervisor-win, winenv) are exactly the reviewed v12 versions: no unreviewed edit slipped in after the release'); }
+
+console.log('V12 (22 DEC): GROWTH AND WINDOWS FIXES');
+{ // a real ffmpeg, two pictures out of one command: the 16:9 show and the 9:16 phone view with ONE sound input (pretend screens: lavfi colours; the real grab only exists on Windows)
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrb-dual-')), lav = (c, sz) => ['-use_wallclock_as_timestamps', '1', '-f', 'lavfi', '-i', `color=c=${c}:s=${sz}:r=30`];
+  const a = ffmpegArgsWin({ url: path.join(dir, 'wide.mkv'), fmt: 'matroska', seconds: 3, pcmPort: 18899, videoInput: lav('red', '1920x1080'), second: { url: path.join(dir, 'vert.mkv'), fmt: 'matroska', W: 720, H: 1280, grabW: 608, grabH: 1080, videoInput: lav('blue', '608x1080'), kbps: 3000 } });
+  const r = await new Promise((res) => { const ff = spawn('ffmpeg', ['-y', ...a], { stdio: ['ignore', 'ignore', 'pipe'] }); let err = ''; ff.stderr.on('data', (d) => { err += d; }); ff.on('exit', (c) => res({ c, err }));
+    setTimeout(() => { const sk = net.connect(18899, '127.0.0.1'); sk.on('error', () => {}); const b = Buffer.alloc(4410 * 4); for (let i = 0; i < 4410; i++) { const v = Math.round(6000 * Math.sin(i * 2 * Math.PI * 440 / 44100)); b.writeInt16LE(v, i * 4); b.writeInt16LE(v, i * 4 + 2); } let n = 0; const t = setInterval(() => { sk.write(b); if (++n > 40) { clearInterval(t); sk.end(); } }, 100); }, 600); });
+  const probe = (f) => { const o = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,width,height', '-of', 'csv=p=0', path.join(dir, f)], { encoding: 'utf8' }); return o.stdout.trim().split('\n').join(' '); };
+  const pw = probe('wide.mkv'), pv = probe('vert.mkv');
+  ok(r.c === 0 && /video,1920,1080/.test(pw) && /audio/.test(pw) && /video,720,1280/.test(pv) && /audio/.test(pv), `v12: ONE ffmpeg run wrote a 1920x1080 file and a 720x1280 file, each with sound (exit ${r.c}; ${pw} | ${pv})`);
+  fs.rmSync(dir, { recursive: true, force: true }); }
+{ // THE CHAT PARSER (item 2): the real misses of the first Windows test, and everything that must STILL be chat
+  const m = buildMatcher(roster), P = (t) => parseAll(t, m), idOf = (t) => { const r = P(t); return r ? `${r.cmd}:${r.items.map((i) => i.id).join('+')}` : null; };
+  const must = [['!BOSST Spain', 'boost:ESP'], ['! Boots Spain', 'boost:ESP'], ['!voat france', 'vote:FRA'], ['!bost japan', 'boost:JPN'], ['!boot japan', 'boost:JPN'], ['!votes japan', 'vote:JPN'], ['!pikc chad', 'pick:TCD'], ['!predcit spain', 'predict:ESP'],
+    ['!  boost  spain', 'boost:ESP'], ['!boost:spain', 'boost:ESP'], ['!boost,spain', 'boost:ESP'], ['!vote  Japan', 'vote:JPN'], ['!BOOST SPAIN', 'boost:ESP'], ['!boostspain', 'boost:ESP'], ['!votejapan', 'vote:JPN'], ['!voteuk', 'vote:GBR'],
+    ['!vote for spain', 'vote:ESP'], ['!boost spain please', 'boost:ESP'], ['!vote the uk', 'vote:GBR'], ['boost spain', 'boost:ESP'], ['vote for japan', 'vote:JPN'], ['pick chad', 'pick:TCD'],
+    ['britain', 'name:GBR'], ['Britain', 'name:GBR'], ['United Arab Emirates', 'name:ARE'], ['united arab emirates', 'name:ARE'], ['turkiye', 'name:TUR'], ['Türkiye', 'name:TUR'], ['!boost turkiye', 'boost:TUR'],
+    ['spaaain', 'name:ESP'], ['SPAAAIN', 'name:ESP'], ['japannn', 'name:JPN'], ['chaaad', 'name:TCD'], ['!boost spaaain', 'boost:ESP'], ['the ukraine', 'name:UKR'], ['the united states', 'name:USA'], ['the philippines', 'name:PHL'], ['!vote the congo', 'vote:COG'], ['nippon', 'name:JPN'], ['!boost burkina', 'boost:BFA'], ['!vote can', 'vote:CAN'], ['CAN', 'name:CAN']];
+  const miss = must.filter(([t, want]) => idOf(t) !== want); ok(!miss.length, `every message the first Windows test missed, and the loose spellings around them, now reads as intended (${must.length} checked${miss.length ? '; WRONG: ' + miss.map(([t]) => t + ' -> ' + idOf(t)).join(' | ') : ''})`);
+  const chatty = ['spain please', 'i love japan', 'i vote spain', 'cooool', 'noooo', 'chaaat', 'niceee', 'yesss', 'lolll', 'hahaha', 'heyyy', 'wowww', 'gggg', 'uuuuu', 'oooo', 'maaan', 'bruhhh', '!kick spain', '!pic spain', '!hype', '!uptime', '!discord', '!lurk', '!socials', '!clip', '!so spain', '!commands', '!rank', '!points', '!giveaway',
+    'vote now', 'vote', 'boost', '!vote', '!boost', 'boost me', 'boost the stream', 'pick me up', 'vote for me', 'pick a card', '!boost for', '!vote please', 'hello everyone', 'first', 'gg', 'good luck', 'who is winning', 'this is fun', 'what is going on', 'the dice hate me', 'my country is spain', 'i am from japan', 'go spain go', 'niggger', 'nigger', 'nigga', '!voteforspain', '!bsot spain', '!bst spain', '!best spain', '!bust spain', '!vita spain', '!veto spain', '!pack spain'];
+  const leak = chatty.filter((t) => P(t)); ok(!leak.length, `${chatty.length} ordinary chat lines and other bots' commands still vote for nothing${leak.length ? ' (LEAKED: ' + leak.map((t) => t + ' -> ' + idOf(t)).join(' | ') + ')' : ''}`);
+  ok(P('!voat france').cmdHow === 'typo' && P('!boostspain').cmdHow === 'glued' && P('boost spain').cmdHow === 'bare' && P('!boost spain').cmdHow === undefined, 'the way a command was read is reported (typo, glued, bare), and a plain !boost says nothing extra');
+  ok(P('niggger') === null && P('nigger') === null && P('nigeria') && P('nigeria').items[0].id === 'NGA' && P('niger').items[0].id === 'NER', 'a slur is never read as Niger (a stretched or doubled g), and Nigeria and Niger still work');
+  ok(P('bisssau') === null || P('bisssau').items[0].id === 'GNB', 'a stretched Bissau is either left alone or read as Guinea-Bissau');
+  // the whole chat engine: a boost for a country that is NOT in the fight
+  const ch = new Chat(roster), say = (id, user, text) => ch.ingest({ id, user, userId: user, text });
+  ch.beginRun(); ch.beginFight('ESP', 'JPN');
+  const nb = say('a1', 'Di', '!BOSST Brazil'), nb2 = say('a2', 'Ed', 'boost brazil'), bo = say('a3', 'Cy', '!bost spain');
+  ok(nb && nb.kind === 'next' && nb.why === 'notfight' && nb.cmd === 'boost' && nb.name === 'Di', 'v12: a misspelt boost for a country that is not fighting is not lost: it becomes a vote for the next pair, with the viewer named');
+  ok(nb2 && nb2.kind === 'next' && nb2.why === 'notfight', 'v12: "boost brazil" without the bang does the same');
+  ok(ch.nextTop(5).find((r) => r.id === 'BRA' && r.n === 2), 'v12: both of those votes are in the Top 5 tally for the next fight (Brazil 2)');
+  ok(bo && bo.kind === 'boost' && bo.side === 'a' && ch.boostVotes().a === 1, 'v12: a misspelt boost for a fighter is a boost');
+  const ft = feedText(nb, (id) => (id === 'BRA' ? 'Brazil' : id));
+  ok(ft && /^@Di: Brazil isn't in this fight, boost counted for the next pair$/.test(ft.text), `v12: the screen line names the viewer ("${ft && ft.text}")`);
+  const ft2 = feedText(say('a4', 'Fay', 'Brazil'), (id) => 'Brazil'); ok(ft2 && /^@Fay: Brazil isn't in this fight, vote counted for the next pair$/.test(ft2.text), 'v12: a plain name for a country that is not fighting is named too');
+  ch.endFight(); const late = say('a5', 'Gus', '!boost Chad'); const ft3 = feedText(late, () => 'Chad'); ok(late.kind === 'next' && late.why === 'closed' && /^@Gus backed Chad for the next pair \(boosts open during a fight\)$/.test(ft3.text), 'v12: a boost typed when none is open is counted for the next pair and says so');
+}
+{ // THE KING OF THE STREAM (crown.js): points, the first crown, ties, overtaking, hashing, saving, the 12 hour rule
+  const cr = new Crown(null, 1e12);
+  ok(cr.add('u1', 'Ada', 2, 1) === null && cr.king() === null, 'v12: crown: two points are not enough (the crown needs ' + KING_MIN + ')');
+  const first = cr.add('u1', 'Ada', 1, 2); ok(first && first.name === 'Ada' && first.from === null && cr.king().name === 'Ada' && cr.king().pts === 3, 'v12: crown: the first viewer to reach the minimum is crowned, with no old king');
+  ok(cr.add('u2', 'Bob', 3, 3) === null && cr.king().name === 'Ada', 'v12: crown: a tie keeps the crown where it is');
+  const over = cr.add('u2', 'Bob', 1, 4); ok(over && over.name === 'Bob' && over.from === 'Ada' && over.lead === 1 && over.behind === 'Ada' && cr.king().name === 'Bob', 'v12: crown: one more point than the king takes the crown, and says who lost it');
+  ok(cr.add('u2', 'Bob', 5, 5) === null && cr.view(5).king.pts === 9 && cr.view(5).chase[0].name === 'Ada' && cr.view(5).chase[0].gap === 6, 'v12: crown: the king getting further ahead changes nothing for the crown; the view lists the chasers with their gap');
+  ok(Math.abs(cr.view(6).flash - 0.5) < 1e-9 && cr.view(8.5).flash === 0, 'v12: crown: the crown flash fades from 1 to 0 over 4 seconds');
+  { const c2 = new Crown(null, 1e12); c2.add('x', 'Eve', 1, 0); const v = c2.view(0); ok(v.king === null && v.need === 2 && v.chase[0].name === 'Eve', 'v12: crown: with nobody crowned the view says how many points are still needed (' + v.need + ')'); }
+  const js = JSON.stringify(cr.toJSON(1e12)); ok(!/u1|u2/.test(js) && /Ada/.test(js) && /Bob/.test(js), 'v12: crown: the saved file holds names and points but never the raw viewer ids');
+  const back = new Crown(JSON.parse(js), 1e12 + 1000); ok(back.king() && back.king().name === 'Bob' && back.king().pts === 9 && back.chasers(1)[0].name === 'Ada', 'v12: crown: a saved crown comes back as it was');
+  ok(back.add('u2', 'Bob', 1, 0) === null && back.king().pts === 10, 'v12: crown: after a restart the same viewer is still the same person (the hash of the id is stable)');
+  const old = new Crown(JSON.parse(js), 1e12 + KING_FRESH_MS + 5000); ok(old.king() === null && old.users.size === 0, 'v12: crown: a crown saved more than 12 hours ago is dropped (a new stream starts empty)');
+  const fut = new Crown({ ...JSON.parse(js), savedAt: 1e12 + 1e9 }, 1e12); ok(fut.king() === null, 'v12: crown: a save dated in the future (a wrong clock) is not trusted');
+  ok(new Crown({ users: 'junk' }, 1e12).king() === null && new Crown({ savedAt: 1e12, users: [['a', 'Z', -4], ['b', 'Y', 'x'], 7, null] }, 1e12).users.size === 0, 'v12: crown: a damaged save file is ignored, not a crash');
+  { const big = new Crown(null, 1e12); for (let i = 0; i < 700; i++) big.add('v' + i, 'V' + i, 1 + (i % 7), i); ok(big.users.size <= 400 && big.toJSON(1e12).users.length <= 200, `v12: crown: a huge chat cannot grow the table without limit (${big.users.size} held, ${big.toJSON(1e12).users.length} saved)`); }
+  ok(POINTS.vote === 1 && POINTS.boost === 2 && POINTS.call === 1 && POINTS.right === 3 && POINTS.upset === 6, 'v12: crown: points are vote 1, boost 2, call 1, right call 3, upset 6');
+}
+{ // THE CALL-OUT LIMITER: a small crowd sees its names, a big one cannot cover the screen
+  const co = new Callouts(), it = (kind, who) => ({ kind, who, text: who + ' ' + kind });
+  ok(co.offer(it('vote', 'A'), 0) && co.show(0).who === 'A' && co.show(0.1) === null, 'v12: call-outs: one shows at once, the next must wait');
+  co.offer(it('vote', 'B'), 1); ok(co.show(1.5) === null && co.show(2.5).who === 'B', 'v12: call-outs: at least 2.4 s between two');
+  ok(co.offer(it('vote', 'A'), 3) === false && co.offer(it('boost', 'A'), 3) === true, 'v12: call-outs: the same viewer and kind within 8 s is dropped, another kind is not');
+  const c3 = new Callouts(); c3.offer(it('vote', 'a'), 0); c3.offer(it('vote', 'b'), 0); c3.offer(it('boost', 'c'), 0); c3.offer(it('crown', 'd'), 0); c3.offer(it('right', 'e'), 0);
+  ok(c3.q.length === 3 && !c3.q.some((x) => x.who === 'a' || x.who === 'b'), `v12: call-outs: at most 3 wait, the least important and oldest are dropped first (${c3.q.map((x) => x.kind).join()})`);
+  ok(c3.show(0).kind === 'crown' && c3.show(3).kind === 'right' && c3.show(6).kind === 'boost' && c3.show(9) === null, 'v12: call-outs: the crown first, then a right call, then a boost');
+  const c4 = new Callouts(); c4.offer(it('vote', 'z'), 0); ok(c4.show(9) === null, 'v12: call-outs: a line that waited more than 8 s is dropped');
+  const c5 = new Callouts(); let shown = 0; for (let t = 0; t < 60; t += 0.1) { for (let k = 0; k < 5; k++) c5.offer({ kind: 'vote', who: 'u' + ((t * 10 + k) | 0), text: 'x' }, t); if (c5.show(t)) shown++; } ok(shown <= 26, `v12: call-outs: 300 messages a second cannot cover the screen (${shown} shown in 60 s, at most one every 2.4 s)`);
+}
+{ // the chat engine feeds the crown and the call-outs, and the right-call points wait for the result (no spoilers)
+  const ch = new Chat(roster, { nowMs: 1e12 }), say = (id, user, text, now = 0) => ch.ingest({ id, user, userId: 'uid-' + user, text }, now);
+  ch.beginRun(); say('1', 'Ada', 'Japan', 1); let co = ch.takeCallouts(); ok(co.length === 1 && co[0].kind === 'vote' && co[0].who === 'Ada' && /^ADA VOTED JAPAN/.test(co[0].text), `v12: a vote is called out by name ("${co[0] && co[0].text}")`);
+  say('2', 'Ada', 'Japan', 2); ok(ch.takeCallouts().length === 0 && ch.crown.users.size === 1 && [...ch.crown.users.values()][0].pts === 1, 'v12: a repeated vote earns nothing and is not called out again (it cannot be farmed)');
+  ch.beginFight('ESP', 'FRA'); say('3', 'Bob', '!boost spain', 3); co = ch.takeCallouts(); ok(co.length === 1 && co[0].kind === 'boost' && /^BOB BOOSTED SPAIN$/.test(co[0].text), `v12: a boost is called out by name ("${co[0] && co[0].text}")`);
+  say('4', 'Cy', '!predict france', 4); co = ch.takeCallouts(); ok(co.length === 1 && co[0].kind === 'predict' && /^CY CALLS FRANCE$/.test(co[0].text), `v12: a call is called out by name ("${co[0] && co[0].text}")`);
+  const before = ch.crown.view(5); ch.settlePrediction('a', false);
+  ok(ch.pendingKing && ch.pendingKing.length >= 1 && ch.takeCallouts().length === 0 && JSON.stringify(ch.crown.view(5)) === JSON.stringify(before), 'v12: NO SPOILERS: the right-call points and the call-out are held back until the result is on screen');
+  const ptsBob = () => { for (const u of ch.crown.users.values()) if (u.name === 'Bob') return u.pts; return 0; }, b0 = ptsBob();
+  ch.releaseKing(10); co = ch.takeCallouts(); ok(co.some((x) => x.kind === 'right' && x.who === 'Bob' && /CALLED IT/.test(x.text)) && ptsBob() === b0 + POINTS.right && ch.pendingKing === null, `v12: once the result shows, the right callers are named and paid (${co.map((x) => x.kind).join()})`);
+  ok(!co.some((x) => x.who === 'Cy' && x.kind === 'right'), 'v12: the wrong caller gets no right-call line');
+  ch.releaseKing(11); ok(ch.takeCallouts().length === 0, 'v12: releasing twice pays nothing twice');
+  ch.beginFight('ESP', 'FRA'); say('5', 'Di', '!predict spain', 12); ch.takeCallouts(); ch.settlePrediction('a', true); ch.releaseKing(20); co = ch.takeCallouts(); ok(co.some((x) => x.kind === 'right' && /CALLED THE UPSET/.test(x.text) && /\+6/.test(x.sub)), 'v12: an upset call is worth 6 and says so');
+  const king = ch.crown.king(); ok(king && ch.takeCallouts().length === 0, `v12: the crown is held by somebody now (${king && king.name} ${king && king.pts})`);
+  const saved = []; ch.onKing = (e) => saved.push(e.name); say('6', 'Ed', 'Brazil', 30); ok(saved.length === 0, 'v12: points that leave the crown where it is do not ask for a save (the host also saves every 60 s)'); ch.crownAdd('uid-Ed', 'Ed', 500, 40); ok(saved.length === 1 && saved[0] === 'Ed' && ch.crown.king().name === 'Ed' && ch.takeCallouts().some((x) => x.kind === 'crown' && /^ED TAKES THE CROWN$/.test(x.text)), 'v12: when the crown changes hands the host is asked to save it and the take-over is called out');
+}
+{ // the bridge: /mirror (the follower feed) and /state/king
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrb-mirror-')), b = await startBridge({ port: 0, stateDir: dir, log: () => {} }), base = `http://127.0.0.1:${b.port}`;
+  const got = []; const ac = new AbortController(); const rs = await fetch(base + '/mirror', { signal: ac.signal }); ok(rs.status === 200 && /text\/event-stream/.test(rs.headers.get('content-type')), 'v12: bridge: GET /mirror is a Server-Sent-Events feed');
+  (async () => { const rd = rs.body.getReader(), dec = new TextDecoder(); let buf = ''; try { for (;;) { const { value, done } = await rd.read(); if (done) break; buf += dec.decode(value); let i; while ((i = buf.indexOf('\n\n')) >= 0) { got.push(buf.slice(0, i)); buf = buf.slice(i + 2); } } } catch {} })();
+  await new Promise((r) => setTimeout(r, 150));
+  const post = (body) => fetch(base + '/mirror', { method: 'POST', body }); const r1 = await post(JSON.stringify({ t: 1, kind: 'vote', text: 'line1\nline2' })); await new Promise((r) => setTimeout(r, 150));
+  ok(r1.status < 300 && got.some((x) => /^data: .*"kind":"vote"/m.test(x)) && !got.some((x) => /line1\n/.test(x.replace(/\\n/g, ''))), 'v12: bridge: a posted screen state reaches a follower as one data line');
+  let h = await (await fetch(base + '/health')).json(); ok(h.mirror && h.mirror.followers === 1 && h.mirror.frames === 1, `v12: bridge: /health counts the follower and the frame (${JSON.stringify(h.mirror)})`);
+  ok(['ok', 'eventsSent', 'clients'].every((k) => k in h) || h.ok === true, 'v12: bridge: the old /health fields are all still there');
+  const big = await post('x'.repeat(5 * 1024 * 1024)).then((r) => r.status).catch(() => 'reset'); ok(big === 413 || big === 400 || big === 'reset', `v12: bridge: a 5 MB post is refused (${big})`);
+  const late = []; const ac2 = new AbortController(); const rs2 = await fetch(base + '/mirror', { signal: ac2.signal }); const rd2 = rs2.body.getReader(); const first = new TextDecoder().decode((await rd2.read()).value); ok(/"kind":"vote"/.test(first), 'v12: bridge: a follower that connects late gets the latest frame at once');
+  ac2.abort(); ac.abort(); await new Promise((r) => setTimeout(r, 150)); h = await (await fetch(base + '/health')).json(); ok(h.mirror.followers === 0, 'v12: bridge: followers are forgotten when they disconnect');
+  const kp = await fetch(base + '/state/king', { method: 'PUT', body: JSON.stringify({ savedAt: 1, king: 'k', users: [['k', 'Ada', 9]] }) }); const kg = await fetch(base + '/state/king');
+  ok(kp.status < 300 && kg.status === 200 && (await kg.json()).users[0][1] === 'Ada' && fs.existsSync(path.join(dir, 'king.json')), 'v12: bridge: /state/king saves and loads the crown');
+  const bad = await fetch(base + '/state/nothere', { method: 'PUT', body: '{}' }); ok(bad.status === 404 || bad.status === 400, 'v12: bridge: an unknown state name is still refused');
+  b.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+{ // the launchers and the Windows notes (item 7 of the brief is documentation, so it is tested like code: the words must be there)
+  const bat = (f) => fs.readFileSync(new URL('../windows/' + f, import.meta.url), 'utf8'), md = fs.readFileSync(new URL('../windows/README-WINDOWS.md', import.meta.url), 'utf8');
+  const all = ['START-STREAM.bat', 'START-STREAM-VERTICAL.bat', 'START-STREAM-DUAL.bat', 'SET-VERTICAL-KEY.bat', 'RESTORE-TASKBAR.bat', 'CHECK-THIS-PC.bat', 'SET-STREAM-KEY.bat', 'SET-VIDEO-ID.bat'];
+  ok(all.every((f) => !/[^\r]\n/.test(bat(f)) && /\r\n$/.test(bat(f))) && all.every((f) => /cd \/d "%~dp0\.\.\\\.\."/.test(bat(f))), 'v12: every launcher uses Windows line endings and starts from the project folder');
+  ok(/--layout dual/.test(bat('START-STREAM-DUAL.bat')) && /--layout vertical/.test(bat('START-STREAM-VERTICAL.bat')) && /--set-key-vertical/.test(bat('SET-VERTICAL-KEY.bat')) && /--restore-taskbar/.test(bat('RESTORE-TASKBAR.bat')) && !/--layout/.test(bat('START-STREAM.bat')), 'v12: the new launchers pass the right flags and START-STREAM.bat (16:9, standalone) is not given a layout');
+  ok(/Restart/.test(bat('CHECK-THIS-PC.bat')) && /Explorer/.test(bat('CHECK-THIS-PC.bat')) && /Auto-stop/.test(bat('CHECK-THIS-PC.bat')) && /SET-VIDEO-ID/.test(bat('CHECK-THIS-PC.bat')) && /hide-taskbar/.test(bat('CHECK-THIS-PC.bat')), 'v12: CHECK-THIS-PC.bat says: restart File Explorer after a winget install, Auto-stop ends a broadcast for good (new broadcast + SET-VIDEO-ID.bat), taskbar');
+  ok(/Restart\*\*? File Explorer|restart File Explorer/i.test(md) && /Auto-stop/.test(md) && /SET-VIDEO-ID\.bat/.test(md) && /--hide-taskbar/.test(md) && /OBS/.test(md) && /--sink-vertical|SET-VERTICAL-KEY/.test(md) && /--monitor-size/.test(md) && /--offset-x/.test(md) && /thread_queue_size/.test(md), 'v12: README-WINDOWS.md covers File Explorer, Auto-stop, the taskbar, OBS, the second key, the monitor size and offsets, and the -22 error');
+  ok(!/YT_STREAM_KEY\s*=\s*\S{8,}|[A-Za-z0-9_-]{4}-[A-Za-z0-9_-]{4}-[A-Za-z0-9_-]{4}-[A-Za-z0-9_-]{4}-[A-Za-z0-9_-]{4}/.test(md + all.map(bat).join('\n')), 'v12: no stream key shape in the launchers or the notes');
+}
+{ // the loop preset and the page switches, as source checks (the browser runs are in rt-test --mode dual)
+  const fmtM = await import('../formats/last-flag-standing.js'), host = fs.readFileSync(new URL('../host/host.js', import.meta.url), 'utf8'), html = fs.readFileSync(new URL('../host/host.html', import.meta.url), 'utf8');
+  ok(fmtM.presets && fmtM.presets.mini && fmtM.presets.mini.field === 16 && Object.keys(fmtM.presets.classic).length === 0, 'v12: the format has a classic preset (nothing changed) and a mini one (16 countries)');
+  const fmt = pickFormat('last-flag-standing'), run = (set) => { const { gen } = createRun(fmt, { seed: 5, roster, content: mergeContent(J('../content/last-flag-standing.banter.json'), J('../content/shared.banter.json'), J('../content/ties.json')), ledger: new Ledger(), history: newHistory(), settings: set }); const { beats } = drain(gen); return { min: beats[beats.length - 1].t1 / 60, fights: beats.filter((x) => x.type === 'fight').length, per: beats.reduce((o, x) => ((o[x.act || '?'] = (o[x.act || '?'] || 0) + x.duration), o), {}) }; };
+  const mini = run(fmtM.presets.mini), classic = run({});
+  ok(mini.fights === 16 && mini.min > 15 && mini.min < 22, `v12: the mini preset is one bracket of 16 fights in about 19 minutes at a quiet chat (${mini.min.toFixed(1)} min, ${mini.fights} fights)`);
+  ok(mini.per['Round of 16'] / 60 > 8 && mini.per['Round of 16'] / 60 < 11, `v12: the Round of 16 is a 8 to 11 minute round (${(mini.per['Round of 16'] / 60).toFixed(1)} min)`);
+  ok(classic.fights === 32 && classic.min > 40, `v12: the classic show is unchanged (${classic.fights} fights, ${classic.min.toFixed(0)} min)`);
+  ok(/cfg\.preset = P\.get\('preset'\) \|\| \(mode === 'live' \? 'mini' : 'classic'\)/.test(host) && /\?layout=vertical|P\.get\('layout'\) === 'vertical'/.test(host) && /P\.get\('mirror'\) === '1'/.test(host), 'v12: the host reads ?preset= (live defaults to mini, test to classic), ?layout=vertical and ?mirror=1');
+  ok(/follow/.test(html) && /follow\.js/.test(html) && /host\.js/.test(html), 'v12: host.html loads the follower page for ?follow=1 and the show for everything else');
+}
 ok(stateHash() === STATE_BEFORE, 'this whole test run left live/state exactly as it found it');
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);

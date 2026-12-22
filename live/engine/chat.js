@@ -4,6 +4,7 @@
 // THANK-YOUS: donations (Super Chat / Super Sticker), new members, gifted memberships and new subscribers are queued here by the host (addThanks) and said by the balls in the vote section.
 // Only the cleaned display name is kept: no amounts, no messages. Queue order is by importance (big donation, donation, gift, member, subscribers); all waiting subscribers fold into ONE callout.
 import { Predictions } from './engage.js';
+import { Crown, POINTS } from './crown.js';
 export { norm, buildMatcher, parse, matchCountry, flagId, fuzzyId, editDistance } from './match.js';
 import { norm, parse, parseAll, buildMatcher } from './match.js';
 // display names: letters, digits, spaces and a few marks only, 24 characters at most, blocklist -> "Viewer"
@@ -107,10 +108,11 @@ class RunningTally {
 export class Chat {
   // boostTiers: the boost is set by the NET LEAD between the two sides, and the bigger tiers also need chat to be united (a share of everyone who voted).
   // A split chat cancels itself out: 30 v 20 is a lead of 10 but only 60 % united, so it earns +1, not +2.
-  constructor(roster, { cleanName = makeNameCleaner(), boostTiers = DEFAULT_TIERS, subSeen = [], thanks = [], maxQueue = 200 } = {}) {
+  constructor(roster, { cleanName = makeNameCleaner(), boostTiers = DEFAULT_TIERS, subSeen = [], thanks = [], maxQueue = 200, king = null, nowMs = Date.now() } = {}) {
     this.boostTiers = boostTiers; this.matcher = buildMatcher(roster); this.ids = new Set(roster.map((c) => c.id)); this.cleanName = cleanName;
     this.seen = new Set(); this.pool = null; this.carry = null; this.nextGame = false; this.hold = null; this.whyInfo = null; this.fightT = null; this.fightIds = null; this.nextT = null; this.elig = null; this.why = null;
     this.pred = new Predictions(); this.ballot = null; this.chatters = new Set(); this.welcomes = [];
+    this.names = new Map(roster.map((c) => [c.id, c.name])); this.crown = new Crown(king, nowMs); this.callouts = []; this.pendingKing = null; this.onKing = null;   // v12: the King of the Stream and the viewer call-outs (engine/crown.js)
     this.thanks = thanks.filter((x) => x && x.kind in THANK_KINDS).map((x) => ({ kind: x.kind, name: this.cleanName(x.name), big: !!x.big, gifts: x.gifts | 0 })).slice(0, maxQueue); this.thanksSeen = new Set(); this.subSeen = new Set(subSeen); this.maxQueue = maxQueue;
   }
   // ev = {id, kind:'donation'|'gift'|'member'|'sub', user, userId, big?, gifts?}  ->  the queued item | null (unknown kind, repeat, or a subscriber thanked before)
@@ -157,7 +159,35 @@ export class Chat {
   usePair(ids) { if (this.nextT) for (const id of ids) this.nextT.drop(id); }
   beginFight(a, b) { this.fightT = new Tally(); this.fightIds = [a, b]; this.pred.begin(a, b); }
   // the roll is done: score the calls made before it (the calls closed when the boost closed). -> { callers, right, names }
-  settlePrediction(winnerSide, upset) { return this.pred.settle(winnerSide, upset); }
+  // v12: the right callers earn crown points, but only when the result is on screen (the host calls releaseKing 0.6 s after it): the crown must not give the winner away before the roll
+  settlePrediction(winnerSide, upset) { const r = this.pred.settle(winnerSide, upset); if (r.winners && r.winners.length) this.pendingKing = (this.pendingKing || []).concat(r.winners.map((w) => ({ uid: w.uid, name: w.name, pts: upset ? POINTS.upset : POINTS.right, upset: !!upset }))); return r; }
+  releaseKing(now = 0) {
+    const list = this.pendingKing; this.pendingKing = null; if (!list) return;
+    for (const w of list) { this.pushCallout({ kind: 'right', who: w.name, text: `${w.name.toUpperCase()} CALLED ${w.upset ? 'THE UPSET' : 'IT'}`, sub: `+${w.pts} CROWN POINTS` }); this.crownAdd(w.uid, w.name, w.pts, now); }
+  }
+  pushCallout(c) { this.callouts.push(c); if (this.callouts.length > 30) this.callouts.shift(); }
+  takeCallouts() { const c = this.callouts; this.callouts = []; return c; }
+  crownAdd(uid, name, pts, now) {
+    const ev = this.crown.add(uid, name, pts, now);
+    if (ev) { this.pushCallout({ kind: 'crown', who: ev.name, text: `${ev.name.toUpperCase()} TAKES THE CROWN`, sub: ev.from ? `${ev.pts} PTS, ${ev.lead} AHEAD OF ${String(ev.behind || ev.from).toUpperCase()}` : `FIRST KING OF THE STREAM, ${ev.pts} PTS` }); if (this.onKing) this.onKing(ev); }
+    return ev;
+  }
+  // what a message that counted is worth to the crown, and the call-out line for it (see crown.js for the points). r = what ingest0 returned.
+  noteKing(r, uid, now) {
+    const C = (id) => String(this.names.get(id) || id).toUpperCase(), W = String(r.name || 'Viewer').toUpperCase(); let pts = 0;
+    switch (r.kind) {
+      case 'next': {
+        if (r.r === 'new' || r.r === 'multi') pts = POINTS.vote;
+        if (r.r !== 'same') { const nf = r.why === 'notfight', boost = r.cmd === 'boost';
+          this.pushCallout({ kind: nf && boost ? 'boost' : 'vote', who: r.name, text: `${W} ${nf && boost ? 'BOOSTED' : r.r === 'move' ? 'SWITCHED TO' : 'VOTED'} ${C(r.id)}${r.ids && r.ids.length > 1 ? ` +${r.ids.length - 1}` : ''}`, sub: nf ? 'NOT IN THIS FIGHT: COUNTED FOR THE NEXT PAIR' : r.why === 'closed' && boost ? 'BOOSTS OPEN DURING A FIGHT' : null }); }
+        break; }
+      case 'boost': if (r.r === 'new') pts = POINTS.boost; if (r.r !== 'same') this.pushCallout({ kind: 'boost', who: r.name, text: `${W} ${r.r === 'move' ? 'SWITCHED THE BOOST TO' : 'BOOSTED'} ${C(r.id)}` }); break;
+      case 'predict': if (r.fresh) { pts = POINTS.call; this.pushCallout({ kind: 'predict', who: r.name, text: `${W} CALLS ${C(r.id)}` }); } break;
+      case 'chaos': case 'revive': if (r.r === 'new') pts = POINTS.vote; break;
+      default: break;
+    }
+    if (pts) { const ev = this.crownAdd(uid, r.name, pts, now); if (ev) r.crown = ev; }
+  }
   // BALLOTS: a short vote between fights. 'chaos' = type 1, 2 or 3 (keys); 'revive' = type the name of a knocked-out country (cand = the ids that may come back)
   beginBallot(kind, { keys = [], cand = [] } = {}) { this.ballot = { kind, keys: keys.map(String), cand: new Set(cand), tally: new Tally() }; }
   ballotTop(k = 5) { return this.ballot ? this.ballot.tally.top(k) : []; }
@@ -176,7 +206,7 @@ export class Chat {
   // Every message that means something gives back what it did, so the host can show it ("Germany +1 from @Ada"): { kind, id, name, r: 'new'|'move'|'same', n, from?, why? }. Anything else is ignored and never shown.
   // now = seconds on the show clock, used by the spam guard when the message carries no time of its own (YouTube messages do: ev.ts, in ms)
   uidOf(ev) { return ev ? (ev.userId || ev.user || ev.id) : undefined; }                       // the viewer a message came from (the feed rate-limits per viewer, even for messages that mean nothing)
-  ingest(ev, now = null) { const r = this.ingest0(ev, now); if (r && ev) r.uid = this.uidOf(ev); return r; }
+  ingest(ev, now = null) { const r = this.ingest0(ev, now); if (r && ev) { r.uid = this.uidOf(ev); this.noteKing(r, r.uid, Number.isFinite(now) ? now : 0); } return r; }
   ingest0(ev, now = null) {
     if (!ev || ev.id == null || this.seen.has(ev.id)) return null;
     this.seen.add(ev.id); if (this.seen.size > 5000) this.seen.delete(this.seen.values().next().value);
@@ -190,7 +220,7 @@ export class Chat {
     const pa = parseAll(text, this.matcher); if (!pa) return null;
     const p = { cmd: pa.cmd, id: pa.items[0].id, how: pa.items[0].how };         // the first country of the message: the boost, the call and the ballots read only this one
     const side = this.fightT ? (p.id === this.fightIds[0] ? 'a' : p.id === this.fightIds[1] ? 'b' : null) : null, boostWord = p.cmd === 'boost' || p.cmd === 'name';
-    if (p.cmd === 'predict' && side) { this.pred.add(uid, name, side); return { kind: 'predict', id: p.id, name, side, how: p.how }; }
+    if (p.cmd === 'predict' && side) { const fresh = this.pred.add(uid, name, side); return { kind: 'predict', id: p.id, name, side, how: p.how, fresh }; }
     // during the boost window a fighter's name (or !boost) is a boost for that side; the latest boost counts, and it is also the call for the winner
     if (this.fightT && side && boostWord) { const r = this.fightT.vote(uid, name, side); this.pred.add(uid, name, side); return { kind: 'boost', id: p.id, name, side, r: r.r, n: this.fightT.n(side), from: r.from, how: p.how }; }
     // anything else is a vote for the next pair. A name that is not in the fight on screen still counts, for the next one. A message may name up to 3 DISTINCT countries (v11): each pickable one gets +1.
@@ -207,7 +237,7 @@ export class Chat {
       const t = Number.isFinite(ev.ts) ? ev.ts / 1000 : Number.isFinite(now) ? now : null, r = this.nextT.voteMany(uid, name, votable.map((v) => v.id), t);
       if (r.r === 'wait') return { kind: 'wait', id: votable[0].id, name };   // too soon after this viewer's last counted vote: not counted, not shown
       const vis = votable.filter((v) => !this.isHeld(v.id)); if (!vis.length) return null;   // counted silently (a fighter during the roll)
-      return { kind: 'next', id: vis[0].id, ids: vis.map((v) => v.id), name, r: vis.length > 1 ? 'multi' : r.r === 'multi' ? 'new' : r.r, n: r.ns[vis[0].id], from: r.from, why, how: vis[0].how, game: !!this.nextGame };
+      return { kind: 'next', id: vis[0].id, ids: vis.map((v) => v.id), name, r: vis.length > 1 ? 'multi' : r.r === 'multi' ? 'new' : r.r, n: r.ns[vis[0].id], from: r.from, why, how: vis[0].how, game: !!this.nextGame, cmd: p.cmd };   // v12: cmd lets the screen say "@Ada: France isn't in this fight" for a boost, and "boosts open during a fight" for one typed too late
     }
     return null;
   }

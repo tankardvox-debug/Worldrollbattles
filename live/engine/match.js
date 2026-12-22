@@ -5,6 +5,14 @@
 //      EVERY code the screen shows can be typed. The few codes that are also ordinary English words (CAN, DOM, ARE, PER, MAR...) are read when typed in CAPITALS exactly as shown, or after !vote ("!vote can").
 //   4. a near miss ("Germeny", "Phillipines", "Austrailia"): one edit on names of 5 to 8 letters, two on longer ones,
 //      the same first letter, ONE country at the best distance, and never an ordinary word ("male" is not Mali)  -> how: 'fuzzy'
+//   5. (v12) a stretched spelling ("spaaain", "japannn", "chaaad"): a run of three or more of one letter is squeezed back, and the result must be a real NAME of 4 letters or more (never a code), so "cooool" is not Colombia   -> how: 'stretch'
+//   6. (v12) leading "the" ("the ukraine", "the united states", "the philippines") and a few more names people really type ("nippon", "burkina", "oz")
+// COMMANDS (v12, from the real chat logs of 12, 16 and 17 Dec, where 10 to 40 % of the messages were ignored): !vote !boost !pick !predict !revive are read with
+//   * loose spacing: "! boost spain", "!  vote   japan", "!boost:spain", "!vote,japan", "!BOOST Spain"
+//   * a one-letter typo in the command: "!bosst", "!voat", "!bost", "!boots", "!votes" (same first letter; ONE edit; two for the 7 letters of predict), never another word
+//   * the country stuck on: "!boostspain", "!votejapan"
+//   * a polite word: "!vote for spain", "!boost spain please"
+//   * the command word without the bang, when it is the whole message: "boost spain", "vote for japan"  (vote, boost and pick only)
 // Only a message that is nothing but the country (or "!vote <country>") is read, so ordinary chat can never vote by accident.
 export const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -15,6 +23,13 @@ const NICK = {
   czech: 'CZE', siam: 'THA', ceylon: 'LKA', 'the netherlands': 'NLD', nederland: 'NLD', espana: 'ESP', italia: 'ITA', polska: 'POL', sverige: 'SWE', norge: 'NOR', osterreich: 'AUT', schweiz: 'CHE', suisse: 'CHE',
   'new zeland': 'NZL', 'the gambia': 'GMB', 'the bahamas': 'BHS', 'north macedonia': 'MKD', 'timor': 'TLS', 'st vincent and the grenadines': 'VCT', 'antigua and barbuda': 'ATG', 'trinidad': 'TTO', 'tobago': 'TTO',
 };
+// v12: more names people really type, each pointing at exactly one country (only added when the country is in the roster, and never over a name the roster already has)
+const MORE = {
+  'united kingdom of great britain': 'GBR', 
+  'united states of america': 'USA', 'united states america': 'USA', murica: 'USA', oz: 'AUS', straya: 'AUS', aotearoa: 'NZL', nippon: 'JPN', nihon: 'JPN', bharat: 'IND', hellas: 'GRC', burkina: 'BFA', 'upper volta': 'BFA',
+  'rep of congo': 'COG', 'congo republic': 'COG', 'congo rep': 'COG', 'dem rep of congo': 'COD', 'dr of congo': 'COD', byelorussia: 'BLR', belorussia: 'BLR', pilipinas: 'PHL', 'cote divoire': 'CIV', 'ivory coast': 'CIV', 'sao tome and principe': 'STP',
+  'korea south': 'KOR', 'korea north': 'PRK', 'north korea dprk': 'PRK', 'bosnia herzegovina': 'BIH', 'bosnia and herzegovina': 'BIH', 'st kitts': 'KNA', 'st kitts and nevis': 'KNA', 'saint kitts': 'KNA', 'st lucia': 'LCA', 'trinidad and tobago': 'TTO',
+};
 // two-letter codes people really type, one country each (the rest, such as "is", "it", "no", "in", "de", "fr", are words in someone's language and are NOT read as countries)
 const CODE2 = ['au', 'br', 'ca', 'ch', 'cn', 'eg', 'gr', 'ie', 'jp', 'kr', 'mx', 'ng', 'nl', 'nz', 'ph', 'pl', 'pt', 'tr', 'ua', 'za'];
 // three-letter ISO codes that are ordinary English words are NOT read as countries
@@ -23,7 +38,7 @@ const STOP3 = new Set(['and', 'ago', 'arm', 'bra', 'can', 'com', 'dom', 'fin', '
 const STOP = new Set(['male', 'mail', 'child', 'cube', 'iron', 'pure', 'nice', 'hello', 'great', 'thanks', 'thank', 'lets', 'look', 'what', 'this', 'that', 'with', 'from', 'have', 'cool', 'good', 'nope', 'okay', 'haha', 'hahaha',
   'whales', 'real', 'game', 'dice', 'roll', 'vote', 'boost', 'next', 'fight', 'wins', 'lose', 'lost', 'gang', 'king', 'chat', 'stream', 'live', 'play', 'more', 'less', 'come', 'here', 'there', 'when', 'love', 'like', 'hate', 'fire',
   'fast', 'slow', 'again', 'quiet', 'noise', 'crazy', 'insane', 'chase', 'chose', 'peruse', 'cuban', 'iraqi', 'nigel', 'omen', 'omar', 'chill', 'chilli', 'chilly', 'frank', 'wales', 'swede', 'polar', 'lover', 'grease',
-  'greek', 'dutch', 'french', 'spanish', 'german', 'british', 'sudden', 'tonne', 'sweet', 'wheel', 'sword', 'lucky', 'first', 'final', 'round', 'ready', 'start', 'again', 'wrong', 'right', 'power', 'sorry']);
+  'nigger', 'niggers', 'niggas', 'nigga', 'greek', 'dutch', 'french', 'spanish', 'german', 'british', 'sudden', 'tonne', 'sweet', 'wheel', 'sword', 'lucky', 'first', 'final', 'round', 'ready', 'start', 'again', 'wrong', 'right', 'power', 'sorry']);
 
 // the best an edit distance can be: insert, delete, replace, swap two neighbours (the typos real fingers make)
 export function editDistance(a, b, cap = 3) {
@@ -45,6 +60,7 @@ export function buildMatcher(roster) {
   const m = new Map(), add = (alias, id) => { const k = norm(alias); if (k && !m.has(k)) m.set(k, id); }, ids = new Set(roster.map((c) => c.id));
   for (const c of roster) { add(c.name, c.id); for (const a of (c.aliases || [])) add(a, c.id); }
   const nick = new Map(); for (const [k, id] of Object.entries(NICK)) if (ids.has(id) && !m.has(k)) nick.set(k, id);
+  for (const [k, id] of Object.entries(MORE)) if (ids.has(id) && !m.has(k) && !nick.has(k)) nick.set(k, id);   // v12
   for (const c of roster) { const k = c.id.toLowerCase(); if (!STOP3.has(k) && !m.has(k) && !nick.has(k)) nick.set(k, c.id); }            // JPN, ESP, NZL, ...
   const stopCodes = new Map(); for (const c of roster) { const k = c.id.toLowerCase(); if (STOP3.has(k) && !m.has(k) && !nick.has(k)) stopCodes.set(k, c.id); }   // CAN, DOM, ARE...: only in CAPITALS, or after !vote
   const by2 = new Map(); for (const c of roster) if (c.iso2) by2.set(c.iso2.toLowerCase(), c.id);
@@ -89,7 +105,67 @@ export function matchCountry(body, matcher, { explicit = false } = {}) {
   if (!k) return null;
   const nk = matcher.nick && matcher.nick.get(k); if (nk) return { id: nk, how: 'code' };
   const sk = matcher.stopCodes && matcher.stopCodes.get(k); if (sk && (explicit || /^[A-Z]{3}$/.test(String(body).trim()))) return { id: sk, how: 'code' };   // the code as the screen shows it (DOM), or after !vote
+  if (/^the /.test(k)) { const k2 = k.slice(4), e2 = matcher.get(k2) || (matcher.nick && matcher.nick.get(k2)); if (e2) return { id: e2, how: 'exact' }; }   // v12: "the ukraine", "the united states", "the philippines"
+  const st = stretchId(body, matcher); if (st) return st;                                                                                           // v12: "spaaain", "japannn"
   const fz = fuzzyId(k, matcher); return fz ? { id: fz, how: 'fuzzy' } : null;
+}
+
+// v12: A STRETCHED SPELLING. A run of three or more of one letter ("spaaain", "chaaad", "japannn", "bisssau") is squeezed to one or two letters and looked up as a NAME (a name or alias of 4 letters or more, a nickname of 5 or more):
+// never a code and never a stop word, so "cooool" (col, Colombia), "noooo", "chaaat" and "niceee" read as chat. A word with a doubled g can never become Niger ("niggger").
+// It does not guess across a typo as well: "spaaian" is left to the near-miss reader, which already catches that.
+const RUN3 = /([a-z])\1{2,}/, RUN3G = /([a-z])\1{2,}/g;
+export function stretchId(body, matcher) {
+  const typed = norm(body); if (!RUN3.test(typed) || typed.length > 34 || typed.split(' ').length > 4) return null;
+  const runs = typed.match(RUN3G).length; if (runs > 3) return null;
+  const hits = new Set(); let n = 0;
+  for (let mask = 0; mask < (1 << runs) && n < 16; mask++, n++) {   // each run becomes 1 letter (bit 0) or 2 letters (bit 1)
+    let r = 0; const k = typed.replace(RUN3G, (_m, ch) => ch.repeat(((mask >> r++) & 1) + 1));
+    if (k.length < 4 || STOP.has(k)) continue;
+    const id = matcher.get(k) || (k.length >= 5 && matcher.nick && matcher.nick.get(k)); if (id) hits.add(id);
+  }
+  if (hits.size !== 1) return null; const id = [...hits][0];
+  if (id === 'NER' && /gg/.test(typed)) return null;
+  return { id, how: 'stretch' };
+}
+
+// THE COMMAND OF A MESSAGE (v12). -> { cmd, body, how } where how is 'exact' | 'typo' | 'glued' | 'bare', or null when the message does not start with a command (a plain country name is read as 'name' by the callers).
+// Pure. The country is NOT looked at here, so a message that is not a vote (nothing after the command, or chat) simply finds no country afterwards.
+export const COMMANDS = ['vote', 'boost', 'pick', 'predict', 'revive'];
+const BARE = ['vote', 'boost', 'pick'];                                   // the command word without a bang, only when it is the whole message ("boost spain")
+const LEAD_FILLER = /^(?:for|on|to|go|with)\b[\s:,]*/i, CMD_ALIAS = { voat: 'vote', vota: 'vote', vot: 'vote', pik: 'pick', pikc: 'pick' }, TAIL_FILLER = /[\s,!.]+(?:please|pls|plz|thanks|thx|ty|now|again|lol|haha|too)[\s!.]*$/i;
+const swapsTo = (a, b) => { for (let i = 0; i < a.length - 1; i++) if (a[i] !== a[i + 1] && a.slice(0, i) + a[i + 1] + a[i] + a.slice(i + 2) === b) return true; return false; };
+export function nearCommand(tok) {
+  tok = String(tok).toLowerCase(); if (CMD_ALIAS[tok]) return CMD_ALIAS[tok]; if (tok.length < 4 || tok.length > 9) return null;   // 3 letters is only read from the list above ("!pic" is a picture, not a pick)
+  let best = null;
+  for (const c of COMMANDS) {
+    if (tok[0] !== c[0] || Math.abs(tok.length - c.length) > 1) continue;
+    const cap = c.length >= 7 ? 2 : 1, d = editDistance(tok, c, cap);
+    if (d > cap) continue;
+    if (c.length === 4 && tok.length === 4 && !swapsTo(tok, c)) continue;   // a 4-letter command (vote, pick) is only read with a letter missing, one too many or two swapped: "!pack" and "!puck" are not "!pick"
+    if (!best || d < best.d) best = { c, d };
+  }
+  return best ? best.c : null;
+}
+// what follows the command: the separators, "for" and a polite word at the end are not part of the country
+export function cleanBody(body) {
+  let b = String(body).replace(/^[\s:;,=>\-–—.]+/, '');
+  for (let i = 0; i < 3; i++) { const m = b.match(LEAD_FILLER); if (!m) break; const r = b.slice(m[0].length); if (!norm(r)) break; b = r; }
+  for (let i = 0; i < 3; i++) { const r = b.replace(TAIL_FILLER, ''); if (r === b || !norm(r)) break; b = r; }
+  return b;
+}
+export function readCommand(text) {
+  const raw = String(text).trim();
+  let m = raw.match(/^!\s*([a-z]+)([\s\S]*)$/i);
+  if (m) {
+    const tok = m[1].toLowerCase(), rest = m[2];
+    if (COMMANDS.includes(tok)) return { cmd: tok, body: cleanBody(rest), how: 'exact' };
+    const near = nearCommand(tok); if (near) return { cmd: near, body: cleanBody(rest), how: 'typo' };
+    for (const c of COMMANDS) if (tok.length >= c.length + 2 && tok.startsWith(c)) return { cmd: c, body: cleanBody(tok.slice(c.length) + rest), how: 'glued' };   // "!boostspain", "!votejapan"
+    return null;
+  }
+  m = raw.match(/^(vote|boost|pick)\b([\s\S]*)$/i);
+  if (m && /^[\s:,]/.test(m[2]) && norm(m[2])) return { cmd: m[1].toLowerCase(), body: cleanBody(m[2]), how: 'bare' };
+  return null;
 }
 
 // MORE THAN ONE COUNTRY IN A MESSAGE (v11). "🇯🇵🇵🇪🇹🇩", "usa uk", "japan, peru and chad", "south africa & new zealand": every DISTINCT country counts once, in reading order, and the same country repeated counts once.
@@ -112,8 +188,8 @@ function pieces(body, matcher) {
   flush(); return out;
 }
 export function parseAll(text, matcher) {
-  const raw = String(text).trim(), m = raw.match(/^!(vote|boost|pick|predict|revive)\b/i), cmd = m ? m[1].toLowerCase() : 'name', body = m ? raw.slice(m[0].length) : raw;
-  const whole = matchCountry(body, matcher, { explicit: !!m }); if (whole) return { cmd, items: [{ id: whole.id, how: whole.how }] };
+  const raw = String(text).trim(), m = readCommand(raw), cmd = m ? m.cmd : 'name', body = m ? m.body : raw;
+  const whole = matchCountry(body, matcher, { explicit: !!m }); if (whole) return { cmd, items: [{ id: whole.id, how: whole.how }], ...(m && m.how !== 'exact' ? { cmdHow: m.how } : {}) };
   const ps = pieces(body, matcher); if (ps.length < 2 || ps.length > 12) return null;
   const items = []; let i = 0;
   while (i < ps.length) {
@@ -131,11 +207,11 @@ export function parseAll(text, matcher) {
     items.push({ id: hit.h.id, how: hit.h.how }); i += hit.len;
   }
   const seen = new Set(), uniq = items.filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true)));
-  return uniq.length ? { cmd, items: uniq } : null;
+  return uniq.length ? { cmd, items: uniq, ...(m && m.how !== 'exact' ? { cmdHow: m.how } : {}) } : null;
 }
 
 // "Spain" | "!vote Spain" | "!boost Spain" | "🇪🇸" | "Spian"  ->  { cmd: 'name'|'vote'|'boost'|..., id, how } | null
 export function parse(text, matcher) {
-  const raw = String(text).trim(), m = raw.match(/^!(vote|boost|pick|predict|revive)\b/i), hit = matchCountry(m ? raw.slice(m[0].length) : raw, matcher, { explicit: !!m });
-  return hit ? { cmd: m ? m[1].toLowerCase() : 'name', id: hit.id, how: hit.how } : null;
+  const raw = String(text).trim(), m = readCommand(raw), hit = matchCountry(m ? m.body : raw, matcher, { explicit: !!m });
+  return hit ? { cmd: m ? m.cmd : 'name', id: hit.id, how: hit.how } : null;
 }

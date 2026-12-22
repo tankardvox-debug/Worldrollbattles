@@ -2,7 +2,7 @@
 // so the same beat and the same local time always give the same picture. The stage never sees the rules; this file never draws.
 //   const v = new RunView({ roster });  v.add(beat) for each beat as the engine yields it;  v.stateAt(i, tl, ex)
 // tl = seconds into beat i; ex = { t (wall clock, only for idle float and flicker), seed, sub, board (LIVE top-5 vote rows), voters, boost (live boost tally),
-//   chatNote (a short warning while the chat is reconnecting), ballot (live ballot tally), preds (live top predictors), feed (chat feedback lines), toasts (welcomes), viewers (live count) }. Everything in ex is optional:
+//   king (v12: the King of the Stream crown, from Crown.view), callouts (v12: the viewer call-outs), chatNote (a short warning while the chat is reconnecting), ballot (live ballot tally), preds (live top predictors), feed (chat feedback lines), toasts (welcomes), viewers (live count) }. Everything in ex is optional:
 // without it the view falls back to the numbers the engine recorded in the beats, so a replay or a test render looks the same.
 //
 // PERMANENT ON SCREEN, every beat: S.band (the live TOP 5 next-fight vote board with its countdown, and the Top Predictors card), S.chrome (the next-fight timer in the
@@ -165,6 +165,7 @@ export class RunView {
     if (!fightish && b.type !== 'ballotResult') S.band.rows.forEach((r, k) => { if (!S.map.hot[r.id]) S.map.heat[r.id] = 1 - k * 0.16; });
     S.feed = (ex.feed || []).slice(-4);
     S.toasts = [...S.toasts, ...(ex.toasts || [])].slice(-3);
+    S.callouts = (ex.callouts || []).slice(-2);                                                    // v12: the big viewer call-outs ("ADA BOOSTED FRANCE"); ex.callouts = [{ kind, text, sub, a }]
     const vw = ex.viewers != null ? { n: ex.viewers, goal: (b.vw || sn.vw || {}).goal || null } : b.vw || sn.vw || null;
     S.chatNote = ex.chatNote ? { text: String(ex.chatNote) } : null;                              // "CHAT RECONNECTING": the bridge lost the YouTube chat and is trying again
     S.goalPill = vw && Number.isFinite(vw.n) ? { n: vw.n, goal: vw.goal ? { viewers: vw.goal.viewers, name: vw.goal.name } : null } : null;
@@ -201,7 +202,7 @@ export class RunView {
     let preds = ex.preds || b.pb || sn.pb || [];
     if (b.type === 'fight') preds = tl < b.resultAt + 0.3 ? b.pbPrev || [] : b.pb || [];     // the roll is not over: the new points must not give the result away
     const call = b.type === 'matchup' && left > 0.05;
-    return { kind: lobby ? 'lobby' : 'next', label: lobby ? 'OPENING VOTE' : 'NEXT FIGHT VOTE', title, closesLabel, hint, empty, rows, closes, card, voters: ex.voters ?? (b.type === 'vote' ? b.slots : null), preds: preds.slice(0, 3).map((p) => ({ name: p.name, points: p.points, correct: p.correct, made: p.made, ok: p.made == null || p.made >= MIN_CALLS })), call };   // ok: enough calls (3) to be the top predictor; the board greys out the rest
+    return { kind: lobby ? 'lobby' : 'next', label: lobby ? 'OPENING VOTE' : 'NEXT FIGHT VOTE', title, closesLabel, hint, empty, rows, closes, card, voters: ex.voters ?? (b.type === 'vote' ? b.slots : null), king: ex.king || null, preds: preds.slice(0, 3).map((p) => ({ name: p.name, points: p.points, correct: p.correct, made: p.made, ok: p.made == null || p.made >= MIN_CALLS })), call };   // ok: enough calls (3) to be the top predictor; the board greys out the rest
   }
 
   // The corner chrome: the run seed (proof each stream is a fresh run) and the countdown to the next thing a viewer would call a fight. It only uses what is already known

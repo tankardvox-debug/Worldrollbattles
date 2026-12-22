@@ -6,6 +6,8 @@
 //   flicker   v11.3 (11 Dec): plays the real host page with a pretend crowd that votes all the time (the two leaders keep changing) and records, for EVERY drawn frame, the panel alpha, the caption alpha and every host ball. It fails when, between two
 //             frames of the same kind of panel, the panel or the caption jumps by 0.3 or more in one frame, or a host ball that was standing there is gone / has jumped to another place in the next frame.
 //             This is the check the 'flicker every 10 seconds' slipped past: the other tests only measured how long a frame took to paint.
+//   dual      v12 (22 Dec): the 16:9 show page (?mirror=1) and the 9:16 follower page (?layout=vertical&follow=1) at once, against the real bridge: the follower draws the SAME show (call-outs, King, countdown) from /mirror;
+//             a vertical page on its own runs the whole show; the follower says STARTING when the show page stops posting; a viewer's name is called out on a vote and on a boost for a country that is not in the fight.
 //   bridge    sends chat votes and a donation through the bridge's /inject, checks the host got them, then reloads the page and checks the waiting thank-you survived the restart.
 // Uses a temporary state folder, so it never touches live/state.
 import fs from 'node:fs';
@@ -129,6 +131,35 @@ if (mode === 'realtime') {
   const gaps = a.beeps.slice(1).map((x, i) => x - a.beeps[i]); console.log(`   sync page: ${a.seconds.toFixed(1)} s of sound in ${a.waited.toFixed(1)} s, peak ${a.peak.toFixed(2)}, ${a.beeps.length} beeps, gaps ${gaps.map((g) => g.toFixed(2)).join(' ')}`);
   ok(a.seconds > a.waited - 2.5 && a.seconds < a.waited + 0.5, 'the page sends its sound continuously (nearly as many seconds of sound as seconds that passed)'); ok(a.beeps.length >= 5 && gaps.every((g) => Math.abs(g - 2) < 0.06), 'a beep every 2.00 s (the sync-test page)'); ok(a.peak > 0.4 && a.filled === 0, 'the beeps are loud and no gap had to be filled with silence');
   const b = await pcmIn('events=sim&seed=7&mutator=none&pcm=1&local=0', 9000); console.log(`   the show: ${b.seconds.toFixed(1)} s of sound, peak ${b.peak.toFixed(2)}`); ok(b.peak > 0.05 && b.peak < 1 && b.st.on && b.st.pcm && b.st.pcm.sent > 50 && !b.st.pcm.error, 'the real show sound goes through the tap (it is not silent, it does not clip), and the page counts what it sent');
+} else if (mode === 'dual') {
+  const errs = []; const watch = (pg, tag) => { pg.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push(tag + ' console: ' + m.text()); }); };
+  const secs = +(args.seconds || 40), post = (ev) => fetch(`${base}/inject`, { method: 'POST', body: JSON.stringify(ev) }).then((r) => r.json());
+  const ctx2 = await browser.newContext({ viewport: { width: 608, height: 1080 } }), fol = await ctx2.newPage(); watch(fol, 'follower'); watch(page, 'show');
+  // 1. the follower comes up BEFORE the show: it must say so, not crash, and the bridge must count it
+  await fol.goto(`${base}/live/host/host.html?layout=vertical&follow=1&res=0.5625`); await fol.waitForFunction(() => window.__ready === true, null, { timeout: 60000 }); await sleep(900);
+  let h = await (await fetch(`${base}/health`)).json(); ok(h.mirror && h.mirror.followers === 1, `the follower is connected to the bridge (${JSON.stringify(h.mirror)})`);
+  const size0 = await fol.evaluate(() => { const c = document.querySelector('canvas'); return c ? [c.width, c.height] : null; }); ok(size0 && size0[1] >= 1070 && size0[1] <= 1090 && size0[0] >= 600 && size0[0] <= 616, `the follower canvas is 1080 x 1920 times 0.5625 (${size0})`);
+  ok(await fol.evaluate(() => window.__follow.S === null), 'before the show posts anything the follower holds no state (it shows STARTING)');
+  // 2. the show starts: events come from the bridge, a pretend crowd also votes
+  await open('events=bridge&seed=5&mutator=none&mirror=1&lobby=60&crowd=1'); await sleep(1500);
+  await post({ type: 'chat', id: 'd1', user: 'Ada', userId: 'ada', text: '!vote Japan' }); await post({ type: 'chat', id: 'd2', user: 'Bob', userId: 'bob', text: '!BOSST Brazil' }); await post({ type: 'chat', id: 'd3', user: 'Cy', userId: 'cy', text: '! Boots spain' });
+  await sleep(secs * 1000);
+  h = await (await fetch(`${base}/health`)).json(); const m = h.mirror;
+  ok(m.followers === 1 && m.frames > 20, `the show posted frames to the follower (${m.frames} frames, ${m.skipped} skipped, last ${m.ageSeconds} s ago)`);
+  const f = await fol.evaluate(() => ({ ...window.__follow.stats, kind: window.__follow.S && window.__follow.S.kind, t: window.__follow.S && window.__follow.S.t, callouts: window.__follow.S ? (window.__follow.S.callouts || []).length : -1, feed: window.__follow.S ? (window.__follow.S.feed || []).length : -1, hasPanel: !!(window.__follow.S && window.__follow.S.panel) }));
+  ok(f.messages > 100 && f.errors === 0 && f.hasPanel, `the follower drew the show's state (${f.messages} messages, ${f.frames} frames, ${f.errors} errors, screen kind ${f.kind})`);
+  const sh = await stats(); ok(sh.errors === 0 && sh.mirror && sh.mirror.sent > 100, `the show page posts about 30 times a second and has no errors (${JSON.stringify(sh.mirror)})`);
+  const calls = await page.evaluate(() => window.__host.stats.calloutsShown || 0); ok(calls >= 2, `viewer call-outs were shown for the votes and boosts (${calls})`); const top = await page.evaluate(() => window.__host.chat.nextTop(5).map((r) => r.id).join());
+  ok(top.includes('JPN') && top.includes('BRA') && top.includes('ESP'), `the votes and the loose boosts reached the Top 5 (${top})`);
+  if (args.shot && args.shot !== true) { fs.mkdirSync(args.shot, { recursive: true }); await fol.screenshot({ path: path.join(args.shot, 'dual-follower.png') }); await page.screenshot({ path: path.join(args.shot, 'dual-show.png') }); }
+  // 3. a show that stops posting: the follower falls back to STARTING (its state is older than 3 s)
+  await page.goto('about:blank'); await sleep(4200); ok(await fol.evaluate(() => performance.now() - window.__follow.stats.lastAt > 3000), 'when the show page goes away the follower stops getting frames (it shows STARTING)');
+  // 4. a vertical page on its own runs the whole show
+  await open('events=bridge&seed=9&mutator=none&layout=vertical&res=0.5625&lobby=60'); await sleep(6000);
+  const solo = await page.evaluate(() => ({ s: window.__host.stats, c: [document.querySelector('canvas').width, document.querySelector('canvas').height], layout: window.LS.layout }));
+  ok(solo.layout === 'vertical' && solo.c[1] >= 1070 && solo.c[1] <= 1090 && solo.s.errors === 0 && solo.s.frames > 100, `a vertical page alone runs the show (${solo.c}, ${solo.s.frames} frames, ${solo.s.errors} errors)`);
+  ok(errs.length === 0, `no page errors on either page${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
+  await ctx2.close();
 } else if (mode === 'bridge') {
   await open('events=bridge&seed=5&mutator=none');
   const post = (ev) => fetch(`${base}/inject`, { method: 'POST', body: JSON.stringify(ev) }).then((r) => r.json());

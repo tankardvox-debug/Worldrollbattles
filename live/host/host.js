@@ -17,6 +17,7 @@ import { mergeContent } from '../engine/banter.js';
 import { Chat, makeNameCleaner } from '../engine/chat.js';
 import { pickFormat } from '../engine/registry.js';
 import { RunView, HostFader } from '../stage/view.js';
+import { Callouts } from '../engine/crown.js';
 import { makeCrowd } from './crowd.js';
 import { makeAudio } from '../audio/synth.js';
 import { AudioDirector } from '../audio/cues.js';
@@ -24,11 +25,15 @@ import { makePcmTap } from './pcm-tap.js';
 
 const P = new URLSearchParams(location.search), num = (k, d) => (P.has(k) && Number.isFinite(+P.get(k)) ? +P.get(k) : d);
 const mode = P.get('mode') === 'test' ? 'test' : 'live';
+const vertical = P.get('layout') === 'vertical';                 // v12: the 9:16 phone view (1080 x 1920 times ?res=), drawn by LS.drawVertical; the show is the same
+const mirrorOn = P.get('mirror') === '1';                         // v12: post what is on screen to the bridge for the follower page (?layout=vertical&follow=1), which draws the phone view of the SAME show
 const cfg = { format: P.get('format') || 'last-flag-standing', mode, seed: P.has('seed') ? num('seed', 1) : null, speed: num('speed', mode === 'test' ? 12 : 1), subEvery: num('sub', 900), events: P.get('events') || 'bridge', res: num('res', 1), fps: num('fps', 30), crowd: num('crowd', 1), rate: num('rate', 1), freeze: !P.has('nofreeze'), settings: {} };
 for (const k of ['field', 'lobbyBeat', 'pickBeat', 'chaosSeconds', 'reviveSeconds', 'goalSeconds', 'replays', 'winnerHold', 'thanksPerBeat', 'thanksExtend', 'friendTie', 'friendBorder']) if (P.has(k)) cfg.settings[k] = num(k, undefined);
 if (P.has('lobby')) cfg.settings.lobbySeconds = num('lobby', 120);
 for (const [q, k] of [['next', 'voteSeconds'], ['boost', 'boostSeconds'], ['chaos', 'chaosEvery']]) { const r = !P.has(q) ? [] : String(P.get(q)).split(',').filter((x) => x.trim() !== '').map(Number).filter((x) => Number.isFinite(x) && x >= 0); if (r.length) cfg.settings[k] = [r[0], r[r.length > 1 ? 1 : 0]]; }
 if (P.has('goals')) cfg.settings.goals = P.get('goals') === 'none' ? [] : P.get('goals').split(',').map(Number).filter((x) => x > 0).map((v) => ({ viewers: v, name: 'CHAOS ROUND' }));
+// v12: the loop preset. Live mode defaults to 'mini' (16 countries, about 19 minutes a bracket, so a small crowd sees a fresh bracket every 20 minutes); ?preset=classic is the old 32-country show; test mode stays classic unless asked.
+cfg.preset = P.get('preset') || (mode === 'live' ? 'mini' : 'classic');
 cfg.streamRuns = num('runs', 6); cfg.viewers = P.has('viewers') ? num('viewers', null) : null;
 if (P.has('mutator')) cfg.settings.mutator = P.get('mutator') === 'none' ? null : P.get('mutator');
 
@@ -42,16 +47,17 @@ const findBridge = async () => {
 };
 const BRIDGE = await findBridge();
 const jstate = (n) => (BRIDGE === null ? Promise.resolve(null) : fetch(BRIDGE + '/state/' + n).then((r) => (r.ok ? r.json() : null))).catch(() => null);
-const [roster, own, shared, ties, world, colors, blocklist, ledgerS, historyS, subsS, thanksS, hallS, clipsS] = await Promise.all([J('/live/content/countries.json'), J(`/live/content/${cfg.format}.banter.json`), J('/live/content/shared.banter.json'), J('/live/content/ties.json'), J('/data/world-full.json'), J('/data/flag-colors.json'),
-  J('/live/content/blocklist.json').catch(() => []), jstate('ledger'), jstate('history'), jstate('subs'), jstate('thanks'), jstate('hall'), jstate('clips')]);
+const [roster, own, shared, ties, world, colors, blocklist, ledgerS, historyS, subsS, thanksS, hallS, clipsS, kingS] = await Promise.all([J('/live/content/countries.json'), J(`/live/content/${cfg.format}.banter.json`), J('/live/content/shared.banter.json'), J('/live/content/ties.json'), J('/data/world-full.json'), J('/data/flag-colors.json'),
+  J('/live/content/blocklist.json').catch(() => []), jstate('ledger'), jstate('history'), jstate('subs'), jstate('thanks'), jstate('hall'), jstate('clips'), jstate('king')]);
 const content = mergeContent(own, shared, ties), fmt = pickFormat(cfg.format);
+{ const pre = (fmt.presets || {})[cfg.preset]; if (pre) cfg.settings = Object.assign({}, pre, cfg.settings); else if (cfg.preset !== 'classic') console.warn('unknown preset ' + cfg.preset + ' (have: ' + Object.keys(fmt.presets || {}).join(', ') + ')'); }
 const ledger = new Ledger(ledgerS || undefined), history = historyS || newHistory();
 let hall = Array.isArray(hallS) ? hallS : []; const clips = Array.isArray(clipsS) ? clipsS : [], byId = new Map(roster.map((c) => [c.id, c])), nameOf = (id) => (byId.get(id) || {}).name;
-const chat = new Chat(roster, { cleanName: makeNameCleaner(blocklist), subSeen: Array.isArray(subsS) ? subsS : [], thanks: Array.isArray(thanksS) ? thanksS : [] });
+const chat = new Chat(roster, { cleanName: makeNameCleaner(blocklist), subSeen: Array.isArray(subsS) ? subsS : [], thanks: Array.isArray(thanksS) ? thanksS : [], king: kingS && typeof kingS === 'object' ? kingS : null });
 await Promise.all([700, 800, 900].map((w) => document.fonts.load(`${w} 24px Inter`))).catch(() => {});   // the bundled font must be ready before the first canvas text is drawn
 window.CB.style.community = P.get('style') !== 'circle'; window.CB.designs.on = P.get('designs') !== 'off'; window.CB.designs.nepalTeeth = P.get('nepalteeth') !== '0';   // v11 item 26: ?style=circle draws the old round balls; ?designs=off draws every ball plain; ?nepalteeth=0 draws Nepal without its teeth
 const warmQ = P.get('warm');   // ?warm=none skips the flag and map warm-up, ?warm=1,2,4 keeps only those zoom tiers (the full set of 1,2,4,8 costs about 300 MB of canvases)
-await window.LS.init({ world, colors, res: cfg.res, warm: warmQ === 'none' ? false : warmQ ? warmQ.split(',').map(Number).filter((x) => [1, 2, 4, 8].includes(x)) : undefined });
+await window.LS.init({ world, colors, res: cfg.res, layout: vertical ? 'vertical' : 'wide', warm: warmQ === 'none' ? false : warmQ ? warmQ.split(',').map(Number).filter((x) => [1, 2, 4, 8].includes(x)) : undefined });
 
 const bornWall = Date.now(), stats = { runs: 0, beats: 0, frames: 0, dropped: 0, errors: 0, freezes: 0, lateMax: 0, draw: [], events: { chat: 0, thanks: 0 }, saves: 0, saveErrors: 0, bridgeErrors: 0, lastRunSeed: null, lastSummary: null, slow: [], slowN: { gap: 0, draw: 0 }, drawMax: 0, gapMax: 0, warm: null };
 // ---- sound: made here from oscillators (live/audio), played on the show clock. The stream's capture picks it up from the computer's audio output.
@@ -83,13 +89,14 @@ const clockNow = () => clk;
 
 // ---- the show's memory
 const dirty = new Set(); let saveTimer = 0;
-const parts = { ledger: () => ledger.toJSON(), history: () => history, thanks: () => chat.thanksList(), hall: () => hall, clips: () => clips.slice(-2000) };   // note: the bridge owns 'subs' (everyone already subscribed): the host never writes it
+const parts = { king: () => chat.crown.toJSON(), ledger: () => ledger.toJSON(), history: () => history, thanks: () => chat.thanksList(), hall: () => hall, clips: () => clips.slice(-2000) };   // note: the bridge owns 'subs' (everyone already subscribed): the host never writes it
 async function flush() {
   saveTimer = 0;
   for (const n of [...dirty]) { dirty.delete(n); if (BRIDGE === null) continue; try { const r = await fetch(BRIDGE + '/state/' + n, { method: 'PUT', body: JSON.stringify(parts[n]()) }); if (!r.ok) throw new Error(r.status); stats.saves++; } catch { stats.saveErrors++; } }
 }
 const saveSoon = (n) => { dirty.add(n); if (!saveTimer) saveTimer = setTimeout(flush, 2000); };
 setInterval(() => saveSoon('ledger'), 60000);
+chat.onKing = () => saveSoon('king'); setInterval(() => { if (chat.crown.users.size) saveSoon('king'); }, 60000);   // v12: the crown is kept between restarts (bridge /state/king; a crown more than 12 hours old is dropped when the page loads)
 
 // ---- what the screen shows about chat: a line for every message that meant something ("Germany +1 from @Ada"), welcomes for first-time chatters, the viewer count, the clip markers
 const feed = new Feed(), toasts = []; let lastWelcome = -1e9, viewerNow = null; const goalsReached = new Set(), pendingMarks = [];
@@ -104,7 +111,17 @@ function stampMarks(now) {                                         // a marker i
     const m = pendingMarks.splice(i, 1)[0]; clips.push({ kind: m.kind, text: m.text, at: new Date().toISOString(), hostSec: Math.round((Date.now() - bornWall) / 1000), run: m.run, fight: m.fight ?? null }); stats.clips = (stats.clips || 0) + 1; saveSoon('clips');
   }
 }
-const toastsNow = (now) => toasts.filter((x) => now - x.at < 5).map((x) => ({ kind: x.kind, text: x.text, a: Math.max(0, Math.min(1, (now - x.at) / 0.3, (5 - (now - x.at)) / 0.6)) }));
+const toastsNow = (now) => toasts.filter((x) => now - x.at < 5).map((x) => ({ kind: x.kind, text: x.text, ...(x.sub ? { sub: x.sub } : {}), a: Math.max(0, Math.min(1, (now - x.at) / 0.3, (5 - (now - x.at)) / 0.6)) }));
+// v12: the viewer call-outs ("ADA BOOSTED FRANCE"): chat queues them, Callouts spaces them out (one every 2.4 s), they stay up for 3.8 s
+const callouts = new Callouts(), calloutsLive = []; const CALL_LIFE = 3.8;
+const calloutsNow = (now) => calloutsLive.filter((x) => now - x.at < CALL_LIFE).map((x) => ({ kind: x.kind, text: x.text, sub: x.sub || null, a: Math.max(0, Math.min(1, (now - x.at) / 0.25, (CALL_LIFE - (now - x.at)) / 0.5)) }));
+// v12: the follower page's feed: the screen state S (without the map, which the phone view does not draw), at most one post in flight, newest wins
+let mirrorBusy = false; stats.mirror = { sent: 0, errors: 0, bytes: 0 };
+function postMirror(S) {
+  if (!mirrorOn || mirrorBusy || BRIDGE === null) return; let body; try { const { map, cam, ...rest } = S; body = JSON.stringify(rest); } catch { stats.mirror.errors++; return; }
+  mirrorBusy = true; stats.mirror.sent++; stats.mirror.bytes = body.length;
+  fetch(BRIDGE + '/mirror', { method: 'POST', body }).catch(() => { stats.mirror.errors++; }).finally(() => { mirrorBusy = false; });
+}
 
 // ---- chat, donations, subscribers
 let chatLink = null;                                                   // { state: 'ok' | 'reconnecting' | 'waiting' | 'ended', at }
@@ -193,20 +210,23 @@ function frame(nowMs) {
   requestAnimationFrame(frame);
   try {
     const clock = tickClock(); advance(clock); if (director) director.tick(clock); stampMarks(clock);
-    if (chat.hold) { const hb = run.view.beats[run.cur]; if (!hb || hb.type !== 'fight' || clock - run.start >= hb.resultAt + 0.6) chat.releaseHold(); }   // v11 item 3: the two fighters stay silent in chat until the result has been on screen for 0.6 s
+    if (chat.hold) { const hb = run.view.beats[run.cur]; if (!hb || hb.type !== 'fight' || clock - run.start >= hb.resultAt + 0.6) chat.releaseHold(); }
+    if (chat.pendingKing) { const kb = run.view.beats[run.cur]; if (!kb || kb.type !== 'fight' || clock - run.start >= kb.resultAt + 0.6) chat.releaseKing(clock); }   // v12: right calls earn crown points only once the result is on screen   // v11 item 3: the two fighters stay silent in chat until the result has been on screen for 0.6 s
     if (clock - lastWelcome > 8) { const ns = chat.takeWelcomes(12); if (ns.length) { const text = welcomeText(ns); if (text) { toasts.push({ kind: 'welcome', text, at: clock }); lastWelcome = clock; } } }
     while (toasts.length && clock - toasts[0].at > 6) toasts.shift();
+    for (const c of chat.takeCallouts()) callouts.offer(c, clock); { const c = callouts.show(clock); if (c) { calloutsLive.push({ ...c, at: clock }); stats.calloutsShown = (stats.calloutsShown || 0) + 1; } } while (calloutsLive.length && clock - calloutsLive[0].at > CALL_LIFE) calloutsLive.shift();
     if (nowMs - lastDraw < interval - 3) return;
     const gapMs = lastDraw ? nowMs - lastDraw : 0;
     if (lastDraw && nowMs - lastDraw > interval * 1.6) stats.dropped += Math.round((nowMs - lastDraw) / interval) - 1;
     lastDraw = nowMs;
     const b = run.view.beats[run.cur], tl = Math.min(clock - run.start, b.duration), ex = { t: clock, seed: run.seed, sub: subAlpha(clock), viewers: viewersNow(), feed: feed.visible(clock), toasts: toastsNow(clock), chatNote: chatLink && chatLink.state === 'reconnecting' ? 'CHAT RECONNECTING' : null };
+    ex.king = chat.crown.view(clock); ex.callouts = calloutsNow(clock);                                  // v12: the King of the Stream and the call-outs
     if (chat.nextT) { ex.board = chat.nextTop(5); ex.voters = chat.nextVoters(); }                 // the one running vote: the TOP 5 is always on screen
     if (chat.pred) ex.preds = chat.pred.top(5);
     if (b.type === 'matchup' && chat.fightT) ex.boost = chat.boostVotes();
     if (chat.ballot && b.type === 'ballot') { const tl2 = chat.ballot.tally; ex.ballot = Object.fromEntries(chat.ballot.keys.map((k) => [k, tl2.n(k)])); ex.ballotVoters = chat.ballotVoters(); ex.ballotBoard = chat.ballotTop(20); }
     const S = hostFader.apply(run.view.stateAt(run.cur, tl, ex), performance.now() / 1000), a = performance.now();      // v11.3: a host ball that changes while viewers vote cross-fades instead of popping
-    window.LS.draw(S); const took = performance.now() - a; stats.draw.push(took); if (stats.draw.length > 900) stats.draw.shift(); stats.frames++;
+    window.LS.draw(S); const took = performance.now() - a; postMirror(S); stats.draw.push(took); if (stats.draw.length > 900) stats.draw.shift(); stats.frames++;
     // v11 item 1c: every gap between two draws over 80 ms and every draw over 40 ms is written down (time, beat type, beat index, panel kind); the last 20 travel in the heartbeat into status.json
     if (gapMs > 80) noteSlow('gap', gapMs, clock, b, S); if (took > 40) noteSlow('draw', took, clock, b, S);
     if (stats.frames > 30) { if (took > stats.drawMax) stats.drawMax = took; if (gapMs > stats.gapMax) stats.gapMax = gapMs; }   // the worst of the whole session (the first second is left out: the page is still settling)

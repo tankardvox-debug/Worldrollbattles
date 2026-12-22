@@ -17,14 +17,14 @@ export class Predictions {
   counts() { const n = { a: 0, b: 0 }; if (this.cur) for (const v of this.cur.by.values()) n[v.side]++; return n; }
   // the roll is done: score everyone who called this fight. -> { callers, right, names (the first right callers, in the order they called) }
   settle(winnerSide, upset = false) {
-    const c = this.cur; this.cur = null; if (!c) return { callers: 0, right: 0, names: [] };
-    const names = []; let right = 0;
+    const c = this.cur; this.cur = null; if (!c) return { callers: 0, right: 0, names: [], winners: [] };
+    const names = [], winners = []; let right = 0;
     for (const [uid, v] of c.by) {
       const u = this.users.get(uid) || { name: v.name, made: 0, correct: 0, points: 0 }; u.name = v.name; u.made++;
-      if (v.side === winnerSide) { u.correct++; u.points += upset ? UPSET_POINTS : CALL_POINTS; right++; names.push(v.name); }
+      if (v.side === winnerSide) { u.correct++; u.points += upset ? UPSET_POINTS : CALL_POINTS; right++; names.push(v.name); winners.push({ uid, name: v.name }); }
       this.users.set(uid, u);
     }
-    this.fights++; return { callers: c.by.size, right, names };
+    this.fights++; return { callers: c.by.size, right, names, winners };
   }
   ranked() { return [...this.users.values()].sort((p, q) => q.points - p.points || q.correct - p.correct || p.made - q.made || (p.name < q.name ? -1 : p.name > q.name ? 1 : 0)); }
   top(k = 5) { return this.ranked().filter((u) => u.points > 0).slice(0, k).map((u) => ({ name: u.name, correct: u.correct, made: u.made, points: u.points })); }
@@ -114,7 +114,7 @@ export const mark = (at, kind, text) => ({ at: +Math.max(0, at).toFixed(2), kind
 export const goalsHit = (goals, reached, viewers) => (Number.isFinite(viewers) ? goals.filter((g) => !reached.has(g.viewers) && viewers >= g.viewers) : []);
 
 // ---------- chat feedback ----------
-// What the screen says about each chat message that meant something: "@Ada backed Germany", "@Ada backed Germany again", "@Ada switched to Japan", "France isn't in this fight: vote counted for the next pair".
+// What the screen says about each chat message that meant something: "@Ada backed Germany", "@Ada backed Germany again", "@Ada switched to Japan", "@Ada: France isn't in this fight, boost counted for the next pair".
 // ev = what Chat.ingest returned; nameOf(id) = the country's name. -> { text, tone: 'up' | 'dim' | 'info' | 'warn' }
 const listOf = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '');
 export function feedText(ev, nameOf) {
@@ -122,7 +122,9 @@ export function feedText(ev, nameOf) {
   const c = ev.id && nameOf ? nameOf(ev.id) || ev.id : '', me = who(ev.name);
   switch (ev.kind) {
     case 'next': {
-      if (ev.why === 'notfight' && ev.r !== 'same') return { text: `${c} isn't in this fight: vote counted for the next pair`, tone: 'info', key: `nf:${ev.id}` };
+      // v12: the viewer is named (a boost for a country that is not fighting used to say only "France isn't in this fight"), and a boost typed when none is open says so
+      if (ev.why === 'notfight' && ev.r !== 'same') return { text: `${me}: ${c} isn't in this fight, ${ev.cmd === 'boost' ? 'boost' : 'vote'} counted for the next pair`, tone: 'info', key: `nf:${ev.id}:${ev.name}` };
+      if (ev.why === 'closed' && ev.cmd === 'boost' && ev.r !== 'same') return { text: `${me} backed ${c} for the next pair (boosts open during a fight)`, tone: 'info', key: `cl:${ev.id}:${ev.name}` };
       const g = ev.game ? ' for the next game' : '', gk = ev.game ? ':g' : '';
       if (ev.ids && ev.ids.length > 1) { const cs = ev.ids.map((id) => (nameOf && nameOf(id)) || id); return { text: `${me} backed ${listOf(cs)}${g}`, tone: 'up', key: `next:${ev.ids.join('+')}:multi${gk}`, many: (n) => `${me} and ${n - 1} more backed ${listOf(cs)}${g}` }; }
       if (ev.r === 'same') return { text: `${me} backed ${c} again${g}`, tone: 'info', key: `next:${ev.id}:same${gk}` };

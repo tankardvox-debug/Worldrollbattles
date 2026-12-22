@@ -7,6 +7,8 @@
 //   3. GET/PUT /state/<ledger|history|subs|thanks|hall|clips>   the show's memory (what the balls have said, past winners, thanked subscribers, callouts waiting, the Hall of Champions, clip markers), saved in live/state/
 //      GET /viewers   { n, ageSeconds }: the live viewer count (from YouTube with --source youtube, or POST /viewers {n} for a rehearsal); n is null when unknown
 //   4. GET /health   (also shows the host page's last heartbeat and the state of the YouTube chat: waiting, ok, reconnecting, ended)   POST /heartbeat   the host page reports in every 5 s; the stream supervisor restarts the browser if it goes quiet
+//      v12: GET/PUT /state/king (the King of the Stream crown), POST /mirror + GET /mirror (SSE): the 16:9 page posts what it is showing (its screen state, ~30 times a second) and the 9:16 page, which runs no show of its own, draws it
+//           (host.html?layout=vertical&follow=1). Both pages are driven by ONE engine, so the two streams can never disagree. /health gains a "mirror" field; nothing else in it changed.
 // It listens on 127.0.0.1 only unless you pass --host. YouTube sign-in comes from ~/.config/wrb-live/youtube.env (made by live/bridge/youtube-auth.mjs) or the environment: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (see docs/LIVE-FRAMEWORK.md).
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,7 +19,7 @@ import { PcmJoiner } from './pcm.mjs';
 import { makeTokenSource, watchChat, pollSubscribers, pollViewers, videoIdOf, defaultEnvFile, loadEnvFile } from './youtube.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), STATE = path.join(ROOT, 'live/state');
-export const STATE_NAMES = ['ledger', 'history', 'subs', 'thanks', 'hall', 'clips'];   // hall = the Hall of Champions, clips = the clip markers (upsets, chaos, resurrections, critical rolls, finals)
+export const STATE_NAMES = ['ledger', 'history', 'subs', 'thanks', 'hall', 'clips', 'king'];   // hall = the Hall of Champions, clips = the clip markers (upsets, chaos, resurrections, critical rolls, finals)
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css' };
 
 export function startBridge({ port = 8787, host = '127.0.0.1', stateDir = STATE, log = (m) => console.log('[bridge] ' + m) } = {}) {
@@ -39,6 +41,7 @@ export function startBridge({ port = 8787, host = '127.0.0.1', stateDir = STATE,
   // the state of the YouTube chat (waiting, ok, reconnecting, ended): shown in /health and sent to the host page, which puts "CHAT RECONNECTING" on screen while it is not flowing
   const setChat = (c) => { if (!c || !c.state || c.state === chat.state) return; chat = { state: c.state, detail: c.detail || '', at: Date.now() }; log(`chat state: ${chat.state}${chat.detail ? ' (' + chat.detail + ')' : ''}`); publish({ type: 'status', chat: chat.state, detail: chat.detail }); };
   // the page's sound (POST /pcm, see host/pcm-tap.js): put in order and handed to whatever takes it (setPcmSink): on a Windows PC a TCP port that ffmpeg listens on (--pcm-to 127.0.0.1:8788)
+  const mirror = { clients: new Set(), last: null, at: 0, n: 0, skipped: 0 };   // v12: the vertical page's picture state (see /mirror)
   let pcmWrite = null; const pcm = new PcmJoiner((b) => { if (pcmWrite) pcmWrite(b); }), setPcmSink = (fn) => { pcmWrite = fn; };
   const server = http.createServer(async (req, rsp) => {
     try {
@@ -49,12 +52,21 @@ export function startBridge({ port = 8787, host = '127.0.0.1', stateDir = STATE,
         rsp.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' }); rsp.write('retry: 2000\n\n'); clients.add(rsp);
         const ka = setInterval(() => rsp.write(': keepalive\n\n'), 15000); req.on('close', () => { clearInterval(ka); clients.delete(rsp); }); return;
       }
+      if (u === '/mirror' && req.method === 'POST') {   // v12: the show page posts its screen state; every follower page gets it at once (latest wins: a slow follower is skipped, never queued)
+        const body = (await readBody(req, 4e6)).replace(/[\r\n]+/g, ' '); mirror.last = body; mirror.at = Date.now(); mirror.n++;
+        for (const r of mirror.clients) { if (r.writableLength < 1e6) r.write('data: ' + body + '\n\n'); else mirror.skipped++; }
+        rsp.writeHead(204); return rsp.end();
+      }
+      if (u === '/mirror') {
+        rsp.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' }); rsp.write('retry: 500\n\n'); if (mirror.last) rsp.write('data: ' + mirror.last + '\n\n'); mirror.clients.add(rsp);
+        const ka = setInterval(() => rsp.write(': keepalive\n\n'), 10000); req.on('close', () => { clearInterval(ka); mirror.clients.delete(rsp); }); return;
+      }
       if (u === '/pcm' && req.method === 'POST') { const body = await readBin(req, 5e5); if (pcmWrite) pcm.push(body, +req.headers['x-start-frame'] || 0, String(req.headers['x-session'] || 'x')); rsp.writeHead(204); return rsp.end(); }
       if (u === '/viewers') {
         if (req.method === 'POST') { const d = JSON.parse(await readBody(req, 1e3)); setViewers(d && d.n == null ? null : +d.n); }
         return send(rsp, 200, { n: viewers.n, ageSeconds: viewers.at ? +((Date.now() - viewers.at) / 1000).toFixed(1) : null });
       }
-      if (u === '/health') return send(rsp, 200, { ok: true, clients: clients.size, eventsSent: sent, pcm: { ...pcm.stats(), sink: !!pcmWrite }, chat: { state: chat.state, detail: chat.detail, ageSeconds: chat.at ? +((Date.now() - chat.at) / 1000).toFixed(1) : null }, uptimeSeconds: Math.round((Date.now() - started) / 1000), host: beat ? { ageSeconds: +((Date.now() - beat.at) / 1000).toFixed(1), ...beat.data } : null });
+      if (u === '/health') return send(rsp, 200, { ok: true, clients: clients.size, eventsSent: sent, pcm: { ...pcm.stats(), sink: !!pcmWrite }, chat: { state: chat.state, detail: chat.detail, ageSeconds: chat.at ? +((Date.now() - chat.at) / 1000).toFixed(1) : null }, mirror: { followers: mirror.clients.size, frames: mirror.n, skipped: mirror.skipped, ageSeconds: mirror.at ? +((Date.now() - mirror.at) / 1000).toFixed(1) : null }, uptimeSeconds: Math.round((Date.now() - started) / 1000), host: beat ? { ageSeconds: +((Date.now() - beat.at) / 1000).toFixed(1), ...beat.data } : null });
       if (u === '/heartbeat' && req.method === 'POST') { const d = JSON.parse(await readBody(req, 1e4)); beat = { at: Date.now(), data: { frames: d.frames | 0, beats: d.beats | 0, runs: d.runs | 0, errors: d.errors | 0, dropped: d.dropped | 0, audio: d.audio && typeof d.audio === 'object' ? { on: !!d.audio.on, state: String(d.audio.state || ''), level: +d.audio.level || 0 } : null, slow: Array.isArray(d.slow) ? d.slow.slice(-20).map((x) => ({ kind: x.kind === 'gap' ? 'gap' : 'draw', ms: +x.ms | 0, at: +x.at || 0, beat: String(x.beat || '').slice(0, 20), i: x.i | 0, panel: x.panel ? String(x.panel).slice(0, 20) : null, wall: String(x.wall || '').slice(0, 8) })) : [], slowN: d.slowN && typeof d.slowN === 'object' ? { gap: d.slowN.gap | 0, draw: d.slowN.draw | 0 } : { gap: 0, draw: 0 } } }; /* v11 item 1c */ return send(rsp, 200, { ok: true }); }
       if (u === '/inject' && req.method === 'POST') {
         const ev = JSON.parse(await readBody(req, 1e5)); if (ev && !ev.type && typeof ev.text === 'string') ev.type = 'chat';         // { user, text } alone is a chat message

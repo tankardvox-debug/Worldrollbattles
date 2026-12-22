@@ -13,5 +13,6 @@ html,body{margin:0;background:#000;overflow:hidden;cursor:none}canvas{display:bl
 <script src="/web/map.js"></script>
 <script src="/web/ui-bomb.js"></script>
 <script src="/live/stage/live-stage.js"></script>
-<script type="module" src="/live/host/host.js"></script>
+<!-- ?follow=1 is the 9:16 follower page (it runs no show: it draws what the 16:9 page posts to the bridge); anything else is the show itself -->
+<script type="module">import(new URLSearchParams(location.search).get('follow') === '1' ? '/live/host/follow.js' : '/live/host/host.js');</script>
 </body></html>
