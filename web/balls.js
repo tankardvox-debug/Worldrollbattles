@@ -51,7 +51,19 @@
   F.insane     = (g) => { circ(g, 0, 0, 0.55); wh(g, 0.15); };
   F.dot        = (g) => { circ(g, 0, 0, 0.14); g.fillStyle = '#000'; g.fill(); };
   F.bombeye    = (g) => { g.beginPath(); g.moveTo(-0.9, -0.55); g.lineTo(0.9, -0.55); g.bezierCurveTo(0.9, 0.5, 0.4, 0.9, 0, 0.9); g.bezierCurveTo(-0.4, 0.9, -0.9, 0.5, -0.9, -0.55); g.fillStyle = '#fff'; g.fill(); };
-  const RIGHT_PAIR = { confused: 'confusedR', intrigued: 'intriguedR' };    // faces whose two eyes differ (the sheet's "confused" and "intrigued")
+
+  // ---------- zombie (23 Dec): pale, half-lidded, sleepy eyes (a dull green-white fill, a heavy flat lid, a small dark pupil-less bowl); the second is the same eye held a little wider ("hungry"). No mouths, no pupils.
+  const ZP = 'rgb(216,232,186)';
+  F.zombie     = (g) => { g.beginPath(); g.moveTo(-0.92, -0.06); g.lineTo(0.92, -0.06); g.quadraticCurveTo(0.9, 0.7, 0, 0.7); g.quadraticCurveTo(-0.9, 0.7, -0.92, -0.06); g.closePath(); g.fillStyle = ZP; g.fill(); g.lineWidth = 0.15; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.stroke(); g.beginPath(); g.moveTo(-0.92, -0.06); g.lineTo(0.92, -0.06); g.lineWidth = 0.2; g.lineCap = 'round'; g.stroke(); };
+  F.zombieWide = (g) => { g.beginPath(); g.moveTo(-0.9, -0.34); g.lineTo(0.9, -0.34); g.quadraticCurveTo(0.9, 0.78, 0, 0.78); g.quadraticCurveTo(-0.9, 0.78, -0.9, -0.34); g.closePath(); g.fillStyle = ZP; g.fill(); g.lineWidth = 0.15; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.stroke(); g.beginPath(); g.moveTo(-0.9, -0.34); g.lineTo(0.9, -0.34); g.lineWidth = 0.2; g.lineCap = 'round'; g.stroke(); };
+  // the stitched scar: a short diagonal cut on the lower-right cheek with three cross stitches, in the ball's own dark ink
+  CB.zombieScar = (g, R) => {
+    g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgb(22,40,26)'; g.lineWidth = R * 0.05; const a = [0.27 * R, 0.27 * R], b = [0.62 * R, 0.5 * R];
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; g.lineWidth = R * 0.036;
+    for (const f of [0.18, 0.5, 0.82]) { const cx = a[0] + dx * f, cy = a[1] + dy * f, h = R * 0.075; g.beginPath(); g.moveTo(cx + nx * h - dx / L * R * 0.01, cy + ny * h - dy / L * R * 0.01); g.lineTo(cx - nx * h + dx / L * R * 0.01, cy - ny * h + dy / L * R * 0.01); g.stroke(); }
+    g.restore();
+  };  const RIGHT_PAIR = { confused: 'confusedR', intrigued: 'intriguedR' };    // faces whose two eyes differ (the sheet's "confused" and "intrigued")
   // faces drawn at rest and the set the sim may use (none of the banned faces are in here)
   CB.FACES = ['angry', 'passiveangry', 'holdback', 'snapping', 'pissed', 'neutral', 'takenaback', 'shocked', 'ohno', 'worried', 'coolersad', 'disgusted', 'extrasad', 'sadconf', 'mildhappy', 'prettyhappy', 'happy', 'grin', 'closed', 'laughing', 'confused', 'intrigued', 'doubting', 'areyou', 'bruh', 'dead', 'insane'];
   // ---------- v11.1 (10 Dec): THE COMMUNITY STYLE ----------
@@ -190,6 +202,7 @@
   };
   // R = outer radius including the white sticker ring (half the width of the ball). flag = <img> (SVG) or null. opts: face, gx, gy (gaze), tint [r,g,b,a], ruin 0..1, id (the country: community body and its own design)
   CB.drawBall = (g, x, y, R, flag, o = {}) => {
+    if (o.zombie) o = { ...o, tint: o.tint || [52, 172, 74, 0.58 * Math.min(1, o.zombie)], face: o.face === 'none' ? 'none' : (o.face === 'zombieWide' ? 'zombieWide' : 'zombie'), sweat: false };
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.sx || o.sy) g.scale(o.sx || 1, o.sy || 1);
     const w = R * 0.08, bk = R * 0.066, Rf = R - w - bk;
     const live = !!o.id && !o.plain, comm = CB.style.community && live, ch = CB.clamp(o.char || 0), D = CB.designs.on && live ? DES[o.id] : null, shp = D && D.shape ? SHAPES[D.shape] : null;   // v11 item 26: the country's own design, if any
@@ -226,7 +239,8 @@
     if (o.design) o.design(g, R);
     if (D && D.under) D.under(g, R, o);   // v11 item 26: the part of a design that runs BEHIND the eyes (the eye patch's strap)
     if (o.face !== 'none' && !(D && D.noEyes)) { g.save(); if (shp) { g.translate(shp.eyes[0] * R, shp.eyes[1] * R); g.scale(shp.eyes[2], shp.eyes[2]); } if (ch) g.filter = `brightness(${1 - 0.3 * ch})`; CB.drawEyes(g, o.face || 'angry', R, o.gx || 0, o.gy || 0, { community: comm }); g.filter = 'none'; g.restore(); }
-    if (D && D.over) D.over(g, R, o);   // v11 item 26: sunglasses, monocle, eye patch, hats and teeth sit on top of the eyes
+    if (D && D.over) D.over(g, R, o);
+    if (o.zombie) CB.zombieScar(g, R);   // v11 item 26: sunglasses, monocle, eye patch, hats and teeth sit on top of the eyes
     // v11 item 13: the sweat drop is drawn AFTER the eyes (an eye can never cover it) and sits on the forehead, on the side away from the gaze. Its place was measured against every face at every gaze (tools/sweat-check.mjs):
     // no eye pixel ever touches it. (The first-draft spot, 0.62 R / -0.55 R, overlapped an eye in 30 of 252 face and gaze combinations.)
     if (o.sweat) { const side = (o.gx || 0) > 0 ? -1 : 1, sp = CB.sweatSpot(R, side, comm, shp), sx = sp[0], sy = sp[1] + (o.sweatDy || 0), k = 1.15; g.beginPath(); g.moveTo(sx, sy - R * 0.1 * k); g.bezierCurveTo(sx + R * 0.1 * k, sy, sx + R * 0.09 * k, sy + R * 0.11 * k, sx, sy + R * 0.11 * k); g.bezierCurveTo(sx - R * 0.09 * k, sy + R * 0.11 * k, sx - R * 0.1 * k, sy, sx, sy - R * 0.1 * k); g.fillStyle = 'rgb(120,200,255)'; g.fill(); g.lineWidth = R * 0.02; g.strokeStyle = 'rgb(50,130,200)'; g.stroke(); }

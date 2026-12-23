@@ -27,3 +27,6 @@ node live/test/run.mjs          # 537 checks, ALL PASSED on the v11.3 build (Nod
 
 ## Update 21 Dec 2026: The Cuban Missile Crisis
 Film (12.0 min, 99 scenes, seed 1968) and 10 shorts, built the same way as the Cod Wars: `src/film-cuba.mjs` (beats), `web/timeline-cuba.js` + `web/film-cuba.js` + `web/film-cuba2.js` + `web/vehicles.js` (picture, plus the 9:16 composer `SC.drawShort`), `src/cuba-sim.mjs` (the dice), `src/audio-cuba.mjs` (score, voices, effects, final level lift), `render-cuba.mjs`, `render-short-cuba.mjs`, `tools/plan-shorts-cuba.mjs`, `docs/shorts-plan-cuba.json` and `docs/CUBA-PREMISE.md` (decisions, dice, sources, honest limits). `docs/shorts-plan.json` is still the Cod Wars plan.
+
+## Update 23 Dec 2026: PATIENT ZERO, Part 1
+Zombie outbreak film, part 1 of 3 (14.5 min). Code: `src/zombie-sim.mjs`, `zombie-story.mjs`, `part1.mjs`, `film-zombie.mjs`, `audio-zombie.mjs`, `music-zombie.mjs`, `web/timeline-zombie.js`, `film-zombie.js`, `film-zombie2.js`, `zombie.html`, `render-zombie.mjs`. The frozen story (seed 80, cfg 1) and the plan for Parts 2 and 3 are in `docs/ZOMBIE-PREMISE.md`; the end-of-Part-1 state is `docs/zombie-part1-state.json`. Rendered video is not in the repo.

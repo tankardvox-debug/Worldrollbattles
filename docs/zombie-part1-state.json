@@ -1,0 +1,24 @@
+{
+ "film": "PATIENT ZERO",
+ "part": 1,
+ "note": "State at the end of Part 1 (day 13, the Luxembourg cliffhanger). Parts 2 and 3 must replay the same sim: seed 80, cfg index 1, 13 days. Never change CFGS or the sim without re-choosing the seed.",
+ "duration": 867.8,
+ "final": {
+  "infected": 88,
+  "held": 105
+ },
+ "tallyLast": {
+  "t": 818.6333333333333,
+  "inf": 88,
+  "held": 105
+ },
+ "reportKeys": [
+  "part",
+  "preview",
+  "duels",
+  "story",
+  "layout",
+  "final"
+ ],
+ "duels": 27
+}
