@@ -227,3 +227,6 @@ The `rt-test` runs after the stage edit that keeps the ally's name inside the pa
 
 ## 23 Dec 2026: PATIENT ZERO, Part 1 (The First Bite)
 Story-driven zombie outbreak, part 1 of 3 (14.5 min, seed 80, cfg 1, 88 infected / 105 held at the Luxembourg cliffhanger). New: `src/zombie-sim.mjs`, `zombie-story.mjs`, `part1.mjs`, `film-zombie.mjs`, `audio-zombie.mjs`, `music-zombie.mjs`, `web/timeline-zombie.js`, `film-zombie.js`, `film-zombie2.js`, `zombie.html`, `render-zombie.mjs`. Montage labels are laid out so none overlap (greedy ring search, leader lines for displaced marks). Details and frozen-story rules in `docs/ZOMBIE-PREMISE.md`.
+
+## 24 Dec 2026: PATIENT ZERO, Part 1 shorts
+11 vertical shorts (1080x1920, 61 to 97 s each, posted together, in order). New: `render-short-zombie.mjs`, `tools/plan-shorts-zombie.mjs`, `tools/probe-shorts.mjs`, `docs/shorts-plan-zombie-p1.json`, `docs/UPLOAD-NOTES-patient-zero-part1.md`. Changed: `SC.drawShort` (portrait composer) and `CU.pills` / `noPills` in `web/film-zombie2.js`; portrait duel layout, `beats` and `finalPills` in `web/timeline-zombie.js`. The film itself and the frozen story are unchanged.

@@ -510,11 +510,11 @@
   };
 
   // ---------------------------------------------------------------- overlays
-  CU.pills = (list) => {
+  CU.pills = (list, ctx = g, lim = [30, 1890]) => {   // ctx and lim: the 9:16 composer draws the result list on its own canvas
     for (let p of list || []) {
-      if (p.a <= 0) continue; g.save(); g.globalAlpha = p.a; const sz = (p.size || 30) * (p.right != null && p.text.length > 46 ? 0.92 : 1), w = Math.round(CB.measure(g, p.text, { size: sz, weight: 800, spacing: 2 }) + 48), h = sz * 1.9; if (p.right != null) p = { ...p, x: p.right - w / 2 }; p = { ...p, x: Math.max(30 + w / 2, Math.min(1890 - w / 2, p.x)) };
-      CB.rr(g, p.x - w / 2, p.y - h / 2, w, h, 12); g.fillStyle = 'rgba(8,20,32,0.94)'; g.fill(); g.lineWidth = 3; g.strokeStyle = p.col ? CB.rgba(p.col) : 'rgb(255,208,90)'; g.stroke();
-      CB.text(g, p.text, p.x, p.y + sz * 0.36, { size: sz, weight: 800, spacing: 2, align: 'center', fill: '#fff' }); g.restore();
+      if (p.a <= 0) continue; ctx.save(); ctx.globalAlpha = p.a; const sz = (p.size || 30) * (p.right != null && p.text.length > 46 ? 0.92 : 1), w = Math.round(CB.measure(ctx, p.text, { size: sz, weight: 800, spacing: 2 }) + 48), h = sz * 1.9; if (p.right != null) p = { ...p, x: p.right - w / 2 }; p = { ...p, x: Math.max(lim[0] + w / 2, Math.min(lim[1] - w / 2, p.x)) };
+      CB.rr(ctx, p.x - w / 2, p.y - h / 2, w, h, 12); ctx.fillStyle = 'rgba(8,20,32,0.94)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = p.col ? CB.rgba(p.col) : 'rgb(255,208,90)'; ctx.stroke();
+      CB.text(ctx, p.text, p.x, p.y + sz * 0.36, { size: sz, weight: 800, spacing: 2, align: 'center', fill: '#fff' }); ctx.restore();
     }
   };
   CU.actCard = (a) => {   // a: { n, title, sub (the film title line), k (slide-in 0..1), a (alpha) }
@@ -564,7 +564,7 @@
     if (cm) { g.restore(); for (const b of CU.bubs) { b.tailX = ((b.tailX ?? b.x) - cm.x) * cm.z + 960; b.x = (b.x - cm.x) * cm.z + 960; b.bottom = (b.bottom - cm.y) * cm.z + 465; } }   // bubbles are drawn at screen size, so only their anchor points follow the camera
     if (S.dark) { g.fillStyle = `rgba(4,10,18,${S.dark})`; g.fillRect(0, 0, 1920, 930); }
     if (S.sepia) { g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = `rgba(176,126,76,${S.sepia})`; g.fillRect(0, 0, 1920, 930); g.restore(); g.fillStyle = `rgba(36,20,8,${0.22 * S.sepia})`; g.fillRect(0, 0, 1920, 930); const sv = g.createRadialGradient(960, 465, 360, 960, 465, 1100); sv.addColorStop(0, 'rgba(0,0,0,0)'); sv.addColorStop(1, `rgba(20,10,2,${0.5 * S.sepia})`); g.fillStyle = sv; g.fillRect(0, 0, 1920, 930); }
-    CU.pills(S.pills); CU.actCard(S.act); CU.rules(S.rules); CU.endCard(S.endcard); if (!o.noTitle) CU.titleSlam(S.title); if (!o.noBubbles) drawBubs(g, CU.bubs);
+    if (!o.noPills) CU.pills(S.pills); CU.actCard(S.act); CU.rules(S.rules); CU.endCard(S.endcard); if (!o.noTitle) CU.titleSlam(S.title); if (!o.noBubbles) drawBubs(g, CU.bubs);
     g.restore();
     g.fillStyle = 'rgb(32,70,102)'; g.fillRect(0, 930, 1920, 3);
     if (!o.noHud && !S.noHud) { CU.tag(S.tag); CU.meter(S.meter); CU.tally(S.tally); }
@@ -574,37 +574,77 @@
     if (S.fade) { g.fillStyle = `rgba(0,0,0,${S.fade})`; g.fillRect(0, 0, 1920, 1080); }
   };
 
-  // ---------------------------------------------------------------- 9:16 shorts: the film's own frame re-composed for a phone (a crop of the scene, big tag and gauge rows, big caption, bubbles redrawn bigger)
-  let V, vg; const C01 = (x) => Math.max(0, Math.min(1, x));
+  // ---------------------------------------------------------------- 9:16 shorts: the film's own frame re-composed for a phone.
+  // The crop follows the actors (every ball, plate and card stays inside it); map beats show the map on top and the duel result list in its own panel below (a crop of the 16:9 frame would cut the list off);
+  // tag and gauge rows are big, the caption sits in a band at the bottom, speech bubbles are redrawn bigger.
+  let V, vg, BGC, bgx; const C01 = (x) => Math.max(0, Math.min(1, x));
+  const ZT = 410, ZB = 1700, ZH = ZB - ZT;   // the picture zone
   SC.drawShort = (t, o = {}) => {
-    const S = window.FilmTimeline.stateAt(t), res = CU.getRes();
-    SC.drawScene(S, t, { noBubbles: true, noHud: true, noTitle: true }); const bubs = CU.bubs.slice();
+    const FT = window.FilmTimeline; FT.portrait = true; const S = FT.stateAt(t), res = CU.getRes(), bt = FT.beats[S.beat], cm = S.cam, zz = cm ? cm.z : 1, sxOf = (x) => (cm ? (x - cm.x) * cm.z + 960 : x);
+    const pillMap = S.kind === 'map' && (S.pills || []).some((p) => p.right != null);
+    SC.drawScene(S, t, { noBubbles: true, noHud: true, noTitle: true, noPills: pillMap }); const bubs = CU.bubs.slice();
     if (!V) { V = document.createElement('canvas'); V.width = 1080; V.height = 1920; vg = V.getContext('2d'); window.shortCanvas = V; }
     const src = cv, crop = (sx, sy, sw, sh, dx, dy, dw, dh) => vg.drawImage(src, sx * res, sy * res, sw * res, sh * res, dx, dy, dw, dh);
     vg.setTransform(1, 0, 0, 1, 0, 0); vg.globalAlpha = 1; vg.fillStyle = 'rgb(8,22,38)'; vg.fillRect(0, 0, 1080, 1920);
     vg.fillStyle = 'rgba(255,255,255,0.045)'; for (let yy = 20; yy < 1920; yy += 40) for (let xx = 20; xx < 1080; xx += 40) vg.fillRect(xx - 1, yy - 1, 2, 2);
     CB.text(vg, o.part || META.part, 540, 44, { size: 24, weight: 800, spacing: 7, align: 'center', fill: 'rgb(148,166,166)' });
-    const top = 410, kind = S.kind, def = { map: [360, 1200], duel: [160, 1600], sea: [160, 1600], set: [380, 1160], crowd: [160, 1600] }[kind] || [360, 1200], cr = S.crop || (S.endcard ? [320, 1280] : def);
-    const sx = cr[0], sw = cr[1], dw = 1080, dh = dw * 930 / sw, zone = 1640 - top, y = top + Math.max(0, (zone - dh) / 2);
-    vg.save(); vg.beginPath(); vg.rect(0, top, 1080, zone); vg.clip();
-    if (dh < zone * 0.9) { vg.fillStyle = 'rgb(8,22,38)'; vg.fillRect(0, top, 1080, zone); }
-    else if (dh < zone) { const px = (x, yy) => { const d = g.getImageData(Math.round(x * res), Math.round(yy * res), 1, 1).data; return [d[0], d[1], d[2]]; }, a = px(sx + 8, 6), b = px(sx + sw - 8, 6), c0 = px(sx + 8, 924), c1 = px(sx + sw - 8, 924);
-      let gr = vg.createLinearGradient(0, 0, 1080, 0); gr.addColorStop(0, CB.rgba(a)); gr.addColorStop(1, CB.rgba(b)); vg.fillStyle = gr; vg.fillRect(0, top, 1080, y - top + 1); gr = vg.createLinearGradient(0, 0, 1080, 0); gr.addColorStop(0, CB.rgba(c0)); gr.addColorStop(1, CB.rgba(c1)); vg.fillStyle = gr; vg.fillRect(0, y + dh - 1, 1080, zone); }
+    // ---- which part of the 16:9 frame to show
+    let sx, sw;
+    if (S.endcard) [sx, sw] = [320, 1280];
+    else if (S.rules) [sx, sw] = [310, 1300];
+    else if (S.kind === 'map') [sx, sw] = pillMap || S.act ? [0, 1280] : [0, 1280];
+    else if (S.kind === 'crowd') [sx, sw] = [0, 1920];
+    else {   // a set or a face-off: every ball (and its plate or card) stays inside
+      let lo = 1e9, hi = -1e9; const add = (x, r) => { lo = Math.min(lo, sxOf(x) - r * zz); hi = Math.max(hi, sxOf(x) + r * zz); };
+      let minW = 1000;
+      if (S.kind === 'duel') {   // each side as wide as its widest plate or roll line of the whole beat (so the crop never jumps)
+        if (bt && bt.type === 'duel') { const half = (side) => Math.max(150, ...[side.plate, ...bt.rolls.map((r) => r[side === bt.A ? 'A' : 'B'].pill)].filter(Boolean).map((tx) => (CB.measure(vg, tx, { size: 26, weight: 800, spacing: 1 }) + 48) / 2)); add(960 - 310, half(bt.A)); add(960 + 310, half(bt.B)); }
+        else for (const x of (S.duel.ships || []).map((q) => q.x)) add(x, 215);
+      }
+      else if (S.kind === 'set') {
+        const bl = bt && bt.type === 'set' ? bt.balls || [] : S.set.balls || []; for (const q of bl) add(q.x ?? 960, (q.R ?? 108) * 1.2 + 24); for (const c of S.set.cards || []) add(c.x, 150);
+        if (bl.length <= 1) add(960, 330);   // a lone speaker: the sign or board in the middle of the set stays whole
+        if (S.set.props && S.set.props.tv) add(1450, 150);   // the TV can talk too
+        if (S.set.theme === 'terminal') { add(90, 12); add(970, 12); }   // the departures board stays whole
+        minW = 1240;
+      }
+      if (!(lo < hi)) { lo = sxOf(560); hi = sxOf(1360); }
+      sw = Math.max(minW, Math.min(S.kind === 'set' ? 1920 : 1700, hi - lo + 60)); sx = Math.max(0, Math.min(1920 - sw, (lo + hi) / 2 - sw / 2));
+    }
+    const dw = 1080, k = dw / sw, dh = 930 * k, y = ZT + (pillMap ? 0 : Math.max(0, (ZH - dh) / 2));
+    vg.save(); vg.beginPath(); vg.rect(0, ZT, 1080, ZH); vg.clip();
+    if (!pillMap && !S.endcard && !S.rules && !S.act && dh < ZH - 4) {   // the bars above and below the picture are filled with a blurred, dimmed copy of the same scene (a tiny copy scaled up)
+      if (!BGC) { BGC = document.createElement('canvas'); BGC.width = 30; BGC.height = 36; bgx = BGC.getContext('2d'); bgx.imageSmoothingEnabled = true; bgx.imageSmoothingQuality = 'high'; }
+      const k2 = Math.max(dw / sw, ZH / 930), srcW = dw / k2, cx = Math.max(srcW / 2, Math.min(1920 - srcW / 2, sx + sw / 2));
+      bgx.clearRect(0, 0, 30, 36); bgx.drawImage(src, (cx - srcW / 2) * res, 0, srcW * res, 930 * res, 0, 0, 30, 36);
+      vg.imageSmoothingEnabled = true; vg.imageSmoothingQuality = 'high'; vg.drawImage(BGC, 0, ZT, 1080, ZH); vg.fillStyle = 'rgba(4,13,20,0.62)'; vg.fillRect(0, ZT, 1080, ZH);
+    }
     crop(sx, 0, sw, 930, 0, y, dw, dh); vg.restore();
-    const k = dw / sw, mx = (x) => (x - sx) * k, my = (yy) => y + yy * k;
+    const mx = (x) => (x - sx) * k, my = (yy) => y + yy * k;
+    // ---- the result list of a map beat, in its own panel under the map (the pills keep the order and the colours of the film)
+    if (pillMap) {
+      const fin = FT.finalPills(S.beat), n = fin.length, py0 = ZT + dh + 22, ph = ZB - py0 - 16, pitch = Math.min(84, ph / Math.max(n, 1));
+      const base = (q) => (q.size || 24) * (q.text.length > 46 ? 0.92 : 1), wAt = (q, sz) => CB.measure(vg, q.text, { size: sz, weight: 800, spacing: 2 }) + 48;
+      let kk = Math.min(1.5, (pitch - 10) / (1.9 * 24)); for (const q of fin) kk = Math.min(kk, 1020 / wAt(q, base(q)) * 1.0);
+      const out = (S.pills || []).map((q, i) => ({ ...q, right: undefined, x: 540, size: (q.size || 24) * kk, y: py0 + i * pitch + pitch / 2 }));
+      CU.pills(out, vg, [20, 1060]);
+    }
     for (const b of bubs) { const bx = mx(b.x), tx = mx(b.tailX ?? b.x); if (bx < -40 || bx > 1120) continue; CB.drawBubble(vg, b.text, bx, my(b.bottom), tx, { k: b.k, alpha: b.alpha, scale: b.scale, fill: b.fill, size: 31, maxW: 520, minX: 50, maxX: 1030 }); }
     if (S.title && S.title.a > 0) {   // the film title, re-set for a phone: two stacked lines (the 16:9 line is wider than the crop)
-      const T = S.title, sc = 1.35 - 0.35 * Math.min(1.12, T.k), cy = top + zone / 2; vg.save(); vg.globalAlpha = T.a; vg.translate(540, cy - 70); vg.scale(sc, sc);
-      for (const [w, yy] of META.title.split(' ').map((w, i) => [w, i ? 130 : -60])) CB.text(vg, w, 0, yy, { size: 236, weight: 900, spacing: 12, align: 'center', fill: '#fff', stroke: 'rgb(6,14,24)', strokeW: 30, shadow: 'rgba(0,0,0,0.65)', shadowBlur: 26 });
+      const words = META.title.split(' '), wmax = Math.max(...words.map((w) => CB.measure(vg, w, { size: 236, weight: 900, spacing: 12 }))), fz = Math.min(1, 860 / wmax);   // the widest word (with its outline) stays inside the phone frame, also at the peak of the slam
+      const T = S.title, sc = 1.2 - 0.2 * Math.min(1.12, T.k), cy = ZT + ZH / 2; vg.save(); vg.globalAlpha = T.a; vg.translate(540, cy - 70); vg.scale(sc, sc);
+      for (const [w, yy] of words.map((w, i) => [w, (i ? 150 : -85) * fz])) CB.text(vg, w, 0, yy, { size: 236 * fz, weight: 900, spacing: 12 * fz, align: 'center', fill: '#fff', stroke: 'rgb(6,14,24)', strokeW: 30 * fz, shadow: 'rgba(0,0,0,0.65)', shadowBlur: 26 });
       vg.restore();
-      if (T.sub > 0) { vg.save(); vg.globalAlpha = T.sub; vg.fillStyle = 'rgba(6,14,24,0.82)'; vg.fillRect(0, cy + 206, 1080, 100); vg.fillStyle = 'rgb(255,200,66)'; vg.fillRect(540 - 400 * T.sub, cy + 217, 800 * T.sub, 6); CB.text(vg, META.sub, 540, cy + 280, { size: 40, weight: 900, spacing: 10, align: 'center', fill: 'rgb(255,200,66)', stroke: 'rgb(6,14,24)', strokeW: 12, shadow: 'rgba(0,0,0,0.6)', shadowBlur: 14 }); vg.restore(); }
+      if (T.sub > 0) { vg.save(); vg.globalAlpha = T.sub; vg.fillStyle = 'rgba(6,14,24,0.82)'; vg.fillRect(0, cy + 206, 1080, 100); vg.fillStyle = 'rgb(255,200,66)'; vg.fillRect(540 - 400 * T.sub, cy + 217, 800 * T.sub, 6); CB.text(vg, META.sub, 540, cy + 280, { size: 40, weight: 900, spacing: 10, align: 'center', fill: 'rgb(255,200,66)' }); vg.restore(); }
     }
-    // the tag and the gauge are drawn after the scene (so no piece of them leaks into the crop), on a clean dark band, then cropped into the top rows
-    g.setTransform(res, 0, 0, res, 0, 0); g.fillStyle = 'rgb(8,22,38)'; g.fillRect(0, 0, 1920, 160); CU.tag(S.tag); CU.meter(S.meter); CU.tally(S.tally);
-    const tg = S.tag && S.tag.a > 0 ? S.tag : null; if (tg) crop(20, 12, 690, 74, 40, 64, 1000, 107);
-    crop(1470, 12, 430, 136, 220, 186, 640, 202);
-    vg.fillStyle = 'rgb(4,13,20)'; vg.fillRect(0, 1650, 1080, 270); vg.fillStyle = 'rgb(32,70,102)'; vg.fillRect(0, 1647, 1080, 3);
-    const c = S.caption; if (c && c.alpha > 0 && c.text) { const big = !!c.hero, lines = CB.wrap(vg, c.text, 960, { size: 46, weight: 800 }), lh = 58, y0 = 1785 - (lines.length - 1) * lh / 2 + 14; vg.save(); vg.globalAlpha = c.alpha; lines.forEach((ln, i) => CB.text(vg, big ? ln.toUpperCase() : ln, 540, y0 + i * lh, { size: 46, weight: 800, align: 'center', fill: big ? 'rgb(255,200,66)' : 'rgb(248,249,252)' })); vg.restore(); }
+    // ---- the tag and the gauge are drawn after the scene (so no piece of them leaks into the crop), on a clean dark band, then cropped into the top rows (not in the opening reel, which has none in the film either)
+    if (!S.noHud) {
+      g.setTransform(res, 0, 0, res, 0, 0); g.fillStyle = 'rgb(8,22,38)'; g.fillRect(0, 0, 1920, 160); CU.tag(S.tag); CU.meter(S.meter); CU.tally(S.tally);
+      const tg = S.tag && S.tag.a > 0 ? S.tag : null; if (tg) crop(20, 12, 690, 74, 40, 64, 1000, 107);
+      crop(1470, 12, 430, 136, 220, 186, 640, 202);
+    }
+    vg.fillStyle = 'rgb(4,13,20)'; vg.fillRect(0, ZB, 1080, 1920 - ZB); vg.fillStyle = 'rgb(32,70,102)'; vg.fillRect(0, ZB - 3, 1080, 3);
+    const c = S.caption; if (c && c.alpha > 0 && c.text) { const big = !!c.hero, lines = CB.wrap(vg, big ? c.text.toUpperCase() : c.text, 960, { size: 46, weight: 800 }), lh = 56, y0 = (ZB + 1920) / 2 - (lines.length - 1) * lh / 2 + 16; vg.save(); vg.globalAlpha = c.alpha; lines.forEach((ln, i) => CB.text(vg, ln, 540, y0 + i * lh, { size: 46, weight: 800, align: 'center', fill: big ? 'rgb(255,200,66)' : 'rgb(248,249,252)' })); vg.restore(); }
     if (S.white) { vg.fillStyle = `rgba(255,255,255,${S.white})`; vg.fillRect(0, 0, 1080, 1920); }
     let f = S.fade || 0; if (o.end != null) f = Math.max(f, C01((t - (o.end - 0.5)) / 0.5)); if (f > 0) { vg.fillStyle = `rgba(0,0,0,${f})`; vg.fillRect(0, 0, 1080, 1920); }
   };

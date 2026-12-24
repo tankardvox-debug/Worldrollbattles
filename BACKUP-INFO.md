@@ -30,3 +30,6 @@ Film (12.0 min, 99 scenes, seed 1968) and 10 shorts, built the same way as the C
 
 ## Update 23 Dec 2026: PATIENT ZERO, Part 1
 Zombie outbreak film, part 1 of 3 (14.5 min). Code: `src/zombie-sim.mjs`, `zombie-story.mjs`, `part1.mjs`, `film-zombie.mjs`, `audio-zombie.mjs`, `music-zombie.mjs`, `web/timeline-zombie.js`, `film-zombie.js`, `film-zombie2.js`, `zombie.html`, `render-zombie.mjs`. The frozen story (seed 80, cfg 1) and the plan for Parts 2 and 3 are in `docs/ZOMBIE-PREMISE.md`; the end-of-Part-1 state is `docs/zombie-part1-state.json`. Rendered video is not in the repo.
+
+## Update 24 Dec 2026: PATIENT ZERO, Part 1 shorts
+11 vertical shorts (1080x1920, 61 to 97 s). Code: `render-short-zombie.mjs`, `tools/plan-shorts-zombie.mjs`, `tools/probe-shorts.mjs`, the cut plan `docs/shorts-plan-zombie-p1.json`, and the portrait composer (`SC.drawShort` in `web/film-zombie2.js`, portrait duel layout in `web/timeline-zombie.js`). Title ideas and chapter lists are in `docs/UPLOAD-NOTES-patient-zero-part1.md`. Rendered video is not in the repo.

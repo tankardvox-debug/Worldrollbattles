@@ -28,4 +28,8 @@ One continuous story, simulated once with real d20 duels (seed 80, cfg index 1).
 
 ## Status
 * Part 1: delivered 23 Dec 2026, 14.5 min, two halves (413.8 s + 454.0 s), about -17.9 LUFS, true peak -1.6 dBFS.
-* Still to do: Part 1 shorts (9:16, each at least 60 s), Parts 2 and 3 (each needs its 15 s preview approved first).
+* Part 1 shorts: 11 shorts, 9:16 1080x1920, 61 to 97 s each, made 24 Dec 2026 (plan in `docs/shorts-plan-zombie-p1.json`, built with `tools/plan-shorts-zombie.mjs` and `render-short-zombie.mjs`). Meant to be posted together, in order.
+* Still to do: Parts 2 and 3 (each needs its 15 s preview approved first).
+
+## Shorts
+`node tools/plan-shorts-zombie.mjs --n 11 --min 60 --max 115 --json docs/shorts-plan-zombie-p1.json` plans the cuts at beat boundaries. `node render-short-zombie.mjs [--still t1,t2 | --plan | --only 1,2 --jobs 2 --mib 28.5 --resume]` renders them to `out/zombie-p1/shorts/`. The portrait composer is `SC.drawShort` in `web/film-zombie2.js` (picture zone y 410 to 1700, caption band below, actor-following crops, result list in a panel under map beats); `FilmTimeline.portrait` in `web/timeline-zombie.js` brings the duel sides closer. Never `pkill` chrome while a render runs.

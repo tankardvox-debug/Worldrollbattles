@@ -30,6 +30,7 @@
     const z = c.z, x = c.x + 5 * Math.sin(t * 0.37), y = c.y + 3 * Math.sin(t * 0.51 + 1);   // a very slight hand-held drift so nothing is ever fully still
     return { z: +z.toFixed(4), x: +Math.max(960 / z, Math.min(1920 - 960 / z, x)).toFixed(2), y: +Math.max(465 / z, Math.min(930 - 465 / z, y)).toFixed(2) };
   };
+  const PORT_GAP = 620;   // distance between the two sides of a face-off in a 9:16 short
   function camFor(b, S, u, raw, t) {
     const kind = S.kind, sp = b.speech || [], dur = b.dur || 8, e = sm(raw / dur);
     if (kind === 'set') {
@@ -43,6 +44,7 @@
       }).filter(Boolean);
       return finishCam(blendFocus(cands, u, base), t);
     }
+    if (kind === 'duel' && window.FilmTimeline.portrait) return finishCam({ x: 960, y: 505, z: 1.0 + 0.06 * e }, t);
     if (kind === 'duel') {
       const T = b.tl, A = b.A, B = b.B, lay = b.lay || {}, xs = { [A.id]: [A.x ?? 560, lay.ay ?? 641], [B.id]: [B.x ?? 1340, lay.by ?? 641] };
       const rollW = sm((u - (T.rA - 0.45)) / 0.6) * (1 - sm((u - T.win + 0.05) / 0.45));
@@ -166,8 +168,9 @@
 
   // ================================================================ the face-off (the dice are the sim's real rolls)
   function duel(b, u, t) {
-    const T = b.tl, sp = b.speech || [], lay = b.lay || {}, A = b.A, B = b.B, win = b.win, loser = win === 'A' ? 'B' : 'A', two = b.rolls.length > 1;
-    const xA = A.x ?? 560, xB = B.x ?? 1340, yA = lay.ay ?? 641, yB = lay.by ?? 641, est = b.est || 0, enter = 0.55, e = est > 0 ? 1 - Math.pow(1 - C((u + est) / (est + enter)), 2.2) : outC(u / enter);
+    const PT = !!window.FilmTimeline.portrait, lay0 = b.lay || {};   // 9:16 shorts: the two sides stand closer (the plates and roll lines are wide), the rest of the face-off is unchanged
+    const T = b.tl, sp = b.speech || [], A = b.A, B = b.B, win = b.win, loser = win === 'A' ? 'B' : 'A', two = b.rolls.length > 1;
+    const xA = PT ? 960 - PORT_GAP / 2 : A.x ?? 560, xB = PT ? 960 + PORT_GAP / 2 : B.x ?? 1340, lay = PT ? { ...lay0, dA: [xA, (lay0.dA || [0, 800])[1]], dB: [xB, (lay0.dB || [0, 800])[1]] } : lay0, yA = lay.ay ?? 641, yB = lay.by ?? 641, est = b.est || 0, enter = 0.55, e = est > 0 ? 1 - Math.pow(1 - C((u + est) / (est + enter)), 2.2) : outC(u / enter);
     const tied = u >= T.tie, rerolling = two && u >= T.rA2 - 0.1, after = u >= T.win;
     const faceOf = (side, id) => { const s = speaking(sp, u, id); if (s && s.face) return s.face; if (after) return side === win ? (b.faceW || 'mildhappy') : (b.faceL || 'sadconf'); if (rerolling) return side === 'A' ? 'worried' : 'holdback'; if (tied) return 'confused'; if (u >= T.rA) return 'doubting'; return 'neutral'; };
     const ships = [], plates = [], dice = [], lines = [], bubbles = [], stamps = [], sonar = [], leads = {};
@@ -279,6 +282,8 @@
   const STATE = { reel, mapArc, seaOff, mapU2, room, map, duel, set, crowd, end };
   window.FilmTimeline = {
     init(film) { F = film; beats = film.beats; },
+    get beats() { return beats; },
+    finalPills(i) { if (!this._fp) this._fp = {}; if (!this._fp[i]) { const b = beats[i], S = this.stateAt(Math.max(b.t0, b.t1 - 0.03), true); this._fp[i] = (S.pills || []).filter((q) => q.right != null).map((q) => ({ text: q.text, size: q.size, col: q.col })); } return this._fp[i]; },   // 9:16 composer: the result list a map beat ends with
     stateAt(t, inner) {
       const i = find(t), b = beats[i], est = b.est || 0, raw = Math.max(0, t - b.t0), u = t - b.t0 - est, S = STATE[b.type](b, u, t);   // u is negative during the establishing lead (est)
       S.meta = F.meta; S.tag = { text: b.tag, a: i === 0 ? 1 : sm(raw / 0.3) }; S.caption = b.noCaption ? null : capOf(b, u); S.meter = tensionAt(t); S.beat = i;

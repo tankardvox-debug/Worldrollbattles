@@ -1,0 +1,178 @@
+[
+ {
+  "t0": 0,
+  "t1": 93.7,
+  "n": 1,
+  "len": 93.7,
+  "beats": [
+   "reel",
+   "NEW ZEALAND · AIRSPACE",
+   "CAPE ADARE · ANTARCTICA",
+   "changi",
+   "CAPE ADARE · 1911",
+   "WORLD · DAY 1",
+   "SINGAPORE · DAY 1",
+   "LONDON · HEATHROW",
+   "heathrow",
+   "DUBAI · AIRPORT",
+   "PERSIAN GULF · DAY 1",
+   "dubai"
+  ]
+ },
+ {
+  "t0": 93.7,
+  "t1": 179.73333333333332,
+  "n": 2,
+  "len": 86.03,
+  "beats": [
+   "NEWS · DAY 2",
+   "ASIA / OCEANIA · DAY 2",
+   "NEW ZEALAND · DAY 2",
+   "NEWS · DAY 2",
+   "WORLD · DAY 3",
+   "NEW YORK · JFK",
+   "jfk",
+   "WORLD · DAY 4",
+   "NEWS · DAY 4",
+   "xRUS4"
+  ]
+ },
+ {
+  "t0": 179.73333333333332,
+  "t1": 276.56666666666666,
+  "n": 3,
+  "len": 96.83,
+  "beats": [
+   "GENEVA · DAY 5",
+   "WORLD · DAY 5",
+   "xMYS5",
+   "japan",
+   "GENEVA · DAY 6",
+   "JAPAN → ANTARCTICA · DAY 6",
+   "LUXEMBOURG · DAY 6",
+   "WORLD · DAY 6"
+  ]
+ },
+ {
+  "t0": 276.56666666666666,
+  "t1": 337.8666666666667,
+  "n": 4,
+  "len": 61.3,
+  "beats": [
+   "SOMEWHERE ELSE · LATER",
+   "canada",
+   "brazil",
+   "WORLD · DAY 7",
+   "WORLD · DAY 7",
+   "OCEANIA / S. AMERICA · DAY 7",
+   "xKOR7",
+   "xRUS7"
+  ]
+ },
+ {
+  "t0": 337.8666666666667,
+  "t1": 399.6,
+  "n": 5,
+  "len": 61.73,
+  "beats": [
+   "LONDON · HEATHROW",
+   "heathrow2",
+   "ROME · DAY 8",
+   "ASIA / EUROPE · DAY 8",
+   "OCEANIA / S. AMERICA · DAY 8",
+   "xAUS8",
+   "poland"
+  ]
+ },
+ {
+  "t0": 399.6,
+  "t1": 487,
+  "n": 6,
+  "len": 87.4,
+  "beats": [
+   "WORLD · DAY 9",
+   "WORLD · DAY 9",
+   "xNOR9",
+   "PACIFIC · DAY 9",
+   "NEWS · DAY 9",
+   "LUXEMBOURG · DAY 9",
+   "xZAF9",
+   "AFRICA / ASIA · DAY 10"
+  ]
+ },
+ {
+  "t0": 487,
+  "t1": 583.8333333333334,
+  "n": 7,
+  "len": 96.83,
+  "beats": [
+   "FRANKFURT · DAY 10",
+   "ASIA / EUROPE · DAY 10",
+   "xMEX10",
+   "WORLD · DAY 10",
+   "xAZE10",
+   "GENEVA · DAY 10",
+   "AFRICA · DAY 11",
+   "xFRA11",
+   "AFRICA / ASIA · DAY 11"
+  ]
+ },
+ {
+  "t0": 583.8333333333334,
+  "t1": 656.2666666666667,
+  "n": 8,
+  "len": 72.43,
+  "beats": [
+   "LISBON · DAY 11",
+   "xITA11",
+   "ASIA / EUROPE · DAY 11",
+   "xESP11",
+   "WORLD · DAY 11",
+   "SOUTH PACIFIC · DAY 11",
+   "GENEVA · DAY 11"
+  ]
+ },
+ {
+  "t0": 656.2666666666667,
+  "t1": 723.5666666666667,
+  "n": 9,
+  "len": 67.3,
+  "beats": [
+   "CAPE ADARE · ANTARCTICA",
+   "LUXEMBOURG · DAY 12",
+   "AFRICA / ASIA · DAY 12",
+   "xIND12",
+   "ASIA · DAY 12",
+   "ASIA / EUROPE · DAY 12"
+  ]
+ },
+ {
+  "t0": 723.5666666666667,
+  "t1": 798.8333333333334,
+  "n": 10,
+  "len": 75.27,
+  "beats": [
+   "xDEU12",
+   "WORLD · DAY 12",
+   "switzerland",
+   "AFRICA · DAY 13",
+   "xBEL13",
+   "AFRICA / ASIA · DAY 13",
+   "ASIA / EUROPE · DAY 13"
+  ]
+ },
+ {
+  "t0": 798.8333333333334,
+  "t1": 867.8,
+  "n": 11,
+  "len": 68.97,
+  "beats": [
+   "nepal",
+   "WORLD · DAY 13",
+   "WORLD · DAY 13",
+   "LUXEMBOURG · DAY 13",
+   "luxembourg",
+   "WORLD · DAY 13"
+  ]
+ }
+]
